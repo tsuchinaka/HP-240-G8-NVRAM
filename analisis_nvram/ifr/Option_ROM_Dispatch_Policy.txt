@@ -1,0 +1,106 @@
+Program version: 1.6.1, Extraction mode: UEFI, SHA256: 8758e85afcec5a851055932a648a2eb0e6f3f8a39836c8f5e60a98138c88bde3
+FormSet Guid: 97CDC6BE-7792-4782-BA6D-E6E3BB56ACD8, Title: "Option ROM Dispatch Policy", Help: ""
+	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Class, Class: 0x99
+	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: SubClass, SubClass: 0x0
+	DefaultStore DefaultId: 0x0, Name: ""
+	DefaultStore DefaultId: 0x1, Name: ""
+	VarStore Guid: 97CDC6BE-7792-4782-BA6D-E6E3BB56ACD8, VarStoreId: 0xFFF0, Size: 0x138, Name: "ROM_CMN"
+	VarStore Guid: EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9, VarStoreId: 0xFFF1, Size: 0xAA2, Name: "Setup"
+	VarStore Guid: 97CDC6BE-7792-4782-BA6D-E6E3BB56ACD8, VarStoreId: 0xFFF2, Size: 0x5, Name: "CSM_CMN"
+	Form FormId: 0x1, Title: "Option ROM Dispatch Policy"
+		SuppressIf 
+			True 
+			CheckBox Prompt: "", Help: "", QuestionFlags: 0x10, QuestionId: 0xEFF0, VarStoreId: 0xFFF1, VarOffset: 0xA33, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+				Default DefaultId: 0x0 Value: 0
+			End 
+			CheckBox Prompt: "", Help: "", QuestionFlags: 0x10, QuestionId: 0xEFF2, VarStoreId: 0xFFF1, VarOffset: 0xA34, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+				Default DefaultId: 0x0 Value: 1
+			End 
+			CheckBox Prompt: "", Help: "", QuestionFlags: 0x10, QuestionId: 0xEFF3, VarStoreId: 0xFFF1, VarOffset: 0xA35, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+				Default DefaultId: 0x0 Value: 1
+			End 
+			CheckBox Prompt: "", Help: "", QuestionFlags: 0x10, QuestionId: 0xEFF1, VarStoreId: 0xFFF1, VarOffset: 0xA36, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+				Default DefaultId: 0x0 Value: 1
+			End 
+			CheckBox Prompt: "", Help: "", QuestionFlags: 0x10, QuestionId: 0xEFF4, VarStoreId: 0xFFF1, VarOffset: 0xA37, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+				Default DefaultId: 0x0 Value: 1
+			End 
+		End 
+		Subtitle Prompt: "00.00", Help: "", Flags: 0x0
+		End 
+		CheckBox Prompt: "Restore if Failure", Help: "If system fails to boot and this option is set to 'Enabled', software will reset settings of this page as well as CSM page to its default values automatically.", QuestionFlags: 0x10, QuestionId: 0xFFF2, VarStoreId: 0xFFF0, VarOffset: 0xB, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+			Default DefaultId: 0x0 Value: 1
+		End 
+		CheckBox Prompt: "Primary Video Ignore", Help: "If software will detect that due to the Policy settings, Option ROM of Primary Video Device will not dispatch, it will ignore this device policy settings, and restore it to 'Enable' automatically.", QuestionFlags: 0x10, QuestionId: 0xFFF1, VarStoreId: 0xFFF0, VarOffset: 0xA, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+			Default DefaultId: 0x0 Value: 1
+		End 
+		Subtitle Prompt: "", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "Device Group Default ROM Policy", Help: "", Flags: 0x0
+		End 
+		SuppressIf 
+			EqIdVal QuestionId: 0xEFF0, Value: 0x1
+			Subtitle Prompt: "(CSM not Active) - 'UEFI' used:", Help: "", Flags: 0x0
+			End 
+		End 
+		SuppressIf 
+			EqIdVal QuestionId: 0xEFF0, Value: 0x0
+			Subtitle Prompt: "(Selected at CSM Setup Page)  :", Help: "", Flags: 0x0
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF2, Value: 0x1
+				Subtitle Prompt: "Network Class      :  Legacy", Help: "", Flags: 0x0
+				End 
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF2, Value: 0x2
+				Subtitle Prompt: "Network Class      :  UEFI", Help: "", Flags: 0x0
+				End 
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF3, Value: 0x1
+				Subtitle Prompt: "Mass Storage Class :  Legacy", Help: "", Flags: 0x0
+				End 
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF3, Value: 0x2
+				Subtitle Prompt: "Mass Storage Class :  UEFI", Help: "", Flags: 0x0
+				End 
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF1, Value: 0x1
+				Subtitle Prompt: "Display Class      :  Legacy", Help: "", Flags: 0x0
+				End 
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF1, Value: 0x2
+				Subtitle Prompt: "Display Class      :  UEFI", Help: "", Flags: 0x0
+				End 
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF4, Value: 0x1
+				Subtitle Prompt: "Other Devices      :  Legacy", Help: "", Flags: 0x0
+				End 
+			End 
+			SuppressIf 
+				EqIdVal QuestionId: 0xEFF4, Value: 0x2
+				Subtitle Prompt: "Other Devices      :  UEFI", Help: "", Flags: 0x0
+				End 
+			End 
+		End 
+		Subtitle Prompt: "", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "Device Class Option ROM Dispatch Policy:", Help: "", Flags: 0x0
+		End 
+		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x65
+		Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Label, LabelNumber: 0x66
+		Subtitle Prompt: "", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "WARNING: Changing Device(s) Option ROM", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "dispatch policy may affect system’s ability", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "to post and/or boot!PROCEED WITH CAUTION!", Help: "", Flags: 0x0
+		End 
+	End 
+End 

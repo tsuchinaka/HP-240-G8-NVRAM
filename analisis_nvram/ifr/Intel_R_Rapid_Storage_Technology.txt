@@ -1,0 +1,3428 @@
+Program version: 1.6.1, Extraction mode: UEFI, SHA256: 8462b6c3d7a7a23c8628635f377921c8edf7bc9c8287be9558909c1c8772ec42
+FormSet Guid: D37BCD57-ABA1-44E6-A92C-898B158F2F59, Title: "Intel(R) Rapid Storage Technology", Help: "This formset allows the user to manage RAID volumes on the Intel(R) RAID Controller "
+	DefaultStore DefaultId: 0x0, Name: ""
+	DefaultStore DefaultId: 0x1, Name: ""
+	VarStore Guid: D37BCD57-ABA1-44E6-A92C-898B158F2F59, VarStoreId: 0x1, Size: 0x89, Name: "RstHiiConfig"
+	Form FormId: 0x1, Title: "Intel(R) Rapid Storage Technology"
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x1, VarStoreId: 0x1, VarOffset: 0x0, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x2, VarStoreId: 0x1, VarOffset: 0x57, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x3, VarStoreId: 0x1, VarOffset: 0x21, Flags: 0x11, Size: 16, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x4, VarStoreId: 0x1, VarOffset: 0x7C, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x5, VarStoreId: 0x1, VarOffset: 0x7D, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x6, VarStoreId: 0x1, VarOffset: 0x7E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x7, VarStoreId: 0x1, VarOffset: 0x83, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8, VarStoreId: 0x1, VarOffset: 0x7F, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9, VarStoreId: 0x1, VarOffset: 0x69, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0xA, VarStoreId: 0x1, VarOffset: 0x5D, Flags: 0x13, Size: 64, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0xB, VarStoreId: 0x1, VarOffset: 0x65, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0xC, VarStoreId: 0x1, VarOffset: 0x71, Flags: 0x11, Size: 16, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0xD, VarStoreId: 0x1, VarOffset: 0x73, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0xE, VarStoreId: 0x1, VarOffset: 0x75, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0xF, VarStoreId: 0x1, VarOffset: 0x7B, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x64, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x10, VarStoreId: 0x1, VarOffset: 0x87, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x11, VarStoreId: 0x1, VarOffset: 0x88, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0
+			End 
+		End 
+		Subtitle Prompt: "Version 00.0.0.0000", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x1, Value: 0x0
+			Ref Prompt: "Create RAID Volume", Help: "This page allows you to create a RAID volume", QuestionFlags: 0x4, QuestionId: 0x8009, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x2
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x4
+				QuestionRef1 QuestionId: 0x7
+				BitwiseOr 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Optane Volume:", Help: "Recognized Intel Optane Volume on the system", Text: ""
+			Ref Prompt: " ", Help: "Select to see more information about the Intel Optane Volume", QuestionFlags: 0x4, QuestionId: 0x8049, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xF
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x9, Value: 0x0
+			Text Prompt: "RAID Volumes:", Help: "List of recognized RAID Volumes on the system", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x9
+				Uint64 Value: 0x1
+				Uint64 Value: 0x0
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the RAID Volume", QuestionFlags: 0x4, QuestionId: 0x8011, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x3
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x9
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the RAID Volume", QuestionFlags: 0x4, QuestionId: 0x8111, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x3
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x9
+				Uint64 Value: 0x1
+				Uint64 Value: 0x2
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the RAID Volume", QuestionFlags: 0x4, QuestionId: 0x8211, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x3
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x9
+				Uint64 Value: 0x1
+				Uint64 Value: 0x3
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the RAID Volume", QuestionFlags: 0x4, QuestionId: 0x8311, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x3
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				QuestionRef1 QuestionId: 0x7
+				BitwiseOr 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Non-RAID Physical Disks:", Help: "List of physical disks on the system that are not part of a recognized RAID Volume", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x0
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8019, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8119, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x2
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8219, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x3
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8319, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x4
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8419, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x5
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8519, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x6
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8619, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x7
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8719, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x8
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8819, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x9
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8919, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0xA
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8A19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0xB
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8B19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0xC
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8C19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0xD
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8D19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0xE
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8E19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0xF
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8F19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x10
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9019, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x11
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9119, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x12
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9219, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x13
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9319, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x14
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9419, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x15
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9519, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x16
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9619, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x17
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9719, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x18
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9819, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x19
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9919, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1A
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9A19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1B
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9B19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1C
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9C19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1D
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9D19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1E
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9E19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1F
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9F19, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x5
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xA
+				QuestionRef1 QuestionId: 0x9
+				BitwiseOr 
+				QuestionRef1 QuestionId: 0x4
+				BitwiseOr 
+				QuestionRef1 QuestionId: 0x7
+				BitwiseOr 
+				Uint64 Value: 0x0
+				NotEqual 
+			End 
+			Text Prompt: "No disks connected to system", Help: "No physical disks or RAID volumes on the system", Text: ""
+		End 
+	End 
+	Form FormId: 0x2, Title: "Create RAID Volume"
+		Subtitle Prompt: "Create RAID Volume", Help: "", Flags: 0x0
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x12, VarStoreId: 0x1, VarOffset: 0x4D, Flags: 0x11, Size: 16, Min: 0x0, Max: 0xFFFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x13, VarStoreId: 0x1, VarOffset: 0x25, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x14, VarStoreId: 0x1, VarOffset: 0x29, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x15, VarStoreId: 0x1, VarOffset: 0x56, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x16, VarStoreId: 0x1, VarOffset: 0x79, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x17, VarStoreId: 0x1, VarOffset: 0x7A, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0
+			End 
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		String Prompt: "Name:", Help: "Enter a unique volume name that has no special characters and is 16 characters or less.", QuestionFlags: 0x4, QuestionId: 0x800B, VarStoreId: 0x1, VarStoreInfo: 0x1, MinSize: 0x1, MaxSize: 0x10, Flags: 0x0
+		End 
+		OneOf Prompt: "RAID Level:", Help: "Select RAID Level", QuestionFlags: 0x4, QuestionId: 0x800A, VarStoreId: 0x1, VarOffset: 0x23, Flags: 0x11, Size: 16, Min: 0x1, Max: 0x8, Step: 0x0
+			SuppressIf 
+				QuestionRef1 QuestionId: 0x3
+					Uint64 Value: 0x1
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOfOption Option: "RAID0 (Stripe)" Value: 1
+			End 
+			SuppressIf 
+				QuestionRef1 QuestionId: 0x3
+					Uint64 Value: 0x2
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOfOption Option: "RAID1 (Mirror)" Value: 2
+			End 
+			SuppressIf 
+				QuestionRef1 QuestionId: 0x3
+					Uint64 Value: 0x4
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOfOption Option: "RAID5 (Parity)" Value: 4
+			End 
+			SuppressIf 
+				QuestionRef1 QuestionId: 0x3
+					Uint64 Value: 0x8
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOfOption Option: "RAID10 (RAID0+1)" Value: 8
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x14
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "Select Disks:", Help: "Select Disks:", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x0
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x0
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8032, VarStoreId: 0x1, VarOffset: 0x2D, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x1
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8132, VarStoreId: 0x1, VarOffset: 0x2E, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x2
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x2
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8232, VarStoreId: 0x1, VarOffset: 0x2F, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x3
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x3
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8332, VarStoreId: 0x1, VarOffset: 0x30, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x4
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x4
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8432, VarStoreId: 0x1, VarOffset: 0x31, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x5
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x5
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8532, VarStoreId: 0x1, VarOffset: 0x32, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x6
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x6
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8632, VarStoreId: 0x1, VarOffset: 0x33, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x7
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x7
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8732, VarStoreId: 0x1, VarOffset: 0x34, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x8
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x8
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8832, VarStoreId: 0x1, VarOffset: 0x35, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x9
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x9
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8932, VarStoreId: 0x1, VarOffset: 0x36, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0xA
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0xA
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8A32, VarStoreId: 0x1, VarOffset: 0x37, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0xB
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0xB
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8B32, VarStoreId: 0x1, VarOffset: 0x38, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0xC
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0xC
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8C32, VarStoreId: 0x1, VarOffset: 0x39, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0xD
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0xD
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8D32, VarStoreId: 0x1, VarOffset: 0x3A, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0xE
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0xE
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8E32, VarStoreId: 0x1, VarOffset: 0x3B, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0xF
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0xF
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x8F32, VarStoreId: 0x1, VarOffset: 0x3C, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x10
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x10
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9032, VarStoreId: 0x1, VarOffset: 0x3D, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x11
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x11
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9132, VarStoreId: 0x1, VarOffset: 0x3E, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x12
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x12
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9232, VarStoreId: 0x1, VarOffset: 0x3F, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x13
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x13
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9332, VarStoreId: 0x1, VarOffset: 0x40, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x14
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x14
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9432, VarStoreId: 0x1, VarOffset: 0x41, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x15
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x15
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9532, VarStoreId: 0x1, VarOffset: 0x42, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x16
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x16
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9632, VarStoreId: 0x1, VarOffset: 0x43, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x17
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x17
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9732, VarStoreId: 0x1, VarOffset: 0x44, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x18
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x18
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9832, VarStoreId: 0x1, VarOffset: 0x45, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x19
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x19
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9932, VarStoreId: 0x1, VarOffset: 0x46, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1A
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x1A
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9A32, VarStoreId: 0x1, VarOffset: 0x47, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1B
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x1B
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9B32, VarStoreId: 0x1, VarOffset: 0x48, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1C
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x1C
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9C32, VarStoreId: 0x1, VarOffset: 0x49, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1D
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x1D
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9D32, VarStoreId: 0x1, VarOffset: 0x4A, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1E
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x1E
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9E32, VarStoreId: 0x1, VarOffset: 0x4B, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x13
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1F
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			GrayOutIf 
+				QuestionRef1 QuestionId: 0x14
+					Uint64 Value: 0x1
+					Uint64 Value: 0x1F
+					ShiftLeft 
+					BitwiseAnd 
+					Uint64 Value: 0x0
+					Equal 
+				End 
+				OneOf Prompt: " ", Help: " X - to Select Disk", QuestionFlags: 0x4, QuestionId: 0x9F32, VarStoreId: 0x1, VarOffset: 0x4C, Flags: 0x10, Size: 8, Min: 0x1, Max: 0x2, Step: 0x0
+					OneOfOption Option: " " Value: 1
+					OneOfOption Option: "X" Value: 2
+				End 
+			End 
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x800A
+				Uint64 Value: 0x2
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				NotEqual 
+			End 
+			OneOf Prompt: "Strip Size:", Help: "Strip size help", QuestionFlags: 0x4, QuestionId: 0x8012, VarStoreId: 0x1, VarOffset: 0x4F, Flags: 0x11, Size: 16, Min: 0x1, Max: 0x8000, Step: 0x0
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x1
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "2KB" Value: 1
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x2
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "4KB" Value: 2
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x4
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "8KB" Value: 4
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x8
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "16KB" Value: 8
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x10
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "32KB" Value: 16
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x20
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "64KB" Value: 32
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x40
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "128KB" Value: 64
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x80
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "256KB" Value: 128
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x100
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "512KB" Value: 256
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x200
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "1MB" Value: 512
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x400
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "2MB" Value: 1024
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x800
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "4MB" Value: 2048
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x1000
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "8MB" Value: 4096
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x2000
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "16MB" Value: 8192
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x4000
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "32MB" Value: 16384
+				End 
+				SuppressIf 
+					QuestionRef1 QuestionId: 0x12
+						Uint64 Value: 0x8000
+						BitwiseAnd 
+						Uint64 Value: 0x0
+						Equal 
+					End 
+					OneOfOption Option: "64MB" Value: 32768
+				End 
+			End 
+		End 
+		GrayOutIf 
+			EqIdVal QuestionId: 0x17, Value: 0x1
+			Numeric Prompt: "Capacity (MB):", Help: "Capacity in MB", QuestionFlags: 0x4, QuestionId: 0x800D, VarStoreId: 0x1, VarOffset: 0x51, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFFFFFFFF, Step: 0x0
+			End 
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		GrayOutIf 
+			EqIdVal QuestionId: 0x15, Value: 0x0
+			Ref Prompt: "Create Volume", Help: "Create a volume with the settings specified above", QuestionFlags: 0x4, QuestionId: 0x8124, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x15, Value: 0x1
+			Subtitle Prompt: " ", Help: "", Flags: 0x0
+			End 
+		End 
+	End 
+	Form FormId: 0xF, Title: "OPTANE VOLUME INFO"
+		Subtitle Prompt: "OPTANE VOLUME INFO", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x0
+				NotEqual 
+			End 
+			Text Prompt: "Disable mode:", Help: "Disable mode", Text: " "
+			Text Prompt: "Size:", Help: "Volume size", Text: " "
+			Ref Prompt: "Disable", Help: "Disable Optane Volume", QuestionFlags: 0x4, QuestionId: 0x8051, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x10
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Volume member disks:", Help: "Optane Volume member disks", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x0
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8061, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8161, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x2
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8261, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x3
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8361, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x4
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8461, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x5
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8561, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x6
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8661, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x7
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8761, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x8
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8861, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x9
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8961, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0xA
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8A61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0xB
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8B61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0xC
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8C61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0xD
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8D61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0xE
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8E61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0xF
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8F61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x10
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9061, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x11
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9161, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x12
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9261, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x13
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9361, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x14
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9461, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x15
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9561, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x16
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9661, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x17
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9761, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x18
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9861, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x19
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9961, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1A
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9A61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1B
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9B61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1C
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9C61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1D
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9D61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1E
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9E61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x8
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1F
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9F61, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Incomplete volume member disks:", Help: "List of disks that are part of an incomplete Optane Volume", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x0
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8059, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8159, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x2
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8259, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x3
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8359, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x4
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8459, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x5
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8559, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x6
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8659, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x7
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8759, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x8
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8859, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x9
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8959, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0xA
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8A59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0xB
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8B59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0xC
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8C59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0xD
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8D59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0xE
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8E59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0xF
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x8F59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x10
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9059, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x11
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9159, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x12
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9259, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x13
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9359, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x14
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9459, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x15
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9559, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x16
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9659, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x17
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9759, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x18
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9859, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x19
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9959, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1A
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9A59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1B
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9B59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1C
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9C59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1D
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9D59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1E
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9E59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x7
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1F
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Select to see more information about the disk", QuestionFlags: 0x4, QuestionId: 0x9F59, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x11
+		End 
+	End 
+	Form FormId: 0x10, Title: "DISABLE OPTANE VOLUME"
+		Subtitle Prompt: "DISABLE OPTANE VOLUME", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		GrayOutIf 
+			QuestionRef1 QuestionId: 0x4
+				Uint64 Value: 0x2
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			CheckBox Prompt: "Preserve user data: ", Help: "Select whether to preserve user data", QuestionFlags: 0x4, QuestionId: 0x8052, VarStoreId: 0x1, VarOffset: 0x7D, Flags: 0x0, Default: Disabled, MfgDefault: Disabled
+				OneOfOption Option: "ENABLED" Value: 1
+				OneOfOption Option: "DISABLED" Value: 0
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x5
+				True 
+				Equal 
+			End 
+			Text Prompt: "If you disable this feature, you may lose the data. Before disabling, please ensure your data is backup.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		OneOf Prompt: "Are you sure you want to disable?", Help: "Select whether you are sure to disable", QuestionFlags: 0x4, QuestionId: 0x805A, VarStoreId: 0x1, VarOffset: 0x7E, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0
+			OneOfOption Option: "Yes" Value: 1
+			OneOfOption Option: "No" Value: 0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		GrayOutIf 
+			EqIdVal QuestionId: 0x805A, Value: 0x0
+			Ref Prompt: "Disable", Help: "Disable", QuestionFlags: 0x4, QuestionId: 0x802C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			EqIdVal QuestionId: 0x805A, Value: 0x0
+			Text Prompt: "Warning: disabling may take from a couple of minutes to a couple of hours. Please don't restart your computer until the operation is complete.", Help: " ", Text: " "
+		End 
+	End 
+	Form FormId: 0x3, Title: "RAID VOLUME INFO"
+		Subtitle Prompt: "RAID VOLUME INFO", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Volume Actions", Help: "List of actions available for RAID Volume", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x10
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Synchronize Data", Help: " ", QuestionFlags: 0x4, QuestionId: 0x850C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x7
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x1
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Delete", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8139, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x8
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x2
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Enable Master Disk Only", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8239, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x9
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x4
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Enable Recovery Disk Only", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8339, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xA
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x8
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Remove SRT", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8439, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xB
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x40
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Recover Volume", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8839, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xE
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x20
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Rebuild", Help: " ", QuestionFlags: 0x4, QuestionId: 0x860C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x6
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x8
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "WARNING: It is recommended that you perform a synchronization before removing SRT.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: "Name:", Help: "Volume name", Text: " "
+		Text Prompt: "RAID Level:", Help: "RAID Level (type)", Text: " "
+		Text Prompt: "Strip Size:", Help: "Indicates the strip size of the RAID volume", Text: " "
+		Text Prompt: "Size:", Help: "Size (capacity) in GB or TB", Text: " "
+		Text Prompt: "Status:", Help: "Status", Text: " "
+		Text Prompt: "Bootable:", Help: "Indicates whether the volume will be available for I/O access", Text: " "
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x2
+				Uint64 Value: 0x8
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "SRT:", Help: "Indicates whether the volume is SRT", Text: " "
+			Text Prompt: "Synchronization:", Help: "Indicates whether the cache is in synch or not", Text: " "
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0xA, Value: 0x0
+			Text Prompt: "RAID Member Disks:", Help: "Member Disks of the RAID Volume.  Select disk to see more info.", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x0
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8021, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8121, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x2
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8221, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x3
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8321, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x4
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8421, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x5
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8521, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x6
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8621, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x7
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8721, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x8
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8821, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x9
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8921, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0xA
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8A21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0xB
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8B21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0xC
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8C21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0xD
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8D21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0xE
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8E21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0xF
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8F21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x10
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9021, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x11
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9121, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x12
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9221, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x13
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9321, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x14
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9421, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x15
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9521, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x16
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9621, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x17
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9721, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x18
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9821, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x19
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9921, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1A
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9A21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1B
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9B21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1C
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9C21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1D
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9D21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1E
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9E21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xB
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1F
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x9F21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x4
+		End 
+	End 
+	Form FormId: 0x4, Title: "PHYSICAL DISK INFO"
+		Subtitle Prompt: "PHYSICAL DISK INFO", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x18, VarStoreId: 0x1, VarOffset: 0x6D, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x18
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Disk Actions:", Help: "List of actions available for Physical Disk", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x18
+				Uint64 Value: 0x1
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Reset to non-RAID", Help: "Removes RAID data from the disk", QuestionFlags: 0x4, QuestionId: 0x8141, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xC
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: "Port:", Help: "Port number the disk is attached to", Text: " "
+		Text Prompt: "Model Number:", Help: "Model number of disk", Text: " "
+		Text Prompt: "Serial Number:", Help: "Right-most 16 characters of serial number of disk", Text: " "
+		Text Prompt: "Size:", Help: "Size of disk in GB or TB", Text: " "
+		Text Prompt: "Status:", Help: "Status of the disk", Text: " "
+		Text Prompt: "Controller Type:", Help: "Type of controller", Text: " "
+		Text Prompt: "Controller Interface:", Help: "Interface of controller", Text: " "
+	End 
+	Form FormId: 0x5, Title: "PHYSICAL DISK INFO"
+		Subtitle Prompt: "PHYSICAL DISK INFO", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x19, VarStoreId: 0x1, VarOffset: 0x6D, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x19
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Disk Actions:", Help: "List of actions available for Physical Disk", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x19
+				Uint64 Value: 0x1
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Reset to non-RAID", Help: "Removes RAID data from the disk", QuestionFlags: 0x4, QuestionId: 0x8241, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0xD
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: "Port:", Help: "Port number the disk is attached to", Text: " "
+		Text Prompt: "Model Number:", Help: "Model number of disk", Text: " "
+		Text Prompt: "Serial Number:", Help: "Right-most 16 characters of serial number of disk", Text: " "
+		Text Prompt: "Size:", Help: "Size of disk in GB or TB", Text: " "
+		Text Prompt: "Status:", Help: "Status of the disk", Text: " "
+		Text Prompt: "Controller Type:", Help: "Type of controller", Text: " "
+		Text Prompt: "Controller Interface:", Help: "Interface of controller", Text: " "
+	End 
+	Form FormId: 0x11, Title: "PHYSICAL DISK INFO"
+		Subtitle Prompt: "PHYSICAL DISK INFO", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			True 
+			Numeric Prompt: " ", Help: " ", QuestionFlags: 0x4, QuestionId: 0x1A, VarStoreId: 0x1, VarOffset: 0x6D, Flags: 0x12, Size: 32, Min: 0x0, Max: 0xFF, Step: 0x0
+			End 
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x1A
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Text Prompt: "Disk Actions:", Help: "List of actions available for Physical Disk", Text: ""
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0x1A
+				Uint64 Value: 0x2
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: "Reset to non-Optane", Help: "Removes all data from the disk", QuestionFlags: 0x4, QuestionId: 0x8341, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x12
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: "Port:", Help: "Port number the disk is attached to", Text: " "
+		Text Prompt: "Model Number:", Help: "Model number of disk", Text: " "
+		Text Prompt: "Serial Number:", Help: "Right-most 16 characters of serial number of disk", Text: " "
+		Text Prompt: "Size:", Help: "Size of disk in GB or TB", Text: " "
+		Text Prompt: "Status:", Help: "Status of the disk", Text: " "
+		Text Prompt: "Controller Type:", Help: "Type of controller", Text: " "
+		Text Prompt: "Controller Interface:", Help: "Interface of controller", Text: " "
+	End 
+	Form FormId: 0x6, Title: "Rebuild Volume"
+		Subtitle Prompt: "Rebuild Volume", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x0
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8014, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8114, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x2
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8214, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x3
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8314, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x4
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8414, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x5
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8514, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x6
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8614, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x7
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8714, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x8
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8814, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x9
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8914, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0xA
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8A14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0xB
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8B14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0xC
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8C14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0xD
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8D14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0xE
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8E14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0xF
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x8F14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x10
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9014, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x11
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9114, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x12
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9214, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x13
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9314, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x14
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9414, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x15
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9514, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x16
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9614, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x17
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9714, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x18
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9814, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x19
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9914, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1A
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9A14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1B
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9B14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1C
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9C14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1D
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9D14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1E
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9E14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xE
+				Uint64 Value: 0x1
+				Uint64 Value: 0x1F
+				ShiftLeft 
+				BitwiseAnd 
+				Uint64 Value: 0x0
+				Equal 
+			End 
+			Ref Prompt: " ", Help: "Selecting a disk initiates a rebuild. Rebuild completes in the operating system. **ALL DISK DATA WILL BE LOST**", QuestionFlags: 0x4, QuestionId: 0x9F14, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+	End 
+	Form FormId: 0x12, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		GrayOutIf 
+			EqIdVal QuestionId: 0x10, Value: 0x1
+			Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8441, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x12
+			Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x1B, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+		SuppressIf 
+			EqIdVal QuestionId: 0x10, Value: 0x0
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "If selecting "Yes" you are about to remove all data from the disk. Are you sure?", Help: " ", Text: ""
+			Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x841C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+			Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x1C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		End 
+	End 
+	Form FormId: 0x8, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x11, Value: 0x0
+				True 
+				False 
+				Equal 
+				Or 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "WARNING! After performing this action, you will be unable to setup SRT again.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x810C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x1D, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+	Form FormId: 0xB, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x11, Value: 0x0
+				True 
+				False 
+				Equal 
+				Or 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "WARNING! After performing this action, you will be unable to setup SRT again.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x840C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x1E, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+	Form FormId: 0x9, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x11, Value: 0x0
+				False 
+				False 
+				Equal 
+				Or 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "WARNING! After performing this action, you will be unable to setup SRT again.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x820C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x1F, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+	Form FormId: 0xA, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x11, Value: 0x0
+				False 
+				False 
+				Equal 
+				Or 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "WARNING! After performing this action, you will be unable to setup SRT again.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x830C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x20, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+	Form FormId: 0xE, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x11, Value: 0x0
+				False 
+				False 
+				Equal 
+				Or 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "WARNING! After performing this action, you will be unable to setup SRT again.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x880C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x21, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+	Form FormId: 0xC, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x11, Value: 0x0
+				True 
+				False 
+				Equal 
+				Or 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "WARNING! After performing this action, you will be unable to setup SRT again.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x811C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x22, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+	Form FormId: 0xD, Title: " "
+		Subtitle Prompt: " ", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			EqIdVal QuestionId: 0x11, Value: 0x0
+				True 
+				False 
+				Equal 
+				Or 
+			End 
+			Text Prompt: " ", Help: " ", Text: ""
+			Text Prompt: "WARNING! After performing this action, you will be unable to setup SRT again.", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Ref Prompt: "Yes", Help: " ", QuestionFlags: 0x4, QuestionId: 0x821C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+		Ref Prompt: "No", Help: " ", QuestionFlags: 0x4, QuestionId: 0x23, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+	Form FormId: 0x7, Title: "Synchronize Data"
+		Subtitle Prompt: "Synchronize Data", Help: "", Flags: 0x0
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xF
+				Uint64 Value: 0x64
+				Equal 
+			End 
+			Text Prompt: "Are you sure you want to synch?", Help: " ", Text: ""
+		End 
+		Text Prompt: " ", Help: " ", Text: ""
+		Text Prompt: " ", Help: " ", Text: ""
+		SuppressIf 
+			QuestionRef1 QuestionId: 0xF
+				Uint64 Value: 0x64
+				Equal 
+			End 
+			Ref Prompt: "Start Synchronization", Help: "Starts Synchronization process.  This may take several minutes.", QuestionFlags: 0x4, QuestionId: 0x870C, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x7
+		End 
+		Ref Prompt: "Cancel Synchronization", Help: " ", QuestionFlags: 0x4, QuestionId: 0x8131, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x1
+	End 
+End 

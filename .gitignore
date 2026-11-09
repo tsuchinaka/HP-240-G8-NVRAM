@@ -1,0 +1,26 @@
+# Compilación
+target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Imagen de firmware propietaria y módulos extraídos (HP/AMI)
+08819.bin
+08819.sig
+08819.bin.dump/
+*_mod.bin
+
+# Dumps crudos de la NVRAM de esta máquina (pueden incluir
+# boot entries, UUIDs de disco y otros datos del equipo)
+analisis_nvram/nvram_raw/
+analisis_nvram/nvram_store_raw.bin
+analisis_nvram/live/live_raw/
+analisis_nvram/live/NVAR_VIVO.zip
+analisis_nvram/live/nvram_vivo_variables.csv
+
+# Salida local del editor
+/boot/
+*.efi

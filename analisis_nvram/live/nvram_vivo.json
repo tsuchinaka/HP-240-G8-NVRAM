@@ -1,0 +1,4914 @@
+{
+  "variables": [
+    {
+      "variable": "AAPL,PanicInfo000K",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 768,
+      "sha256": "e3b5ffc0ad1644b46895143ec91cb73efce27528660fb7af19de78491d4d4da2",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AAPL,PanicInfo000L",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 768,
+      "sha256": "221aed712d47a7b90dab1370cdd3d1e84bbbbb14d7d9ee19cbf9c20970c57fc4",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AAPL,PanicInfo000M",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 605,
+      "sha256": "b84e896c0186a9b5c87895dcd1da4f75b0ffc909fb39784916d6ec9d27aca77f",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AAPL,PathProperties0000",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 310,
+      "sha256": "7d8bf66d72831e416bcd0a4c295cd6874b4caa0df7c5cab3901f8f0f0acfd68e",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ALCSetup",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "atributos": "0x7",
+      "tamano": 256,
+      "sha256": "5ca48382946dd6294323cc93ad2e3ce3705bdcb8836a5540e4247ca606d8782b",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "AMITCGPPIVAR",
+      "guid": "a8a2093b-fefa-43c1-8e62-ce526847265e",
+      "atributos": "0x7",
+      "tamano": 24,
+      "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AMITSESetup",
+      "guid": "c811fa38-42c8-4579-a9bb-60e94eddfb34",
+      "atributos": "0x7",
+      "tamano": 65,
+      "sha256": "2ccc1ceb1041efbf582b4decc50878234c2d2adb7829ffa23c92ed64105c8a38",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "AUTOPILOT_MARKER",
+      "guid": "616e2ea6-af89-7eb3-f2ef-4e47368a657b",
+      "atributos": "0x7",
+      "tamano": 39,
+      "sha256": "7cd25bda626e2a0f41f85f713c44bbc25ac44a444da885fe38ffab31b49fb2fb",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AmiWrapperSetup",
+      "guid": "c61c31a3-cb5d-46dd-9fe5-8a82bbc72483",
+      "atributos": "0x7",
+      "tamano": 5,
+      "sha256": "2833bfd12aec990ce3ea0a25379202e6551cdd4de246aef02ac09de06362e0d3",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "AuditMode",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BRDS",
+      "guid": "42780dd5-9a7d-404c-80e4-7f7094360394",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BTModuleID",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BluetoothUHEDevices",
+      "guid": "24a6edcb-ebb6-490b-a455-fc9e8fab5366",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "486f84378c492022f9836b3cafc670d270174eea6fd9c6d565e6f3ccfd2cdfce",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0000",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 140,
+      "sha256": "5f810483d1fafd524272e0a32aae4fd64d2f3cabcd72c914db10751fffb76846",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0001",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 138,
+      "sha256": "9221fcd896b219d1fade8fa26294933881838d29607d6d1b30458593b9c60688",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0002",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 118,
+      "sha256": "e0c42be39e7a737771f075534a2f6f6ba8f4dd8c679ef4728d52c2277512dd8d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0003",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 300,
+      "sha256": "40936c107418936ae7e5a150bd49b6ea887050338bdf5221fd03c99651ee9ab2",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0004",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 124,
+      "sha256": "17260a9921ec104395a6b7b2d6afa03bace431b8d35cda0252a24430acdacf05",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0007",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 110,
+      "sha256": "1912648ba37c87badbc2f80e5a0e82384354b4423dbed732cdf430bf2f6efb54",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot000B",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 184,
+      "sha256": "2e4f66af364843ae4a09300b981a62c50753769d82fd48b673ad4dd9d4877cff",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0080",
+      "guid": "a5ce328c-769d-11e9-94c7-8c85906bac48",
+      "atributos": "0x7",
+      "tamano": 284,
+      "sha256": "516e0696e22e3e07489466f0406b3e417f9551cdbea6c11e7241bda247f83d64",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootCurrent",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 2,
+      "sha256": "c0ba8a33ac67f44abff5984dfbb6f56c46b880ac2b86e1f23e7fa9c402c53ae7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootMediaInfo",
+      "guid": "5bd6b672-b6ea-4d6a-b590-18a932b78794",
+      "atributos": "0x6",
+      "tamano": 12,
+      "sha256": "ca888f40c3caca805b37a5434c75de5550616e0795e7602fb91156f22dd90851",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootOptionSupport",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 4,
+      "sha256": "c9058274e3e7adef90a17c0ce06d21ea099c8bef47420befb0d9267cfe878b39",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootOrder",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 14,
+      "sha256": "4f53c578c564b684c103b5404b6e4e37d492f69da535c0a527b47f22555a2d79",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootOrder",
+      "guid": "a5ce328c-769d-11e9-94c7-8c85906bac48",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "8509b81230019d2ad970d970f791dfbdc8caf54f5c594fcd327cef9feed206c1",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BugCheckCode",
+      "guid": "ba57e015-65b3-4c3c-b274-659192f699e3",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "163f167c4d903c1499dd99489919b231ed2468e97ca655e2b45ac8bef4d36ffa",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BugCheckParameter1",
+      "guid": "ba57e015-65b3-4c3c-b274-659192f699e3",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BugCheckProgress",
+      "guid": "ba57e015-65b3-4c3c-b274-659192f699e3",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "CleanNvram",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConIn",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 34,
+      "sha256": "4eff5669550d5932644933ed0c680efcac4bb4e4e8a4d41c7591c8ca036b985a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConInDev",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 34,
+      "sha256": "4eff5669550d5932644933ed0c680efcac4bb4e4e8a4d41c7591c8ca036b985a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConOut",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 30,
+      "sha256": "1b73aa297ac738b12704ecd5f6d14b72ae1efcf15af1551f1d169e4a44927dd9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConOutDev",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 30,
+      "sha256": "1b73aa297ac738b12704ecd5f6d14b72ae1efcf15af1551f1d169e4a44927dd9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "CpuSetup",
+      "guid": "b08f97ff-e6e8-4193-a997-5e9e9b0adb32",
+      "atributos": "0x7",
+      "tamano": 585,
+      "sha256": "ce62dc4a504333b1d70729061843308792591a15f0b6468ea4e12f514fea5dec",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "CurrentPolicy",
+      "guid": "77fa9abd-0359-4d32-bd60-28f4e78f784b",
+      "atributos": "0x27",
+      "tamano": 1,
+      "sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DebugConfigData",
+      "guid": "de0a5e74-4e3e-3d96-a440-2c96ecbd3c97",
+      "atributos": "0x7",
+      "tamano": 17,
+      "sha256": "6294957d2019bc3f6f8d804ec5011bbc3d769ca4e59a18beb016d551d25da3c2",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "DeployedMode",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DeploymentModeNv",
+      "guid": "97e8965f-c761-4f48-b6e4-9ffa9cb2a2d6",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DeviceLinkCreationTimeUtc",
+      "guid": "b3de75da-819c-4fd5-9f01-c3d49e8cbbd7",
+      "atributos": "0x7",
+      "tamano": 20,
+      "sha256": "6286895704a16eea6aec4d01bea15cbe6502a948c094567360f2688292825e2a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DeviceLinkId",
+      "guid": "b3de75da-819c-4fd5-9f01-c3d49e8cbbd7",
+      "atributos": "0x7",
+      "tamano": 38,
+      "sha256": "56138df6773fb80eed508fa20be5540a4ebe682f5b1ea70a311ff7dcf34f212a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DisplayTpmMsg",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "EWRD",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 33,
+      "sha256": "7f9c9e31ac8256ca2f258583df262dbc7d6f68f2a03043d5c99a4ae5a7396ce9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "EfiTime",
+      "guid": "9d0da369-540b-46f8-85a0-2b5f2c301e15",
+      "atributos": "0x7",
+      "tamano": 3,
+      "sha256": "0ac9c229c035d91b7f6657a62685339c4d5e76212d93b45bb30a3ad26898a962",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ErrOut",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 30,
+      "sha256": "1b73aa297ac738b12704ecd5f6d14b72ae1efcf15af1551f1d169e4a44927dd9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ErrOutDev",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 30,
+      "sha256": "1b73aa297ac738b12704ecd5f6d14b72ae1efcf15af1551f1d169e4a44927dd9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FactoryCmdData",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FactoryCmdStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FeatureByteFlag",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "71ca12bc1ad3087b90af35f821d691076b5940da5791583de65af9dc9baba804",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FixedBootNum",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 2,
+      "sha256": "c0ba8a33ac67f44abff5984dfbb6f56c46b880ac2b86e1f23e7fa9c402c53ae7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ForceDisplayRotationInEFI",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "GNVS_PTR",
+      "guid": "0a602c5b-05a0-40c4-9181-edcd891d0013",
+      "atributos": "0x6",
+      "tamano": 4,
+      "sha256": "f2f333d15adcbb4cb82cd5392b63bce3025037dbacbc654cc46d01461dd60db8",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "GPC",
+      "guid": "42780dd5-9a7d-404c-80e4-7f7094360394",
+      "atributos": "0x7",
+      "tamano": 13,
+      "sha256": "dd46c3eebb1884ff3b5258c0a2fc9398e560a29e0780d4b53869b6254aa46a96",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "GPC",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 13,
+      "sha256": "dd46c3eebb1884ff3b5258c0a2fc9398e560a29e0780d4b53869b6254aa46a96",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPALCSetup",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "atributos": "0x7",
+      "tamano": 256,
+      "sha256": "5ca48382946dd6294323cc93ad2e3ce3705bdcb8836a5540e4247ca606d8782b",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPAmiTse",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "atributos": "0x7",
+      "tamano": 65,
+      "sha256": "2ccc1ceb1041efbf582b4decc50878234c2d2adb7829ffa23c92ed64105c8a38",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPC_SUPPORT",
+      "guid": "8208c5e9-1834-47aa-8c83-eb0b62dab642",
+      "atributos": "0x7",
+      "tamano": 16,
+      "sha256": "0e97456556ee06a4b1f1a3e39cb3389a4420f82eda0604de49ad93465fa9a5ba",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPPlatformLang",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "atributos": "0x7",
+      "tamano": 6,
+      "sha256": "8f180e8eb56eb34fc37481110a73f7205f34abe32ea1249ead41d5dd22fa6195",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPSetupData",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "atributos": "0x7",
+      "tamano": 118,
+      "sha256": "17761ad9ae7e7f7480a392bd4114e662908acf6391cae387d0db6b0b06564a6f",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPSignFlag",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPSkipBUCountdown",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPTimeout",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HideCdromBootOption",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HideFanAlwaysOn",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HideHPALCSataHdd",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HiiDB",
+      "guid": "1b838190-4625-4ead-abc9-cd5e6af18fe0",
+      "atributos": "0x6",
+      "tamano": 8,
+      "sha256": "04e2b040876907bcd524c8e2bd2479d8f1ef1248cb4c7d90bfa5f7f8e65b7ea2",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpBiosUpdCommand",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpBiosUpdStatus0",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpBiosUpdStatus1",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpForceDefultConfig",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "bceef655b5a034911f1c3718ce056531b45ef03b4c7b1f15629e867294011a7d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpOptaneStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpSysDiagCommand",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpSysDiagStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HwErrRecSupport",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IONVRAM-SYNCNOW-PROPERTY",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 24,
+      "sha256": "d0c13815bd3c4802ddec69560106ba48a0b457e132ae2963c7a8ab155790ccf4",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IccAdvancedSetupDataVar",
+      "guid": "64192dca-d034-49d2-a6de-65a829eb4c74",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "IdkKeyId",
+      "guid": "b3de75da-819c-4fd5-9f01-c3d49e8cbbd7",
+      "atributos": "0x7",
+      "tamano": 38,
+      "sha256": "dda96a689d18183454337fb23f4196dba03b089bee0a7b765ca212ca43db13cc",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "InitSetupVariable",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelOptaneHobSave",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 26,
+      "sha256": "6b18a9ad8dc2eb00e1b65f04c4f41ef3c9373b892b4a23ad2b535321dd16f79b",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelOptaneHobSave1",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 26,
+      "sha256": "4b8c6d26fa54bd8d70ed5339cda38f8bec6baf02489db3834175f689293dfe53",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelRstFeatures",
+      "guid": "ca2fc9c8-71e7-4f72-b433-c284456ff72b",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "38639b85ca763ba7c44dc58ce6a72f863dbb2fc3cddf17ecffc6f7c824343a47",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelVmdOsVariable",
+      "guid": "61a14fe8-4dab-4a19-b1e3-97fb23d09212",
+      "atributos": "0x7",
+      "tamano": 64,
+      "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "InternalDisallowTpmFlag",
+      "guid": "70fff0ff-a543-45b9-8be3-1bdb90412080",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "KEKDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 4296,
+      "sha256": "c526f7d739935c53af8c8ec6c2e5bacd4ad01d831c690c4c2e5e4fff1465991d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LimineLastBootedEntry",
+      "guid": "03884334-1756-4978-9c8c-86fb8998b4ea",
+      "atributos": "0x7",
+      "tamano": 22,
+      "sha256": "27cafb963785f86329eecfaf75cfd3accbc3ade5c51e0f02a91b3d96479e5412",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LimineLastBootedEntry",
+      "guid": "513ee0d0-6e43-cb05-b272-f146a2fcb88a",
+      "atributos": "0x7",
+      "tamano": 23,
+      "sha256": "eb1dd6a3253debd71fe68a77f5bb822197da01b703bdd73bfb9785c71366adf8",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderDevicePartUUID",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "atributos": "0x6",
+      "tamano": 74,
+      "sha256": "428b687fd7f1737f0a1153f64f05c473647a1743c6411e6202e94c353b986681",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderEntries",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "atributos": "0x6",
+      "tamano": 4000,
+      "sha256": "ddcac6435e15892d3881ec59adb1993def427e371a58e55b5dd786677146656c",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderEntrySelected",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "atributos": "0x6",
+      "tamano": 44,
+      "sha256": "5b852235c9f8e35ce80bb1968104d64cb2eac5089c6ac1332b8489c1669f0d30",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderFeatures",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "atributos": "0x6",
+      "tamano": 8,
+      "sha256": "3e690d14f5c2833ed3201d53dfbbcedda0a57abc249df615bb35f615e347f4ea",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderInfo",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "atributos": "0x6",
+      "tamano": 28,
+      "sha256": "b2262e6297977f53d7c9e755ada1e1f888adc7060b39abe5730cace79a27e8da",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderTimeExecUSec",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "atributos": "0x6",
+      "tamano": 18,
+      "sha256": "116c73b0b8c5a7fe5b492fc34e2b3f3eb36e96decdbc2071a4e9bbf8d800fc43",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderTimeInitUSec",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "atributos": "0x6",
+      "tamano": 18,
+      "sha256": "0397bfdeb3deda77c6f64ea8a6c42777d504e9035e3479b24cd5edcb9ef05d91",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LocationServicesEnabled",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MPMUnlock",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MSFTDebugPolicy",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MSysCfg",
+      "guid": "53fd8004-5c72-47df-b38f-b1e23965a809",
+      "atributos": "0x7",
+      "tamano": 100,
+      "sha256": "798f15ca7e131c946b8f57e04a6b44ed3a2c1148f042e4be0495db66e236b957",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MaximumTableSize",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "a2a2885325e4ab6f6a9aea9d8f7c97c8895c4fb6becea354943a9111d88a363d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MeSetup",
+      "guid": "5432122d-d034-49d2-a6de-65a829eb4c74",
+      "atributos": "0x7",
+      "tamano": 53,
+      "sha256": "382817f6c386f36bd6301db85f2eb4e31e30417e51e128294abeeb7500c45170",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "MeSetupStorage",
+      "guid": "5432122d-d034-49d2-a6de-65a829eb4c74",
+      "atributos": "0x7",
+      "tamano": 17,
+      "sha256": "3e8d43d19d8aaa6dcd917cb0250ac7e2937f90df562f65fef496d7cd85b1f336",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "MemoryOverwriteRequestControl",
+      "guid": "e20939be-32d4-41be-a150-897f85d49829",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MemoryOverwriteRequestControlLock",
+      "guid": "bb983ccf-151d-40e1-a07b-4a17be168292",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MonotonicCounter",
+      "guid": "01368881-c4ad-4b1d-b631-d57a8ec8db6b",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "3d6ece2cedbd6f56c9494aad20d3f49f3a558f2d0b136e09c69a62c988d137d8",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "NBGopPlatformData",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "atributos": "0x6",
+      "tamano": 2,
+      "sha256": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "NetworkStackVar",
+      "guid": "d1405d16-7afc-4695-bb12-41459d3695a2",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "3b5549aa668a42cfc54517d891ae33fa436f5b556ab65a8582c859ab51fbc9ad",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "NewHPSetupData",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "atributos": "0x7",
+      "tamano": 1024,
+      "sha256": "ec1971992dcade902a02f82dacd3191d96c933d477646ed12d27cf9a025cac62",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OCBt0080",
+      "guid": "4d1fda02-38c7-4a6a-9cc6-4bcca8b30102",
+      "atributos": "0x7",
+      "tamano": 300,
+      "sha256": "df07934a98012a70d31d164b8d4c89a9ff992c754491b624d695e3ae6473d61e",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OCBt0081",
+      "guid": "4d1fda02-38c7-4a6a-9cc6-4bcca8b30102",
+      "atributos": "0x7",
+      "tamano": 78,
+      "sha256": "806a45fb1615c6fd9c02e4f870c550527669757445a9af9259bcaf6364585189",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OCBtOrder",
+      "guid": "4d1fda02-38c7-4a6a-9cc6-4bcca8b30102",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "8509b81230019d2ad970d970f791dfbdc8caf54f5c594fcd327cef9feed206c1",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OEMDeviceStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 8,
+      "sha256": "5b674c8cf5a0f85724dccf6e13b891571241d18401992e96dfe58e9cae0a1ac8",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OOBE",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OfflineUniqueIDEKPub",
+      "guid": "eaec226f-c9a3-477a-a826-ddc716cdc0e3",
+      "atributos": "0x7",
+      "tamano": 256,
+      "sha256": "df862c39e22f0446ee81b3de0abf007e4dc7f04878746121f1f49a238db62c3f",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OfflineUniqueIDEKPubCRC",
+      "guid": "eaec226f-c9a3-477a-a826-ddc716cdc0e3",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "792ea2a48a58a0457fc445126735c5a0414a1cf647247d40f1ba8a60a7aa5da2",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OptVar",
+      "guid": "1bad711c-d451-4241-b1f3-8531815e0c7a",
+      "atributos": "0x7",
+      "tamano": 6,
+      "sha256": "6faef3b5c3cbcf46bcdfd8a8eebe3a101c9e5f8e519f3e67382a80d76907e892",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OsIndications",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OsIndicationsSupported",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 8,
+      "sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PBRDevicePath",
+      "guid": "a9b5f8d2-cb6d-42c2-bc01-b5ffaae4335e",
+      "atributos": "0x7",
+      "tamano": 536,
+      "sha256": "aa096860f0506b0d8b4ca4009276384c473b8b929e2b2d4f9e2d38af45e3447e",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PCI_COMMON",
+      "guid": "aca9f304-21e2-4852-9875-7ff4881d67a5",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "2f99cd08d148f6c4ded50cc69665ed646c5c11fb539abbc39f0723c767800dc6",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "PKDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 1228,
+      "sha256": "29ecc0a0ae7ccb1675503601e5259ddda6cabb0be44c50e37e5ea385d9f16d86",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PchSetup",
+      "guid": "4570b7f1-ade8-4943-8dc3-406472842384",
+      "atributos": "0x7",
+      "tamano": 1736,
+      "sha256": "fc6caa1aeb51bc70c0f505469d1e470983d472dca3e08fd23a366b0597377943",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "PendingAction",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PlatformKey",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PlatformLang",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 6,
+      "sha256": "8f180e8eb56eb34fc37481110a73f7205f34abe32ea1249ead41d5dd22fa6195",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "PlatformLangCodes",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 32,
+      "sha256": "f7ac12dd6ef477aea6847cf50a06212ecdfa9e0d9efde2aa90352c5632284ad3",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PlatformLangDefault",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 6,
+      "sha256": "8f180e8eb56eb34fc37481110a73f7205f34abe32ea1249ead41d5dd22fa6195",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PostTpmDetect",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PreviousSecureBoot",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PreviousTpmDevice",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ROM_CMN",
+      "guid": "97cdc6be-7792-4782-ba6d-e6e3bb56acd8",
+      "atributos": "0x7",
+      "tamano": 312,
+      "sha256": "2b51ee32de718d936bdeeaf20d6eaa0bfd0861303ee44031540dc6ab06563c4b",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "RecoveryImagePolicy",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "RemapportPathMapping",
+      "guid": "e5e0e2b2-5f15-4a5d-b208-42535541c680",
+      "atributos": "0x7",
+      "tamano": 11,
+      "sha256": "a9299657f9d0fe963f824d417a4d21ffe273e4d7da24b24095f4672dc097a762",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "RstOptaneConfig",
+      "guid": "4da4f952-2516-4d06-8975-65036403a8c7",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "RtcLostPower",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SADS",
+      "guid": "42780dd5-9a7d-404c-80e4-7f7094360394",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "fcf0a6c700dd13e274b6fba8deea8dd9b26e4eedde3495717cac8408c9c5177f",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SADS",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "fcf0a6c700dd13e274b6fba8deea8dd9b26e4eedde3495717cac8408c9c5177f",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SIDSUPPORT",
+      "guid": "7d3dceee-cbce-4ea7-8709-6e552f1edbde",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SPLC",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 9,
+      "sha256": "c12aa228ff0ca73b3c3de1f180b946bfad58ac5e030c897baf198235cac4409a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SaSetup",
+      "guid": "72c5e28c-7783-43a1-8767-fad73fccafa4",
+      "atributos": "0x7",
+      "tamano": 1088,
+      "sha256": "cf1bafd2238ca9dd0d854fa6221fc0375f2483eb28a22538678dfa9609c64a21",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "SdioDevConfiguration",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "atributos": "0x7",
+      "tamano": 82,
+      "sha256": "10cc3c382b13ad9246b74708d03528d294522c558727bd2ed4a242bfb7cf0c3f",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "SecureBoot",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SecureBootSetup",
+      "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "atributos": "0x7",
+      "tamano": 7,
+      "sha256": "926bd18700e14d0a029dbd3fdd2c5b8d94b62a757027152869a1170225cbbaa5",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "Setup",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "atributos": "0x7",
+      "tamano": 2722,
+      "sha256": "8b62345e8e04db9127b12786fe85637af705769d19bf4ad0508ad82ea42fcff1",
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "SetupDefault",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 2722,
+      "sha256": "f8ed077a8480d34995a8ff96c8e9859adedc912951f402488442dee05e8c79eb",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SetupMode",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SiSetup",
+      "guid": "aaf8e719-48f8-4099-a6f7-645fbd694c3d",
+      "atributos": "0x7",
+      "tamano": 7,
+      "sha256": "837885c8f8091aeaeb9ec3c3f85a6ff470a415e610b8ba3e49f9b33c9cf9d619",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "SignatureSupport",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 144,
+      "sha256": "f8b3f359e3073393d6acc06daff98b5600fc096fe2b75994cb1136c501245fb5",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SioSetupData",
+      "guid": "6b0cc1bc-910f-411e-b6cb-0e314d0bb8c1",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "SmbiosEntryPointTable",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "08e6a3bce997689a66e4ded26234fa77bf83fd8677466d2b283c9f2fdbd125f7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SmbiosEntryPointTableF000",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SmbiosScratchBuffer",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "63f1920d168177c595d23b97cc767e05d1e435a73cd6db5cd8045acfe8f65bb8",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SmbiosV3EntryPointTable",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "a514ef4200b0e98b7cdb27685094a965ff9d08cadd7689c84d253e97b4b69e17",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SpeakerID",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "StdDefaults",
+      "guid": "4599d26f-1a11-49b8-b91f-858745cff824",
+      "atributos": "0x7",
+      "tamano": 7794,
+      "sha256": "76e882514ddf6e19d153d5439a2bd3875006b57ccdff9b641926469d3e274df0",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysCfg",
+      "guid": "53fd8004-5c72-47df-b38f-b1e23965a809",
+      "atributos": "0x7",
+      "tamano": 100,
+      "sha256": "798f15ca7e131c946b8f57e04a6b44ed3a2c1148f042e4be0495db66e236b957",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysDiagsBiosData",
+      "guid": "5e1affe6-e52f-4c15-960a-8f87405004b6",
+      "atributos": "0x6",
+      "tamano": 76,
+      "sha256": "3dc96e0f7841384c809908e55ef89a7c067243b3816914368cc2d964829af54e",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysDiagsBiosData2010",
+      "guid": "14090d43-63e6-4aa6-8269-df5b8b8c4ce4",
+      "atributos": "0x6",
+      "tamano": 76,
+      "sha256": "6f1dceda4bb66f68f024182b011a7bd13132b6d502db31c28925aeb8e601f0d9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysDiagsBiosData2010",
+      "guid": "e090f249-2355-48fc-9bee-9b1ef9b16eb1",
+      "atributos": "0x6",
+      "tamano": 76,
+      "sha256": "6f1dceda4bb66f68f024182b011a7bd13132b6d502db31c28925aeb8e601f0d9",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SystemAudioVolume",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SystemAudioVolumeDB",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "d0752b60adb148ca0b3b4d2591874e2dabd346373e731c27463d65b449cc234c",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TPMPERBIOSFLAGS",
+      "guid": "7d3dceee-cbce-4ea7-8709-6e552f1edbde",
+      "atributos": "0x7",
+      "tamano": 6,
+      "sha256": "008795a0bdabc5de2b85b7745bafa987e20aabea7c63083d59afc4980ef70207",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TimeOutDefault",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Timeout",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "TopSwapUnlockBb",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TpmOldvar",
+      "guid": "135902e7-9709-4b41-8fd2-4069daf0546a",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TpmServFlags",
+      "guid": "7d3dceee-cbce-4ea7-8709-6e552f1edbde",
+      "atributos": "0x6",
+      "tamano": 8,
+      "sha256": "9dab1042ffb81b2e940b8641bac011e6f5ce514c63431961eee772c2f47a611d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "UefiFixedBootNum",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 2,
+      "sha256": "c0ba8a33ac67f44abff5984dfbb6f56c46b880ac2b86e1f23e7fa9c402c53ae7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "UnlockIDCopy",
+      "guid": "eaec226f-c9a3-477a-a826-ddc716cdc0e3",
+      "atributos": "0x7",
+      "tamano": 32,
+      "sha256": "c51c384c4e3c2ba299857ff14785161ff18bf4d1a554dfc3724ccbf83e0a1f19",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "UsbSupport",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "atributos": "0x7",
+      "tamano": 49,
+      "sha256": "48e04bcd890732c45fbd1883e7e41f627ec77b9d7d686189b4fa784e01466439",
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "VendorKeys",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WAND",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 7,
+      "sha256": "8ed7ecad7b69a27c788db9132103d3b30410e21cc295515e69c49c1dd766fd96",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WGDS",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 19,
+      "sha256": "baef30fba5bc69da326cad701965241fff1d82954e9994d8b56c22bf8d05e29b",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WRDD",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 3,
+      "sha256": "b5ed7a84c45dbcbee428866617898a4d6b0d8aeae29e42deef43e61b15ee4603",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WRDS",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "atributos": "0x7",
+      "tamano": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WiMAXModuleID",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WindowsToGo",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "atributos": "0x6",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WriteOnceStatus",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "atributos": "0x7",
+      "tamano": 64,
+      "sha256": "e0205519f6bcde4208fd5e9aece72f518eb4ce5879ca1832a6cb221d534a2d7e",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "auto-boot",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "backlight-level",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 2,
+      "sha256": "e2da7787d8252df7b19ca247c901d29c6c1de28b2694f23202a198b2515d7382",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "battery-health",
+      "guid": "735b3b05-2634-4253-9db8-5a048b418e3d",
+      "atributos": "0x7",
+      "tamano": 365,
+      "sha256": "00f65f98b0c52e3993917c441a081220e23fe69bd91c6e7d4b9b452e04723e07",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "bluetoothExternalDongleFailed",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "bluetoothInternalControllerInfo",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 14,
+      "sha256": "e7ecebbc590bc88b3761fa6cd03d749f87463dabb67021a5c6768c25ec68b3f2",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "boot-args",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 239,
+      "sha256": "30d851d4fbcd6f276d169cb8d3ff4c376763b28ef63cc0f2a779d7f086cdb3c4",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "boot-feature-usage",
+      "guid": "62bf9b1c-8568-48ee-85dc-dd3057660863",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "c6e8790d2e2c7e9d9e16dbd7f997d8fcf9f811b555c337a50ebb67de69b62f12",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "csr-active-config",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 4,
+      "sha256": "6d9596b582f24ab30254a8e94e86fb3650db29069703cea3d82e3499f5f411f7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "current-network",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 192,
+      "sha256": "e61224c91c93786ee281588f501aedf20ca1ad69a967c0adc0ae665161ce3e6f",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "dbDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 5765,
+      "sha256": "fb51c8f70f65adc72bc5a92ff0976bc310a6eccb216a2db79bc7d702286888ed",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "dbx",
+      "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
+      "atributos": "0x27",
+      "tamano": 10616,
+      "sha256": "0dafa5d8a9070ec3041bb028f260eb0d92a95c758f46f8490dd2303a0b285cfd",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "dbxDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "atributos": "0x6",
+      "tamano": 11064,
+      "sha256": "b4d9c8a7a6588949dd382e931c0777fb382dc4b7ec7efc7c73c2f07c2cea1922",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "efi-boot-device",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 444,
+      "sha256": "15ac6ed86fa800e5c0c814c5d9567371c7ec0d9b51c9fbcd0eaa2ef2752b774d",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "efi-boot-device-data",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 276,
+      "sha256": "ace3cd097738689991da8cc4e1ac5a3319188ca325c2e5cbe07f4d597330b6f7",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fm-spstatus",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 3,
+      "sha256": "f9171164593756e56fb197327b529a4955590566560dbe62d586bff41be9d297",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fmm-computer-name",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 26,
+      "sha256": "a3655fde8114a71a683f204f7dbeaa1a56fc82a28ee496917ffdd2210755cd0c",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fmm-mobileme-token-FMM",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 951,
+      "sha256": "d15a6ea4f56cc648f4e7f97f818391f0038c61f0e068e600f1c1bfed433e5209",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fmm-mobileme-token-FMM-BridgeHasAccount",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 21,
+      "sha256": "c7b5bafcb09fb3e0b975d5d886ec8b7cb8b69f591ded1f7060a90c027a3b6083",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "multiupdater-retry-limits",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "multiupdater-state",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 12,
+      "sha256": "ca888f40c3caca805b37a5434c75de5550616e0795e7602fb91156f22dd90851",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "preferred-count",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 8,
+      "sha256": "a111f275cc2e7588000001d300a31e76336d15b9d314cd1a1d8f3d3556975eed",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "preferred-networks",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 1920,
+      "sha256": "ff7b8d62ad05dd473472b9c87101eddf045169a1ca65c4ec5770fce542a9038b",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "prev-lang-diags:kbd",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 6,
+      "sha256": "8f180e8eb56eb34fc37481110a73f7205f34abe32ea1249ead41d5dd22fa6195",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "prev-lang:kbd",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 7,
+      "sha256": "ba0ea6392a29c6177df49ccf50badae6be09fe521cb74d4988e3e2889d81ff5e",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "previous-system-uuid",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 36,
+      "sha256": "387f881d495ee70d00b1338448b9c8904093a2dbad4394202ea3efb35fe64f58",
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "run-efi-updater",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "atributos": "0x7",
+      "tamano": 3,
+      "sha256": "511a5d61e579e32d7a0329f681e54c26440084a69a7ce1c3c3f837a96e06aa29",
+      "igual_a_default_imagen": "N/A"
+    }
+  ],
+  "resumen": [
+    {
+      "variable": "AAPL,PanicInfo000K",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 768,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AAPL,PanicInfo000L",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 768,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AAPL,PanicInfo000M",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 605,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AAPL,PathProperties0000",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 310,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ALCSetup",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "tamano": 256,
+      "preguntas_mapeadas": 18,
+      "offsets_unicos": 18,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "AMITCGPPIVAR",
+      "guid": "a8a2093b-fefa-43c1-8e62-ce526847265e",
+      "tamano": 24,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AMITSESetup",
+      "guid": "c811fa38-42c8-4579-a9bb-60e94eddfb34",
+      "tamano": 65,
+      "preguntas_mapeadas": 5,
+      "offsets_unicos": 3,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "AUTOPILOT_MARKER",
+      "guid": "616e2ea6-af89-7eb3-f2ef-4e47368a657b",
+      "tamano": 39,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "AmiWrapperSetup",
+      "guid": "c61c31a3-cb5d-46dd-9fe5-8a82bbc72483",
+      "tamano": 5,
+      "preguntas_mapeadas": 3,
+      "offsets_unicos": 3,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "AuditMode",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BRDS",
+      "guid": "42780dd5-9a7d-404c-80e4-7f7094360394",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BTModuleID",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BluetoothUHEDevices",
+      "guid": "24a6edcb-ebb6-490b-a455-fc9e8fab5366",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0000",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 140,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0001",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 138,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0002",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 118,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0003",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 300,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0004",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 124,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0007",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 110,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot000B",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 184,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Boot0080",
+      "guid": "a5ce328c-769d-11e9-94c7-8c85906bac48",
+      "tamano": 284,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootCurrent",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootMediaInfo",
+      "guid": "5bd6b672-b6ea-4d6a-b590-18a932b78794",
+      "tamano": 12,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootOptionSupport",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootOrder",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 14,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BootOrder",
+      "guid": "a5ce328c-769d-11e9-94c7-8c85906bac48",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BugCheckCode",
+      "guid": "ba57e015-65b3-4c3c-b274-659192f699e3",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BugCheckParameter1",
+      "guid": "ba57e015-65b3-4c3c-b274-659192f699e3",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "BugCheckProgress",
+      "guid": "ba57e015-65b3-4c3c-b274-659192f699e3",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "CleanNvram",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConIn",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 34,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConInDev",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 34,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConOut",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 30,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ConOutDev",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 30,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "CpuSetup",
+      "guid": "b08f97ff-e6e8-4193-a997-5e9e9b0adb32",
+      "tamano": 585,
+      "preguntas_mapeadas": 270,
+      "offsets_unicos": 270,
+      "ajustes_distintos_al_default": 23,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "CurrentPolicy",
+      "guid": "77fa9abd-0359-4d32-bd60-28f4e78f784b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DebugConfigData",
+      "guid": "de0a5e74-4e3e-3d96-a440-2c96ecbd3c97",
+      "tamano": 17,
+      "preguntas_mapeadas": 13,
+      "offsets_unicos": 13,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "DeployedMode",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DeploymentModeNv",
+      "guid": "97e8965f-c761-4f48-b6e4-9ffa9cb2a2d6",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DeviceLinkCreationTimeUtc",
+      "guid": "b3de75da-819c-4fd5-9f01-c3d49e8cbbd7",
+      "tamano": 20,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DeviceLinkId",
+      "guid": "b3de75da-819c-4fd5-9f01-c3d49e8cbbd7",
+      "tamano": 38,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "DisplayTpmMsg",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "EWRD",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 33,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "EfiTime",
+      "guid": "9d0da369-540b-46f8-85a0-2b5f2c301e15",
+      "tamano": 3,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ErrOut",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 30,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ErrOutDev",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 30,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FactoryCmdData",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FactoryCmdStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FeatureByteFlag",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "FixedBootNum",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 2,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ForceDisplayRotationInEFI",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "GNVS_PTR",
+      "guid": "0a602c5b-05a0-40c4-9181-edcd891d0013",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "GPC",
+      "guid": "42780dd5-9a7d-404c-80e4-7f7094360394",
+      "tamano": 13,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "GPC",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 13,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPALCSetup",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "tamano": 256,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPAmiTse",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "tamano": 65,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPC_SUPPORT",
+      "guid": "8208c5e9-1834-47aa-8c83-eb0b62dab642",
+      "tamano": 16,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPPlatformLang",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "tamano": 6,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPSetupData",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "tamano": 118,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPSignFlag",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPSkipBUCountdown",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HPTimeout",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HideCdromBootOption",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HideFanAlwaysOn",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HideHPALCSataHdd",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HiiDB",
+      "guid": "1b838190-4625-4ead-abc9-cd5e6af18fe0",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpBiosUpdCommand",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpBiosUpdStatus0",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpBiosUpdStatus1",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpForceDefultConfig",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpOptaneStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpSysDiagCommand",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HpSysDiagStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "HwErrRecSupport",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IONVRAM-SYNCNOW-PROPERTY",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 24,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IccAdvancedSetupDataVar",
+      "guid": "64192dca-d034-49d2-a6de-65a829eb4c74",
+      "tamano": 8,
+      "preguntas_mapeadas": 7,
+      "offsets_unicos": 7,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "IdkKeyId",
+      "guid": "b3de75da-819c-4fd5-9f01-c3d49e8cbbd7",
+      "tamano": 38,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "InitSetupVariable",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelOptaneHobSave",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 26,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelOptaneHobSave1",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 26,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelRstFeatures",
+      "guid": "ca2fc9c8-71e7-4f72-b433-c284456ff72b",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "IntelVmdOsVariable",
+      "guid": "61a14fe8-4dab-4a19-b1e3-97fb23d09212",
+      "tamano": 64,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "InternalDisallowTpmFlag",
+      "guid": "70fff0ff-a543-45b9-8be3-1bdb90412080",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "KEKDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 4296,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LimineLastBootedEntry",
+      "guid": "03884334-1756-4978-9c8c-86fb8998b4ea",
+      "tamano": 22,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LimineLastBootedEntry",
+      "guid": "513ee0d0-6e43-cb05-b272-f146a2fcb88a",
+      "tamano": 23,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderDevicePartUUID",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "tamano": 74,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderEntries",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "tamano": 4000,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderEntrySelected",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "tamano": 44,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderFeatures",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderInfo",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "tamano": 28,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderTimeExecUSec",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "tamano": 18,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LoaderTimeInitUSec",
+      "guid": "4a67b082-0a4c-41cf-b6c7-440b29bb8c4f",
+      "tamano": 18,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "LocationServicesEnabled",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MPMUnlock",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MSFTDebugPolicy",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MSysCfg",
+      "guid": "53fd8004-5c72-47df-b38f-b1e23965a809",
+      "tamano": 100,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MaximumTableSize",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MeSetup",
+      "guid": "5432122d-d034-49d2-a6de-65a829eb4c74",
+      "tamano": 53,
+      "preguntas_mapeadas": 24,
+      "offsets_unicos": 24,
+      "ajustes_distintos_al_default": 3,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "MeSetupStorage",
+      "guid": "5432122d-d034-49d2-a6de-65a829eb4c74",
+      "tamano": 17,
+      "preguntas_mapeadas": 7,
+      "offsets_unicos": 7,
+      "ajustes_distintos_al_default": 3,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "MemoryOverwriteRequestControl",
+      "guid": "e20939be-32d4-41be-a150-897f85d49829",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MemoryOverwriteRequestControlLock",
+      "guid": "bb983ccf-151d-40e1-a07b-4a17be168292",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "MonotonicCounter",
+      "guid": "01368881-c4ad-4b1d-b631-d57a8ec8db6b",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "NBGopPlatformData",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "tamano": 2,
+      "preguntas_mapeadas": 2,
+      "offsets_unicos": 2,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "NetworkStackVar",
+      "guid": "d1405d16-7afc-4695-bb12-41459d3695a2",
+      "tamano": 8,
+      "preguntas_mapeadas": 7,
+      "offsets_unicos": 7,
+      "ajustes_distintos_al_default": 3,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "NewHPSetupData",
+      "guid": "206bc44a-c8a7-4000-896f-0da25fb37702",
+      "tamano": 1024,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OCBt0080",
+      "guid": "4d1fda02-38c7-4a6a-9cc6-4bcca8b30102",
+      "tamano": 300,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OCBt0081",
+      "guid": "4d1fda02-38c7-4a6a-9cc6-4bcca8b30102",
+      "tamano": 78,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OCBtOrder",
+      "guid": "4d1fda02-38c7-4a6a-9cc6-4bcca8b30102",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OEMDeviceStatus",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 8,
+      "preguntas_mapeadas": 3,
+      "offsets_unicos": 3,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OOBE",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OfflineUniqueIDEKPub",
+      "guid": "eaec226f-c9a3-477a-a826-ddc716cdc0e3",
+      "tamano": 256,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OfflineUniqueIDEKPubCRC",
+      "guid": "eaec226f-c9a3-477a-a826-ddc716cdc0e3",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OptVar",
+      "guid": "1bad711c-d451-4241-b1f3-8531815e0c7a",
+      "tamano": 6,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OsIndications",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "OsIndicationsSupported",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PBRDevicePath",
+      "guid": "a9b5f8d2-cb6d-42c2-bc01-b5ffaae4335e",
+      "tamano": 536,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PCI_COMMON",
+      "guid": "aca9f304-21e2-4852-9875-7ff4881d67a5",
+      "tamano": 8,
+      "preguntas_mapeadas": 6,
+      "offsets_unicos": 6,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "PKDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 1228,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PchSetup",
+      "guid": "4570b7f1-ade8-4943-8dc3-406472842384",
+      "tamano": 1736,
+      "preguntas_mapeadas": 1288,
+      "offsets_unicos": 1286,
+      "ajustes_distintos_al_default": 16,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "PendingAction",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PlatformKey",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PlatformLang",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 6,
+      "preguntas_mapeadas": 2,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "PlatformLangCodes",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 32,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PlatformLangDefault",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 6,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PostTpmDetect",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PreviousSecureBoot",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "PreviousTpmDevice",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "ROM_CMN",
+      "guid": "97cdc6be-7792-4782-ba6d-e6e3bb56acd8",
+      "tamano": 312,
+      "preguntas_mapeadas": 2,
+      "offsets_unicos": 2,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "RecoveryImagePolicy",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "RemapportPathMapping",
+      "guid": "e5e0e2b2-5f15-4a5d-b208-42535541c680",
+      "tamano": 11,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "RstOptaneConfig",
+      "guid": "4da4f952-2516-4d06-8975-65036403a8c7",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "RtcLostPower",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SADS",
+      "guid": "42780dd5-9a7d-404c-80e4-7f7094360394",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SADS",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SIDSUPPORT",
+      "guid": "7d3dceee-cbce-4ea7-8709-6e552f1edbde",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SPLC",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 9,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SaSetup",
+      "guid": "72c5e28c-7783-43a1-8767-fad73fccafa4",
+      "tamano": 1088,
+      "preguntas_mapeadas": 847,
+      "offsets_unicos": 847,
+      "ajustes_distintos_al_default": 33,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "SdioDevConfiguration",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "tamano": 82,
+      "preguntas_mapeadas": 18,
+      "offsets_unicos": 18,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "SecureBoot",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SecureBootSetup",
+      "guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "tamano": 7,
+      "preguntas_mapeadas": 3,
+      "offsets_unicos": 3,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "Setup",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "tamano": 2722,
+      "preguntas_mapeadas": 1342,
+      "offsets_unicos": 1326,
+      "ajustes_distintos_al_default": 11,
+      "igual_a_default_imagen": "NO"
+    },
+    {
+      "variable": "SetupDefault",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 2722,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SetupMode",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SiSetup",
+      "guid": "aaf8e719-48f8-4099-a6f7-645fbd694c3d",
+      "tamano": 7,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "SignatureSupport",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 144,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SioSetupData",
+      "guid": "6b0cc1bc-910f-411e-b6cb-0e314d0bb8c1",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "SmbiosEntryPointTable",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SmbiosEntryPointTableF000",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SmbiosScratchBuffer",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SmbiosV3EntryPointTable",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SpeakerID",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "StdDefaults",
+      "guid": "4599d26f-1a11-49b8-b91f-858745cff824",
+      "tamano": 7794,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysCfg",
+      "guid": "53fd8004-5c72-47df-b38f-b1e23965a809",
+      "tamano": 100,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysDiagsBiosData",
+      "guid": "5e1affe6-e52f-4c15-960a-8f87405004b6",
+      "tamano": 76,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysDiagsBiosData2010",
+      "guid": "14090d43-63e6-4aa6-8269-df5b8b8c4ce4",
+      "tamano": 76,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SysDiagsBiosData2010",
+      "guid": "e090f249-2355-48fc-9bee-9b1ef9b16eb1",
+      "tamano": 76,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SystemAudioVolume",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "SystemAudioVolumeDB",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TPMPERBIOSFLAGS",
+      "guid": "7d3dceee-cbce-4ea7-8709-6e552f1edbde",
+      "tamano": 6,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TimeOutDefault",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "Timeout",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 2,
+      "preguntas_mapeadas": 2,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "TopSwapUnlockBb",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TpmOldvar",
+      "guid": "135902e7-9709-4b41-8fd2-4069daf0546a",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "TpmServFlags",
+      "guid": "7d3dceee-cbce-4ea7-8709-6e552f1edbde",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "UefiFixedBootNum",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 2,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "UnlockIDCopy",
+      "guid": "eaec226f-c9a3-477a-a826-ddc716cdc0e3",
+      "tamano": 32,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "UsbSupport",
+      "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+      "tamano": 49,
+      "preguntas_mapeadas": 43,
+      "offsets_unicos": 43,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "SI"
+    },
+    {
+      "variable": "VendorKeys",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WAND",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 7,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WGDS",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 19,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WRDD",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 3,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WRDS",
+      "guid": "92daaf2f-c02b-455b-b2ec-f5a3594f4aea",
+      "tamano": 12,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WiMAXModuleID",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WindowsToGo",
+      "guid": "0ee72c08-8185-427a-a58a-855b78b7ba0b",
+      "tamano": 1,
+      "preguntas_mapeadas": 1,
+      "offsets_unicos": 1,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "WriteOnceStatus",
+      "guid": "4b3082a3-80c6-4d7e-9cd0-583917265df1",
+      "tamano": 64,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "auto-boot",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "backlight-level",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 2,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "battery-health",
+      "guid": "735b3b05-2634-4253-9db8-5a048b418e3d",
+      "tamano": 365,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "bluetoothExternalDongleFailed",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 1,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "bluetoothInternalControllerInfo",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 14,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "boot-args",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 239,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "boot-feature-usage",
+      "guid": "62bf9b1c-8568-48ee-85dc-dd3057660863",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "csr-active-config",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 4,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "current-network",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 192,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "dbDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 5765,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "dbx",
+      "guid": "d719b2cb-3d3a-4596-a3bc-dad00e67656f",
+      "tamano": 10616,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "dbxDefault",
+      "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c",
+      "tamano": 11064,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "efi-boot-device",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 444,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "efi-boot-device-data",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 276,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fm-spstatus",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 3,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fmm-computer-name",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 26,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fmm-mobileme-token-FMM",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 951,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "fmm-mobileme-token-FMM-BridgeHasAccount",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 21,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "multiupdater-retry-limits",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "multiupdater-state",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 12,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "preferred-count",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 8,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "preferred-networks",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 1920,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "prev-lang-diags:kbd",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 6,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "prev-lang:kbd",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 7,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "previous-system-uuid",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 36,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    },
+    {
+      "variable": "run-efi-updater",
+      "guid": "7c436110-ab2a-4bbb-a880-fe41995c9f82",
+      "tamano": 3,
+      "preguntas_mapeadas": 0,
+      "offsets_unicos": 0,
+      "ajustes_distintos_al_default": 0,
+      "igual_a_default_imagen": "N/A"
+    }
+  ],
+  "cambios": [
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x1",
+      "ancho_bytes": 1,
+      "nombres": "CPU Flex Ratio Settings",
+      "tipos": "Numeric",
+      "valor_vivo": "30 (0x1E)",
+      "raw_vivo": "1e",
+      "valor_default_imagen": "20 (0x14)",
+      "raw_default_imagen": "14",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "20",
+      "opciones": "Min=0; Max=63; Step=0",
+      "formularios": "CPU Configuration"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x17",
+      "ancho_bytes": 4,
+      "nombres": "Power Limit 1",
+      "tipos": "Numeric",
+      "valor_vivo": "28000 (0x6D60)",
+      "raw_vivo": "606d0000",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00000000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=4095875; Step=125",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x1B",
+      "ancho_bytes": 1,
+      "nombres": "Power Limit 1 Override",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Disabled=0; Enabled=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x1C",
+      "ancho_bytes": 1,
+      "nombres": "Power Limit 1 Time Window",
+      "tipos": "OneOf",
+      "valor_vivo": "28 (28)",
+      "raw_vivo": "1c",
+      "valor_default_imagen": "0 (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "0=0; 1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7; 8=8; 10=10; 12=12; 14=14; 16=16; 20=20; 24=24; 28=28; 32=32; 40=40; 48=48; 56=56; 64=64; 80=80; 96=96; 112=112; 128=128",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x1E",
+      "ancho_bytes": 4,
+      "nombres": "Power Limit 2",
+      "tipos": "Numeric",
+      "valor_vivo": "35000 (0x88B8)",
+      "raw_vivo": "b8880000",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00000000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=4095875; Step=125",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x2B",
+      "ancho_bytes": 4,
+      "nombres": "Power Limit 4",
+      "tipos": "Numeric",
+      "valor_vivo": "48000 (0xBB80)",
+      "raw_vivo": "80bb0000",
+      "valor_default_imagen": "75000 (0x124F8)",
+      "raw_default_imagen": "f8240100",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "75000",
+      "opciones": "Min=0; Max=1023875; Step=125",
+      "formularios": "CPU - Power Management Control"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x31",
+      "ancho_bytes": 1,
+      "nombres": "Platform PL1 Enable",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Disabled=0*; Enabled=1",
+      "formularios": "CPU - Power Management Control"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x32",
+      "ancho_bytes": 4,
+      "nombres": "Platform PL1 Power",
+      "tipos": "Numeric",
+      "valor_vivo": "28000 (0x6D60)",
+      "raw_vivo": "606d0000",
+      "valor_default_imagen": "15000 (0x3A98)",
+      "raw_default_imagen": "983a0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "15000",
+      "opciones": "Min=0; Max=4095875; Step=125",
+      "formularios": "CPU - Power Management Control"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x37",
+      "ancho_bytes": 1,
+      "nombres": "Platform PL2 Enable",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Disabled=0*; Enabled=1",
+      "formularios": "CPU - Power Management Control"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xD6",
+      "ancho_bytes": 1,
+      "nombres": "1-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xD7",
+      "ancho_bytes": 1,
+      "nombres": "2-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xD8",
+      "ancho_bytes": 1,
+      "nombres": "3-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xD9",
+      "ancho_bytes": 1,
+      "nombres": "4-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xDA",
+      "ancho_bytes": 1,
+      "nombres": "5-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xDB",
+      "ancho_bytes": 1,
+      "nombres": "6-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xDC",
+      "ancho_bytes": 1,
+      "nombres": "7-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xDD",
+      "ancho_bytes": 1,
+      "nombres": "8-Core Turbo Ratio Limit Ratio (TRLR) Override",
+      "tipos": "Numeric",
+      "valor_vivo": "41 (0x29)",
+      "raw_vivo": "29",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=83; Step=1",
+      "formularios": "  View/Configure Turbo Options"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0xE4",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x135",
+      "ancho_bytes": 1,
+      "nombres": "OverClocking Feature",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Disabled=0*; Enabled=1",
+      "formularios": "OverClocking Performance Menu"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x13B",
+      "ancho_bytes": 2,
+      "nombres": "Core Voltage Offset",
+      "tipos": "Numeric",
+      "valor_vivo": "50 (0x32)",
+      "raw_vivo": "3200",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=1000; Step=1",
+      "formularios": "Processor"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x13D",
+      "ancho_bytes": 1,
+      "nombres": "Offset Prefix",
+      "tipos": "OneOf",
+      "valor_vivo": "- (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "+ (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "+ (0)",
+      "opciones": "+=0*; -=1",
+      "formularios": "Processor"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x147",
+      "ancho_bytes": 2,
+      "nombres": "Ring Voltage Offset",
+      "tipos": "Numeric",
+      "valor_vivo": "50 (0x32)",
+      "raw_vivo": "3200",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=1000; Step=1",
+      "formularios": "Ring"
+    },
+    {
+      "varstore": "CpuSetup",
+      "varstore_guid": "B08F97FF-E6E8-4193-A997-5E9E9B0ADB32",
+      "offset": "0x149",
+      "ancho_bytes": 1,
+      "nombres": "Offset Prefix",
+      "tipos": "OneOf",
+      "valor_vivo": "- (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "+ (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "+ (0)",
+      "opciones": "+=0*; -=1",
+      "formularios": "Ring"
+    },
+    {
+      "varstore": "MeSetup",
+      "varstore_guid": "5432122D-D034-49D2-A6DE-65A829EB4C74",
+      "offset": "0x2",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "3 (0x3)",
+      "raw_vivo": "03",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "MeSetup",
+      "varstore_guid": "5432122D-D034-49D2-A6DE-65A829EB4C74",
+      "offset": "0x10",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "MeSetup",
+      "varstore_guid": "5432122D-D034-49D2-A6DE-65A829EB4C74",
+      "offset": "0x1F",
+      "ancho_bytes": 1,
+      "nombres": "PET Progress",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "ASF Configuration"
+    },
+    {
+      "varstore": "MeSetupStorage",
+      "varstore_guid": "5432122D-D034-49D2-A6DE-65A829EB4C74",
+      "offset": "0x7",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "MeSetupStorage",
+      "varstore_guid": "5432122D-D034-49D2-A6DE-65A829EB4C74",
+      "offset": "0x8",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "MeSetupStorage",
+      "varstore_guid": "5432122D-D034-49D2-A6DE-65A829EB4C74",
+      "offset": "0xD",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "NetworkStackVar",
+      "varstore_guid": "D1405D16-7AFC-4695-BB12-41459D3695A2",
+      "offset": "0x0",
+      "ancho_bytes": 1,
+      "nombres": "Network Stack",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Disabled=0; Enabled=1",
+      "formularios": "Network Stack Configuration"
+    },
+    {
+      "varstore": "NetworkStackVar",
+      "varstore_guid": "D1405D16-7AFC-4695-BB12-41459D3695A2",
+      "offset": "0x1",
+      "ancho_bytes": 1,
+      "nombres": "IPv4 PXE Support",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Disabled=0; Enabled=1",
+      "formularios": "Network Stack Configuration"
+    },
+    {
+      "varstore": "NetworkStackVar",
+      "varstore_guid": "D1405D16-7AFC-4695-BB12-41459D3695A2",
+      "offset": "0x2",
+      "ancho_bytes": 1,
+      "nombres": "IPv6 PXE Support",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Disabled=0; Enabled=1",
+      "formularios": "Network Stack Configuration"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x2B",
+      "ancho_bytes": 1,
+      "nombres": "USB HS Physical Connector #3",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "USB Configuration"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x2E",
+      "ancho_bytes": 1,
+      "nombres": "USB HS Physical Connector #6",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "USB Configuration"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x2F",
+      "ancho_bytes": 1,
+      "nombres": "USB HS Physical Connector #7",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "USB Configuration"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x30",
+      "ancho_bytes": 1,
+      "nombres": "USB HS Physical Connector #8",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "USB Configuration"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x5B",
+      "ancho_bytes": 1,
+      "nombres": "Mechanical Presence Switch",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "SATA And RST Configuration"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x101",
+      "ancho_bytes": 1,
+      "nombres": "PCI Express Root Port 9",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Disabled=0*; Enabled=1",
+      "formularios": "PCI Express Root Port 9"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x102",
+      "ancho_bytes": 1,
+      "nombres": "PCI Express Root Port 10",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Disabled=0*; Enabled=1",
+      "formularios": "PCI Express Root Port 10"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x115",
+      "ancho_bytes": 1,
+      "nombres": "ASPM",
+      "tipos": "OneOf",
+      "valor_vivo": "L1 (2)",
+      "raw_vivo": "02",
+      "valor_default_imagen": "Auto (4)",
+      "raw_default_imagen": "04",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Auto (4)",
+      "opciones": "Disabled=0; L0s=1; L1=2; L0sL1=3; Auto=4*",
+      "formularios": "PCI Express Root Port 5"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x116",
+      "ancho_bytes": 1,
+      "nombres": "ASPM",
+      "tipos": "OneOf",
+      "valor_vivo": "L1 (2)",
+      "raw_vivo": "02",
+      "valor_default_imagen": "Auto (4)",
+      "raw_default_imagen": "04",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Auto (4)",
+      "opciones": "Disabled=0; L0s=1; L1=2; L0sL1=3; Auto=4*",
+      "formularios": "PCI Express Root Port 6"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x117",
+      "ancho_bytes": 1,
+      "nombres": "ASPM",
+      "tipos": "OneOf",
+      "valor_vivo": "L1 (2)",
+      "raw_vivo": "02",
+      "valor_default_imagen": "Auto (4)",
+      "raw_default_imagen": "04",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Auto (4)",
+      "opciones": "Disabled=0; L0s=1; L1=2; L0sL1=3; Auto=4*",
+      "formularios": "PCI Express Root Port 7"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x118",
+      "ancho_bytes": 1,
+      "nombres": "ASPM",
+      "tipos": "OneOf",
+      "valor_vivo": "L1 (2)",
+      "raw_vivo": "02",
+      "valor_default_imagen": "Auto (4)",
+      "raw_default_imagen": "04",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Auto (4)",
+      "opciones": "Disabled=0; L0s=1; L1=2; L0sL1=3; Auto=4*",
+      "formularios": "PCI Express Root Port 8"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x119",
+      "ancho_bytes": 1,
+      "nombres": "ASPM Mode",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Auto (2)",
+      "raw_default_imagen": "02",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Auto (2)",
+      "opciones": "Disabled=0; Auto=2*",
+      "formularios": "Built-In Device Options"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x11A",
+      "ancho_bytes": 1,
+      "nombres": "ASPM",
+      "tipos": "OneOf",
+      "valor_vivo": "L1 (2)",
+      "raw_vivo": "02",
+      "valor_default_imagen": "Auto (4)",
+      "raw_default_imagen": "04",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Auto (4)",
+      "opciones": "Disabled=0; L0s=1; L1=2; L0sL1=3; Auto=4*",
+      "formularios": "PCI Express Root Port 10"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x2F9",
+      "ancho_bytes": 1,
+      "nombres": "Connection Type",
+      "tipos": "OneOf",
+      "valor_vivo": "Slot (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Built-in (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Built-in (0)",
+      "opciones": "Built-in=0*; Slot=1",
+      "formularios": "PCI Express Root Port 9"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x2FA",
+      "ancho_bytes": 1,
+      "nombres": "Connection Type",
+      "tipos": "OneOf",
+      "valor_vivo": "Slot (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Built-in (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Built-in (0)",
+      "opciones": "Built-in=0*; Slot=1",
+      "formularios": "PCI Express Root Port 10"
+    },
+    {
+      "varstore": "PchSetup",
+      "varstore_guid": "4570B7F1-ADE8-4943-8DC3-406472842384",
+      "offset": "0x686",
+      "ancho_bytes": 1,
+      "nombres": "Enable DCI ModPHY Power Gate",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Disabled=0*; Enabled=1",
+      "formularios": "Advanced Debug Settings"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x3",
+      "ancho_bytes": 2,
+      "nombres": "Memory Voltage",
+      "tipos": "OneOf",
+      "valor_vivo": "1.20 Volts (1200)",
+      "raw_vivo": "b004",
+      "valor_default_imagen": "Default (0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Default (0)",
+      "opciones": "Default=0*; 0.50 Volts=500; 0.60 Volts=600; 1.10 Volts=1100; 1.20 Volts=1200; 1.25 Volts=1250; 1.30 Volts=1300; 1.35 Volts=1350; 1.40 Volts=1400; 1.45 Volts=1450; 1.50 Volts=1500; 1.55 Volts=1550; 1.60 Volts=1600; 1.65 Volts=1650",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0xE",
+      "ancho_bytes": 1,
+      "nombres": "Memory Ratio",
+      "tipos": "Numeric",
+      "valor_vivo": "20 (0x14)",
+      "raw_vivo": "14",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=84; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x10",
+      "ancho_bytes": 1,
+      "nombres": "tCL",
+      "tipos": "Numeric",
+      "valor_vivo": "19 (0x13)",
+      "raw_vivo": "13",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=40; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x11",
+      "ancho_bytes": 1,
+      "nombres": "tCWL",
+      "tipos": "Numeric",
+      "valor_vivo": "18 (0x12)",
+      "raw_vivo": "12",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=35; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x12",
+      "ancho_bytes": 2,
+      "nombres": "tFAW",
+      "tipos": "Numeric",
+      "valor_vivo": "28 (0x1C)",
+      "raw_vivo": "1c00",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=127; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x14",
+      "ancho_bytes": 2,
+      "nombres": "tRAS",
+      "tipos": "Numeric",
+      "valor_vivo": "43 (0x2B)",
+      "raw_vivo": "2b00",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=100; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x16",
+      "ancho_bytes": 1,
+      "nombres": "tRCD/tRP",
+      "tipos": "Numeric",
+      "valor_vivo": "19 (0x13)",
+      "raw_vivo": "13",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=63; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x17",
+      "ancho_bytes": 2,
+      "nombres": "tREFI",
+      "tipos": "Numeric",
+      "valor_vivo": "10400 (0x28A0)",
+      "raw_vivo": "a028",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=65535; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x19",
+      "ancho_bytes": 2,
+      "nombres": "tRFC",
+      "tipos": "Numeric",
+      "valor_vivo": "467 (0x1D3)",
+      "raw_vivo": "d301",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=1023; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x1C",
+      "ancho_bytes": 1,
+      "nombres": "tRTP",
+      "tipos": "Numeric",
+      "valor_vivo": "10 (0xA)",
+      "raw_vivo": "0a",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=16; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x1D",
+      "ancho_bytes": 1,
+      "nombres": "tWR",
+      "tipos": "OneOf",
+      "valor_vivo": "20 (20)",
+      "raw_vivo": "14",
+      "valor_default_imagen": "Auto (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Auto (0)",
+      "opciones": "Auto=0*; 3=3; 5=5; 6=6; 7=7; 8=8; 10=10; 12=12; 13=13; 14=14; 15=15; 16=16; 17=17; 18=18; 19=19; 20=20; 21=21; 22=22; 24=24; 25=25; 26=26; 28=28; 29=29; 30=30; 32=32; 34=34; 38=38; 40=40; 44=44",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x1F",
+      "ancho_bytes": 1,
+      "nombres": "NMode",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=2; Step=1",
+      "formularios": "Memory Overclocking Menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x84",
+      "ancho_bytes": 1,
+      "nombres": "DVMT Pre-Allocated",
+      "tipos": "OneOf",
+      "valor_vivo": "128M (4)",
+      "raw_vivo": "04",
+      "valor_default_imagen": "60M (254)",
+      "raw_default_imagen": "fe",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "0M=0; 32M=1; 64M=2; 96M=3; 128M=4; 160M=5; 4M=240; 8M=241; 12M=242; 16M=243; 20M=244; 24M=245; 28M=246; 32M/F7=247; 36M=248; 40M=249; 44M=250; 48M=251; 52M=252; 56M=253; 60M=254",
+      "formularios": "Graphics Configuration"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x85",
+      "ancho_bytes": 1,
+      "nombres": "DVMT Total Gfx Mem",
+      "tipos": "OneOf",
+      "valor_vivo": "MAX (3)",
+      "raw_vivo": "03",
+      "valor_default_imagen": "256M (2)",
+      "raw_default_imagen": "02",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "128M=1; 256M=2; MAX=3",
+      "formularios": "Graphics Configuration"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0xBA",
+      "ancho_bytes": 1,
+      "nombres": "Primary Display",
+      "tipos": "OneOf",
+      "valor_vivo": "Auto (3)",
+      "raw_vivo": "03",
+      "valor_default_imagen": "HG (4)",
+      "raw_default_imagen": "04",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "HG (4)",
+      "opciones": "Auto=3; IGFX=0; PEG Slot=1; PCH PCI=2; HG=4*",
+      "formularios": "Graphics Configuration"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0xC0",
+      "ancho_bytes": 1,
+      "nombres": "Internal Graphics",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Auto (2)",
+      "raw_default_imagen": "02",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Auto=2; Disabled=0; Enabled=1",
+      "formularios": "Graphics Configuration"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x100",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x101",
+      "ancho_bytes": 1,
+      "nombres": "Enable VMD controller",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "VMD setup menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x13D",
+      "ancho_bytes": 1,
+      "nombres": "Fast Boot",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Disabled=0; Enabled=1",
+      "formularios": "Memory Configuration"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x1E6",
+      "ancho_bytes": 2,
+      "nombres": "Uncore Voltage Offset",
+      "tipos": "Numeric",
+      "valor_vivo": "50 (0x32)",
+      "raw_vivo": "3200",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=1000; Step=1",
+      "formularios": "Uncore"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x1E8",
+      "ancho_bytes": 1,
+      "nombres": "Offset Prefix",
+      "tipos": "OneOf",
+      "valor_vivo": "- (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "+ (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "+ (0)",
+      "opciones": "+=0*; -=1",
+      "formularios": "Uncore"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x1EE",
+      "ancho_bytes": 2,
+      "nombres": "GT Voltage Offset",
+      "tipos": "Numeric",
+      "valor_vivo": "50 (0x32)",
+      "raw_vivo": "3200",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "0",
+      "opciones": "Min=0; Max=1000; Step=1",
+      "formularios": "GT"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x1F0",
+      "ancho_bytes": 1,
+      "nombres": "Offset Prefix",
+      "tipos": "OneOf",
+      "valor_vivo": "- (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "+ (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "+ (0)",
+      "opciones": "+=0*; -=1",
+      "formularios": "GT"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x2CB",
+      "ancho_bytes": 1,
+      "nombres": "PME SCI",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "PCI Express Root Port 1"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x2CC",
+      "ancho_bytes": 1,
+      "nombres": "PME SCI",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "PCI Express Root Port 2"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x2CD",
+      "ancho_bytes": 1,
+      "nombres": "PME SCI",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "PCI Express Root Port 3"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x2CE",
+      "ancho_bytes": 1,
+      "nombres": "PME SCI",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "PCI Express Root Port 4"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x337",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x392",
+      "ancho_bytes": 1,
+      "nombres": "Map this Root Port under VMD",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "VMD setup menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x393",
+      "ancho_bytes": 1,
+      "nombres": "Map this Root Port under VMD",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "VMD setup menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x394",
+      "ancho_bytes": 1,
+      "nombres": "Map this Root Port under VMD",
+      "tipos": "OneOf",
+      "valor_vivo": "Disabled (0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "Enabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Enabled (1)",
+      "opciones": "Disabled=0; Enabled=1*",
+      "formularios": "VMD setup menu"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x3EF",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "SaSetup",
+      "varstore_guid": "72C5E28C-7783-43A1-8767-FAD73FCCAFA4",
+      "offset": "0x3F0",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0x4",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "0 (0x0)",
+      "raw_vivo": "00",
+      "valor_default_imagen": "1 (0x1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0x7",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0xD",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0x15",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0x16",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0x17",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0x19",
+      "ancho_bytes": 1,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=255; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0x8E9",
+      "ancho_bytes": 2,
+      "nombres": "",
+      "tipos": "Numeric",
+      "valor_vivo": "1 (0x1)",
+      "raw_vivo": "0100",
+      "valor_default_imagen": "0 (0x0)",
+      "raw_default_imagen": "0000",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "",
+      "opciones": "Min=0; Max=65535; Step=0",
+      "formularios": "Debug"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0xA3B",
+      "ancho_bytes": 1,
+      "nombres": "TPM State",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (2)",
+      "raw_vivo": "02",
+      "valor_default_imagen": "Disabled (1)",
+      "raw_default_imagen": "01",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (1)",
+      "opciones": "Disabled=1*; Enabled=2",
+      "formularios": "Security"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0xA97",
+      "ancho_bytes": 1,
+      "nombres": "Battery Remaining Time",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Enabled=1; Disabled=0*",
+      "formularios": "Configuration"
+    },
+    {
+      "varstore": "Setup",
+      "varstore_guid": "EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9",
+      "offset": "0xAA1",
+      "ancho_bytes": 1,
+      "nombres": "S4 S5 LAN Wake Support",
+      "tipos": "OneOf",
+      "valor_vivo": "Enabled (1)",
+      "raw_vivo": "01",
+      "valor_default_imagen": "Disabled (0)",
+      "raw_default_imagen": "00",
+      "cambiado_vs_default": "SI",
+      "default_formulario": "Disabled (0)",
+      "opciones": "Enabled=1; Disabled=0*",
+      "formularios": "Configuration"
+    }
+  ]
+}

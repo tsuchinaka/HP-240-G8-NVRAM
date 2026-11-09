@@ -1,0 +1,37 @@
+Program version: 1.6.1, Extraction mode: UEFI, SHA256: 82647feefb86f4e51bfae934272733f089d3f543d40e9c9832a90694d8d60f28
+FormSet Guid: 932D37B0-0D4A-11E0-81E0-0800200C9A66, Title: "!!!! PCI Resource ERROR !!!!", Help: ""
+	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: Class, Class: 0x79
+	Guid Guid: 0F0B1735-87A0-4193-B266-538C38AF48CE, ExtendedOpCode: SubClass, SubClass: 0x0
+	DefaultStore DefaultId: 0x0, Name: ""
+	DefaultStore DefaultId: 0x1, Name: ""
+	Form FormId: 0x1, Title: "!!!! PCI Resource ERROR !!!!"
+		Subtitle Prompt: "PCI OUT OF RESOURCES CONDITION:", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "ERROR: Insufficient PCI Resources Detected!!!", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "System is running with Insufficient PCI Resources!", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "In order to display this message some", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "PCI devices were set to disabled state!", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "It is strongly recommended to Power Off the system ", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "and remove some PCI/PCI Express cards from the system!", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "To continue booting, proceed to <Save & Exit> Menu Option ", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "and select Boot Device or <Discard Changes and Exit>.", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "WARNING: If you choose to continue booting some Operating", Help: "", Flags: 0x0
+		End 
+		Subtitle Prompt: "    Systems might not be able to complete boot correctly!", Help: "", Flags: 0x0
+		End 
+	End 
+End 
