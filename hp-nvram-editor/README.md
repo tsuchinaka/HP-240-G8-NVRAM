@@ -97,5 +97,6 @@ Absolute/Computrace **no está en el catálogo NVAR** de esta app: no hay un off
 - No edita la NVRAM viva de las variables HP; el firmware lo impide.
 - No implementa historial de deshacer global; cada ajuste tiene un botón `↶` para volver al valor leído al arrancar.
 - Los strings se editan como UTF-16LE y se rellenan con ceros.
+- **DVMT Pre-Allocated** muestra, además de las 21 opciones del menú HP (hasta 160M y el rango 4–60M), los tamaños que el registro GGC de Tiger Lake acepta y HP no lista: 192M–1024M en pasos de 32M, más 1536M y 2048M. Van marcados como `extra`. Reservan RAM fija; por encima de 512M el equipo puede no arrancar. Si pasa, vuelve a 128M o 160M. **Aperture Size** añade 2048MB (valor 15), que la ayuda del IFR nombra pero el menú no ofrece.
 - La aplicación no recarga automáticamente si otro programa modifica la NVRAM; usa **Recargar**.
 - `--apply` existe para variables estándar escribibles (`Timeout`, `PlatformLang`), pero no se usa desde la GUI.

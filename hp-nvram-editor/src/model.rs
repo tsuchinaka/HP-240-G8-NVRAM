@@ -100,6 +100,96 @@ impl Machine {
     }
 }
 
+/// Tamaño en MiB que programa el campo GMS del registro GGC (Intel).
+///
+/// Por debajo de `0xF0` el tamaño es `N × 32 MiB`. `0xF0..=0xFE` es el rango
+/// fino de 4 MiB en 4 MiB (4M…60M). `0xFF` no está definido.
+pub fn gms_prealloc_mib(value: u64) -> Option<u32> {
+    if value < 0xF0 {
+        Some((value as u32).saturating_mul(32))
+    } else if value <= 0xFE {
+        Some(4 * (value as u32 - 0xF0 + 1))
+    } else {
+        None
+    }
+}
+
+pub fn is_dvmt_prealloc(setting: &Setting) -> bool {
+    setting.kind == "OneOf"
+        && setting.var == "SaSetup"
+        && setting.offset == 0x84
+        && setting.width == 1
+        && setting.name == "DVMT Pre-Allocated"
+}
+
+pub fn is_aperture_size(setting: &Setting) -> bool {
+    setting.kind == "OneOf"
+        && setting.var == "SaSetup"
+        && setting.offset == 0x3C
+        && setting.width == 1
+        && setting.name == "Aperture Size"
+}
+
+/// Valores que el IFR de HP F.30 sí publica para DVMT Pre-Allocated.
+pub fn is_oem_dvmt_prealloc_value(value: u64) -> bool {
+    value <= 5 || (0xF0..=0xFE).contains(&value)
+}
+
+pub fn option_is_extended(setting: &Setting, value: u64) -> bool {
+    if is_dvmt_prealloc(setting) {
+        return !is_oem_dvmt_prealloc_value(value);
+    }
+    if is_aperture_size(setting) {
+        return value == 15;
+    }
+    false
+}
+
+/// Añade tamaños que el silicio acepta y el menú de HP no lista.
+///
+/// El IFR de este BIOS corta DVMT Pre-Allocated en 160M (más el rango 4–60M).
+/// El campo GMS del registro GGC, y el driver i915, interpretan ese byte como
+/// `N×32 MiB` mientras sea `< 0xF0`. El FSP de Tiger Lake solo documenta hasta
+/// 160M: estos valores extra no están en el menú OEM, reservan RAM fija y uno
+/// demasiado alto puede impedir el arranque.
+fn enrich_known_options(settings: &mut [Setting]) {
+    for setting in settings {
+        if is_dvmt_prealloc(setting) {
+            enrich_dvmt_prealloc(setting);
+        } else if is_aperture_size(setting) {
+            enrich_aperture(setting);
+        }
+    }
+}
+
+fn enrich_dvmt_prealloc(setting: &mut Setting) {
+    if let Some((label, _, _)) = setting.options.iter_mut().find(|(_, value, _)| *value == 0xF7) {
+        if label == "32M/F7" {
+            *label = "32M (F7)".to_string();
+        }
+    }
+    let mut extra: Vec<u64> = (0x06..=0x20).collect();
+    extra.push(0x30); // 1536M
+    extra.push(0x40); // 2048M
+    for value in extra {
+        if setting.options.iter().any(|(_, existing, _)| *existing == value) {
+            continue;
+        }
+        let Some(mib) = gms_prealloc_mib(value) else {
+            continue;
+        };
+        setting.options.push((format!("{mib}M"), value, false));
+    }
+}
+
+fn enrich_aperture(setting: &mut Setting) {
+    // Intel FSP: 15 = 2048 MB. La ayuda del IFR lo nombra, pero HP no lo lista.
+    if setting.options.iter().any(|(_, value, _)| *value == 15) {
+        return;
+    }
+    setting.options.push(("2048MB".to_string(), 15, false));
+}
+
 impl Catalog {
     pub fn load() -> Result<Self> {
         let raw: RawCatalog = serde_json::from_str(CATALOG_JSON)
@@ -107,12 +197,14 @@ impl Catalog {
         if raw.format != 1 {
             bail!("formato de catálogo no soportado: {}", raw.format);
         }
+        let mut settings = raw.settings;
+        enrich_known_options(&mut settings);
         Ok(Self {
             model: raw.model,
             board: raw.board,
             bios: raw.bios,
             variables: raw.variables,
-            settings: raw.settings.into_iter().map(Rc::new).collect(),
+            settings: settings.into_iter().map(Rc::new).collect(),
         })
     }
 
@@ -347,6 +439,77 @@ mod tests {
         if let Some(s) = numeric64 {
             assert!(!is_editable(s));
         }
+    }
+
+    #[test]
+    fn gms_prealloc_matches_intel_encoding() {
+        assert_eq!(gms_prealloc_mib(0), Some(0));
+        assert_eq!(gms_prealloc_mib(1), Some(32));
+        assert_eq!(gms_prealloc_mib(5), Some(160));
+        assert_eq!(gms_prealloc_mib(0x06), Some(192));
+        assert_eq!(gms_prealloc_mib(0x10), Some(512));
+        assert_eq!(gms_prealloc_mib(0x18), Some(768));
+        assert_eq!(gms_prealloc_mib(0x20), Some(1024));
+        assert_eq!(gms_prealloc_mib(0x30), Some(1536));
+        assert_eq!(gms_prealloc_mib(0x40), Some(2048));
+        assert_eq!(gms_prealloc_mib(0xF0), Some(4));
+        assert_eq!(gms_prealloc_mib(0xF7), Some(32));
+        assert_eq!(gms_prealloc_mib(0xFE), Some(60));
+        assert_eq!(gms_prealloc_mib(0xFF), None);
+    }
+
+    #[test]
+    fn dvmt_prealloc_lists_hidden_ggc_sizes() {
+        let cat = Catalog::load().unwrap();
+        let setting = cat
+            .settings
+            .iter()
+            .find(|s| is_dvmt_prealloc(s))
+            .expect("DVMT Pre-Allocated");
+        let values: Vec<u64> = setting.options.iter().map(|(_, value, _)| *value).collect();
+        let mut unique = values.clone();
+        unique.sort_unstable();
+        unique.dedup();
+        assert_eq!(unique.len(), values.len(), "DVMT no debe repetir valores");
+        assert!(values.contains(&0), "0M del menú HP");
+        assert!(values.contains(&4), "128M del menú HP");
+        assert!(values.contains(&0xFE), "60M del menú HP");
+        for value in 0x06..=0x20 {
+            assert!(
+                values.contains(&value),
+                "falta el tamaño GGC 0x{value:02X} ({}M)",
+                gms_prealloc_mib(value).unwrap()
+            );
+            assert!(option_is_extended(setting, value));
+        }
+        assert!(values.contains(&0x30));
+        assert!(values.contains(&0x40));
+        assert!(!option_is_extended(setting, 4));
+        assert!(!option_is_extended(setting, 0xF7));
+        assert_eq!(values.len(), 50);
+
+        let mut data = vec![0u8; setting.offset + setting.width];
+        data[setting.offset] = 0x10;
+        assert_eq!(decode_value(setting, &data), "512M (16)");
+        data[setting.offset] = 0x20;
+        assert_eq!(decode_value(setting, &data), "1024M (32)");
+        data[setting.offset] = 0xF7;
+        assert_eq!(decode_value(setting, &data), "32M (F7) (247)");
+    }
+
+    #[test]
+    fn aperture_includes_2048mb() {
+        let cat = Catalog::load().unwrap();
+        let setting = cat
+            .settings
+            .iter()
+            .find(|s| is_aperture_size(s))
+            .expect("Aperture Size");
+        assert!(setting.options.iter().any(|(label, value, _)| {
+            label == "2048MB" && *value == 15
+        }));
+        assert!(option_is_extended(setting, 15));
+        assert!(!option_is_extended(setting, 7));
     }
 }
 

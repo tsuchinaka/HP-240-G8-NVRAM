@@ -1,8 +1,9 @@
 use crate::firmware::FirmwareInfo;
 use crate::image::BiosImage;
 use crate::model::{
-    Catalog, Change, Machine, Setting, decode_utf16, decode_value, encode_utf16, guid_to_efi_bytes,
-    is_editable, read_live_var, read_unsigned, write_unsigned,
+    Catalog, Change, Machine, Setting, decode_utf16, decode_value, encode_utf16, gms_prealloc_mib,
+    guid_to_efi_bytes, is_aperture_size, is_dvmt_prealloc, is_editable, option_is_extended,
+    read_live_var, read_unsigned, write_unsigned,
 };
 use crate::text_input::TextInput;
 use gpui::{
@@ -32,12 +33,14 @@ enum Category {
     Usb,
     Devices,
     Power,
+    Graphics,
 }
 
 impl Category {
-    const ALL: [Category; 9] = [
+    const ALL: [Category; 10] = [
         Category::All,
         Category::Cpu,
+        Category::Graphics,
         Category::Nvme,
         Category::Memory,
         Category::Security,
@@ -58,6 +61,7 @@ impl Category {
             Category::Usb => "USB",
             Category::Devices => "Dispositivos",
             Category::Power => "Energía",
+            Category::Graphics => "Gráficos",
         }
     }
 
@@ -158,6 +162,44 @@ impl Category {
             ]
             .iter()
             .any(|k| f.contains(k)),
+            Category::Graphics => ["graphic", "display", "igfx", "igd", "gop"]
+                .iter()
+                .any(|k| f.contains(k)),
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum OptionFilter {
+    All,
+    Menu,
+    From128,
+    From512,
+}
+
+impl OptionFilter {
+    const DVMT: [OptionFilter; 4] = [
+        OptionFilter::All,
+        OptionFilter::Menu,
+        OptionFilter::From128,
+        OptionFilter::From512,
+    ];
+
+    fn label(self) -> &'static str {
+        match self {
+            OptionFilter::All => "Todas",
+            OptionFilter::Menu => "Menú HP",
+            OptionFilter::From128 => "≥128M",
+            OptionFilter::From512 => "≥512M",
+        }
+    }
+
+    fn id_suffix(self) -> &'static str {
+        match self {
+            OptionFilter::All => "all",
+            OptionFilter::Menu => "menu",
+            OptionFilter::From128 => "128",
+            OptionFilter::From512 => "512",
         }
     }
 }
@@ -210,6 +252,7 @@ pub struct EditorApp {
     search_input: Entity<TextInput>,
     edit_input: Entity<TextInput>,
     search: String,
+    option_filter: OptionFilter,
     modal: Option<Modal>,
     status: SharedString,
     fatal: Option<SharedString>,
@@ -275,6 +318,7 @@ impl EditorApp {
             search_input: search_input.clone(),
             edit_input,
             search: String::new(),
+            option_filter: OptionFilter::All,
             modal: None,
             status: "Listo. Edición offline de la imagen; HP bloquea la escritura en vivo de Setup/CpuSetup/...".into(),
             fatal,
@@ -444,6 +488,7 @@ impl EditorApp {
     }
 
     fn open_options(&mut self, s: Rc<Setting>, cx: &mut Context<Self>) {
+        self.option_filter = OptionFilter::All;
         self.modal = Some(Modal::Options { setting: s });
         cx.notify();
     }
@@ -877,22 +922,48 @@ impl EditorApp {
             }
             "OneOf" => {
                 let click = s.clone();
+                let undo = s.clone();
+                let shown = if is_dvmt_prealloc(&s) {
+                    format!("{value} · {} opciones", s.options.len())
+                } else {
+                    value
+                };
                 div()
-                    .id(eid!("oneof-{}-{}", s.var, s.offset))
-                    .px_3()
-                    .py_1()
-                    .rounded_md()
-                    .border_1()
-                    .border_color(if changed { rgb(0xD29922) } else { rgb(0x30363D) })
-                    .bg(rgb(0x21262D))
-                    .text_sm()
-                    .text_color(if changed { rgb(0xD29922) } else { rgb(0xE6EDF3) })
-                    .cursor_pointer()
-                    .hover(|d| d.bg(rgb(0x30363D)))
-                    .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                        this.open_options(click.clone(), cx);
-                    }))
-                    .child(value)
+                    .flex()
+                    .items_center()
+                    .gap_1()
+                    .child(
+                        div()
+                            .id(eid!("oneof-{}-{}", s.var, s.offset))
+                            .px_3()
+                            .py_1()
+                            .rounded_md()
+                            .border_1()
+                            .border_color(if changed { rgb(0xD29922) } else { rgb(0x30363D) })
+                            .bg(rgb(0x21262D))
+                            .text_sm()
+                            .text_color(if changed { rgb(0xD29922) } else { rgb(0xE6EDF3) })
+                            .cursor_pointer()
+                            .hover(|d| d.bg(rgb(0x30363D)))
+                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                                this.open_options(click.clone(), cx);
+                            }))
+                            .child(shown),
+                    )
+                    .child(
+                        div()
+                            .id(eid!("oneof-undo-{}-{}", s.var, s.offset))
+                            .px_2()
+                            .py_1()
+                            .text_xs()
+                            .text_color(rgb(0x8B949E))
+                            .cursor_pointer()
+                            .hover(|d| d.text_color(rgb(0xE6EDF3)))
+                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                                this.undo_setting(&undo, cx);
+                            }))
+                            .child("↶"),
+                    )
                     .into_any_element()
             }
             "Numeric" => {
@@ -1026,6 +1097,192 @@ impl EditorApp {
         }
     }
 
+    fn render_options(&self, setting: &Rc<Setting>, cx: &mut Context<Self>) -> AnyElement {
+        let current = self
+            .current_slice(setting)
+            .and_then(|b| read_unsigned(b, 0, b.len()));
+        let dvmt = is_dvmt_prealloc(setting);
+        let mut options = setting.options.clone();
+        if dvmt {
+            options.sort_by_key(|(_, value, _)| {
+                (gms_prealloc_mib(*value).unwrap_or(u32::MAX), *value)
+            });
+            options.retain(|(_, value, _)| match self.option_filter {
+                OptionFilter::All => true,
+                OptionFilter::Menu => !option_is_extended(setting, *value),
+                OptionFilter::From128 => gms_prealloc_mib(*value).unwrap_or(0) >= 128,
+                OptionFilter::From512 => gms_prealloc_mib(*value).unwrap_or(0) >= 512,
+            });
+        }
+
+        let extra = setting
+            .options
+            .iter()
+            .filter(|(_, value, _)| option_is_extended(setting, *value))
+            .count();
+        let summary = if extra > 0 {
+            format!(
+                "{} opciones · {} del menú HP · {} extra{}",
+                setting.options.len(),
+                setting.options.len() - extra,
+                extra,
+                if options.len() == setting.options.len() {
+                    String::new()
+                } else {
+                    format!(" · mostrando {}", options.len())
+                }
+            )
+        } else {
+            format!("{} opciones", setting.options.len())
+        };
+
+        let mut body = div().flex().flex_col().gap_2();
+        if dvmt {
+            body = body.child(
+                div()
+                    .text_xs()
+                    .text_color(rgb(0xD29922))
+                    .child("HP solo lista hasta 160M y el rango 4–60M. Los valores «extra» no están en ese menú: Tiger Lake los lee del registro GGC como N×32 MiB (0x10 = 512M, 0x20 = 1024M, 0x40 = 2048M). Reservan RAM fija. Por encima de 512M el equipo puede no arrancar; en ese caso vuelve a 128M o 160M."),
+            );
+        } else if is_aperture_size(setting) {
+            body = body.child(
+                div()
+                    .text_xs()
+                    .text_color(rgb(0xD29922))
+                    .child("2048MB está en el FSP de Intel (valor 15) y en la ayuda de este ajuste, pero HP no lo lista. Exige CSM desactivado y MMIO por encima de 4 GB."),
+            );
+        }
+        body = body.child(
+            div()
+                .text_xs()
+                .text_color(rgb(0x8B949E))
+                .child(summary),
+        );
+
+        if dvmt {
+            let mut filters = div().flex().flex_wrap().gap_1();
+            for filter in OptionFilter::DVMT {
+                let selected = self.option_filter == filter;
+                filters = filters.child(
+                    div()
+                        .id(eid!("opt-filter-{}", filter.id_suffix()))
+                        .px_2()
+                        .py_1()
+                        .rounded_md()
+                        .text_xs()
+                        .bg(if selected { rgb(0x1F6FEB) } else { rgb(0x21262D) })
+                        .text_color(if selected { rgb(0xFFFFFF) } else { rgb(0xC9D1D9) })
+                        .cursor_pointer()
+                        .hover(|d| d.bg(rgb(0x30363D)))
+                        .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                            this.option_filter = filter;
+                            cx.notify();
+                        }))
+                        .child(filter.label()),
+                );
+            }
+            let undo = setting.clone();
+            filters = filters.child(
+                div()
+                    .id("opt-undo")
+                    .px_2()
+                    .py_1()
+                    .rounded_md()
+                    .text_xs()
+                    .bg(rgb(0x21262D))
+                    .text_color(rgb(0xC9D1D9))
+                    .cursor_pointer()
+                    .hover(|d| d.bg(rgb(0x30363D)))
+                    .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                        this.undo_setting(&undo, cx);
+                        this.close_modal(cx);
+                    }))
+                    .child("Volver al valor leído"),
+            );
+            body = body.child(filters);
+        }
+
+        let mut list = div()
+            .id("options-list")
+            .flex()
+            .flex_wrap()
+            .gap_1()
+            .max_h(px(420.))
+            .overflow_y_scroll()
+            .scrollbar_width(px(10.));
+        if options.is_empty() {
+            list = list.child(
+                div()
+                    .text_sm()
+                    .text_color(rgb(0x8B949E))
+                    .child("Ninguna opción con este filtro."),
+            );
+        }
+        for (text, value, is_default) in options {
+            let selected = current == Some(value);
+            let extended = option_is_extended(setting, value);
+            let s = setting.clone();
+            let label = if extended {
+                format!("{text}  (0x{value:02X})  · extra")
+            } else if is_default {
+                format!("{text}  ({value})  · default")
+            } else {
+                format!("{text}  ({value})")
+            };
+            let picked = if extended && dvmt {
+                gms_prealloc_mib(value)
+                    .map(|mib| {
+                        format!(
+                            "DVMT Pre-Allocated = {mib}M (0x{value:02X}). No está en el menú de HP y reserva esa RAM de forma fija. Si no arranca, vuelve a 128M o 160M."
+                        )
+                    })
+                    .unwrap_or_default()
+            } else if dvmt {
+                format!("DVMT Pre-Allocated = {text} ({value}).")
+            } else if extended && is_aperture_size(setting) {
+                "Aperture Size = 2048MB (15). No está en el menú de HP. Desactiva CSM si la BIOS lo exige.".to_string()
+            } else {
+                String::new()
+            };
+            list = list.child(
+                div()
+                    .id(eid!("opt-{}-{}-{}", setting.var, setting.offset, value))
+                    .w(px(268.))
+                    .px_3()
+                    .py_1()
+                    .rounded_md()
+                    .bg(if selected { rgb(0x1F6FEB) } else { rgb(0x0D1117) })
+                    .border_1()
+                    .border_color(if selected {
+                        rgb(0x58A6FF)
+                    } else if extended {
+                        rgb(0x9E6A03)
+                    } else {
+                        rgb(0x30363D)
+                    })
+                    .text_sm()
+                    .text_color(if selected {
+                        rgb(0xFFFFFF)
+                    } else if extended {
+                        rgb(0xE3B341)
+                    } else {
+                        rgb(0xE6EDF3)
+                    })
+                    .cursor_pointer()
+                    .hover(|d| d.bg(rgb(0x21262D)))
+                    .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                        this.set_unsigned(&s, value, cx);
+                        if !picked.is_empty() {
+                            this.status = picked.clone().into();
+                        }
+                        this.close_modal(cx);
+                    }))
+                    .child(label),
+            );
+        }
+        body.child(list).into_any_element()
+    }
+
     fn render_modal(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
         let modal = self.modal.as_ref()?;
         if let Modal::Info { title, message } = modal {
@@ -1106,48 +1363,7 @@ impl EditorApp {
         };
 
         let body: AnyElement = match modal {
-            Modal::Options { setting } => {
-                let current = self
-                    .current_slice(setting)
-                    .and_then(|b| read_unsigned(b, 0, b.len()));
-                let mut list = div()
-                    .id("options-list")
-                    .flex()
-                    .flex_col()
-                    .gap_1()
-                    .max_h(px(440.))
-                    .overflow_y_scroll();
-                for (text, value, is_default) in &setting.options {
-                    let selected = current == Some(*value);
-                    let s = setting.clone();
-                    let v = *value;
-                    let label = if *is_default {
-                        format!("{}  ({})  · default", text, value)
-                    } else {
-                        format!("{}  ({})", text, value)
-                    };
-                    list = list.child(
-                        div()
-                            .id(eid!("opt-{}-{}-{}", setting.var, setting.offset, value))
-                            .px_3()
-                            .py_2()
-                            .rounded_md()
-                            .bg(if selected { rgb(0x1F6FEB) } else { rgb(0x0D1117) })
-                            .border_1()
-                            .border_color(if selected { rgb(0x58A6FF) } else { rgb(0x30363D) })
-                            .text_sm()
-                            .text_color(if selected { rgb(0xFFFFFF) } else { rgb(0xE6EDF3) })
-                            .cursor_pointer()
-                            .hover(|d| d.bg(rgb(0x21262D)))
-                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                                this.set_unsigned(&s, v, cx);
-                                this.close_modal(cx);
-                            }))
-                            .child(label),
-                    );
-                }
-                list.into_any_element()
-            }
+            Modal::Options { setting } => self.render_options(setting, cx),
             Modal::Numeric { setting } => {
                 let value = self
                     .current_slice(setting)
@@ -1269,6 +1485,7 @@ impl EditorApp {
             Modal::Info { .. } => unreachable!(),
         };
 
+        let wide = matches!(modal, Modal::Options { .. });
         Some(
             div()
                 .absolute()
@@ -1280,10 +1497,12 @@ impl EditorApp {
                 .flex()
                 .items_center()
                 .justify_center()
+                .p_4()
                 .child(
                     div()
-                        .w(px(620.))
-                        .max_h(px(620.))
+                        .w(px(if wide { 860. } else { 620. }))
+                        .max_w_full()
+                        .max_h(px(if wide { 640. } else { 620. }))
                         .bg(rgb(0x161B22))
                         .border_1()
                         .border_color(rgb(0x30363D))
