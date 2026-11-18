@@ -28,6 +28,8 @@ pub struct Setting {
     pub form: String,
     pub forms: String,
     pub default: String,
+    #[serde(default)]
+    pub help: String,
     pub options: Vec<(String, u64, bool)>,
     pub min: Option<u64>,
     pub max: Option<u64>,
@@ -163,10 +165,10 @@ fn enrich_known_options(settings: &mut [Setting]) {
 }
 
 fn enrich_dvmt_prealloc(setting: &mut Setting) {
-    if let Some((label, _, _)) = setting.options.iter_mut().find(|(_, value, _)| *value == 0xF7) {
-        if label == "32M/F7" {
-            *label = "32M (F7)".to_string();
-        }
+    if let Some((label, _, _)) = setting.options.iter_mut().find(|(_, value, _)| *value == 0xF7)
+        && label == "32M/F7"
+    {
+        *label = "32M (F7)".to_string();
     }
     let mut extra: Vec<u64> = (0x06..=0x20).collect();
     extra.push(0x30); // 1536M
@@ -363,8 +365,8 @@ pub fn decode_value(setting: &Setting, data: &[u8]) -> String {
 
 pub fn decode_utf16(raw: &[u8]) -> String {
     let mut units = Vec::with_capacity(raw.len() / 2);
-    for chunk in raw.chunks_exact(2) {
-        let u = u16::from_le_bytes([chunk[0], chunk[1]]);
+    for &[lo, hi] in raw.as_chunks::<2>().0 {
+        let u = u16::from_le_bytes([lo, hi]);
         if u == 0 {
             break;
         }
@@ -384,6 +386,107 @@ pub fn encode_utf16(text: &str, width: usize) -> Vec<u8> {
         pos += 2;
     }
     out
+}
+
+pub fn var_description(var: &str) -> &'static str {
+    match var {
+        "Setup" => "Ajustes principales AMI/HP: arranque, ACPI, TPM, seguridad y dispositivos integrados",
+        "CpuSetup" => "Procesador: CFG Lock, Turbo Boost, C-states, límites de potencia y virtualización",
+        "SaSetup" => "System Agent: gráficos integrados (DVMT/Aperture), memoria RAM, VT-d, VMD y PCIe",
+        "PchSetup" => "Chipset PCH: SATA/AHCI, audio HD, USB, Wake-on-LAN, BIOS Lock y RTC Lock",
+        "MeSetup" => "Intel Management Engine (ME) y funciones AMT/ASF",
+        "MeSetupStorage" => "Estado persistente de aprovisionamiento ME/AMT",
+        "IccAdvancedSetupDataVar" => "Control de relojes integrados (ICC)",
+        "SiSetup" => "Parámetros de inicialización de silicio Intel",
+        "DebugConfigData" => "Opciones de depuración de plataforma",
+        "AmiWrapperSetup" => "Selección de dispositivo TPM/PTT (AMI)",
+        "SioSetupData" => "Super I/O y puertos heredados",
+        "UsbSupport" => "Controladores USB, XHCI Hand-off y soporte legado",
+        "NetworkStackVar" => "Pila de red UEFI (PXE IPv4/IPv6)",
+        "SdioDevConfiguration" => "Configuración de lector SD/SDIO",
+        "SecureBootSetup" => "Estado y modo de Secure Boot",
+        "ALCSetup" => "Configuración de códec de audio / AMI",
+        "ROM_CMN" => "Política común de Option ROM",
+        "PCI_COMMON" => "Subsistema PCI: Above 4G Decoding y Resizable BAR",
+        "AMITSESetup" => "Configuración del entorno visual AMI TSE",
+        "PlatformLang" => "Idioma de la interfaz UEFI (escribible en vivo)",
+        "Timeout" => "Tiempo de espera del gestor de arranque EFI en segundos (escribible en vivo)",
+        _ => "Variable NVRAM del firmware",
+    }
+}
+
+pub fn recommended_setting(s: &Setting) -> String {
+    match (s.var.as_str(), s.offset) {
+        ("CpuSetup", 0x43) => "Disabled (0) — desbloquea MSR 0xE2 para energía nativa".to_string(),
+        ("CpuSetup", 0xDF) => "Disabled (0)".to_string(),
+        ("SaSetup", 0x84) => "64M (2) o 128M (4) — estándar seguro (evitar >512M)".to_string(),
+        ("SaSetup", 0x85) => "MAX (3)".to_string(),
+        ("SaSetup", 0x87) => "Disabled (0) (o Enabled con DisableIoMapper)".to_string(),
+        ("SaSetup", 0x88) | ("PCI_COMMON", 0x3) => "Enabled (1)".to_string(),
+        ("SaSetup", 0x101) => "Disabled (0) — requerido sin driver Intel VMD".to_string(),
+        ("SaSetup", 0x13D) => "Disabled (0) — inicialización completa USB/PCIe".to_string(),
+        ("SaSetup", 0x431) | ("PCI_COMMON", 0x4) => "Disabled (0)".to_string(),
+        ("PchSetup", 0x49) => "AHCI (0)".to_string(),
+        ("PchSetup", 0xC) => "Disabled (0) — evita despertares falsos en S3".to_string(),
+        ("PchSetup", 0x4CF) => "Enabled (1)".to_string(),
+        ("Setup", 0xA45) | ("SecureBootSetup", 0x0) => "Disabled (0) (OpenCore / Linux sin firmar)".to_string(),
+        ("Setup", 0x990) => "S3 (Suspend to RAM) (2)".to_string(),
+        ("UsbSupport", 0x2B) => "Enabled (1)".to_string(),
+        _ => {
+            if !s.default.is_empty() {
+                s.default.clone()
+            } else if let Some((label, val, _)) = s.options.iter().find(|(_, _, d)| *d) {
+                format!("{label} ({val})")
+            } else {
+                "Mantener valor actual".to_string()
+            }
+        }
+    }
+}
+
+pub fn is_key_setting(s: &Setting) -> bool {
+    matches!(
+        (s.var.as_str(), s.offset),
+        ("CpuSetup", 0x43)       // CFG Lock
+            | ("CpuSetup", 0xDF) // Overclocking Lock
+            | ("SaSetup", 0x84)  // DVMT Pre-Allocated
+            | ("SaSetup", 0x85)  // DVMT Total Gfx Mem
+            | ("SaSetup", 0x87)  // VT-d
+            | ("SaSetup", 0x88)  // Above 4GB MMIO BIOS assignment
+            | ("SaSetup", 0x101) // Enable VMD controller
+            | ("SaSetup", 0x13D) // Fast Boot
+            | ("SaSetup", 0x431) // PCIE Resizable BAR Support
+            | ("PCI_COMMON", 0x3) // Above 4G Decoding
+            | ("PCI_COMMON", 0x4) // Re-Size BAR Support
+            | ("PchSetup", 0x1B) // RTC Memory Lock
+            | ("PchSetup", 0x1C) // BIOS Lock
+            | ("PchSetup", 0x49) // SATA Mode Selection
+            | ("PchSetup", 0xC)  // Wake on LAN Enable
+            | ("PchSetup", 0x4CF) // HD Audio
+            | ("Setup", 0x990)   // ACPI Sleep State
+            | ("Setup", 0xA45)   // Secure Boot
+            | ("SecureBootSetup", 0x0) // Secure Boot
+            | ("UsbSupport", 0x2B) // XHCI Hand-off
+    )
+}
+
+pub fn high_risk_reason(s: &Setting, new_bytes: &[u8]) -> Option<&'static str> {
+    let val = read_unsigned(new_bytes, 0, new_bytes.len())?;
+    if is_dvmt_prealloc(s) && (0x11..0xF0).contains(&val) {
+        return Some("DVMT Pre-Allocated > 512M reserva RAM fija y puede impedir el arranque");
+    }
+    match (s.var.as_str(), s.offset) {
+        ("SaSetup", 0xC0) if val == 0 => {
+            Some("Desactivar Internal Graphics puede dejar el portátil sin salida de vídeo")
+        }
+        ("SaSetup", 0xBA) if val == 1 || val == 2 => {
+            Some("Cambiar Primary Display fuera de Auto/IGFX puede dejar sin imagen la pantalla")
+        }
+        ("PchSetup", 0x1C) if val == 0 => {
+            Some("Desactivar BIOS Lock reduce la protección contra escritura del firmware SPI")
+        }
+        _ => None,
+    }
 }
 
 pub fn is_editable(setting: &Setting) -> bool {
@@ -511,6 +614,27 @@ mod tests {
         assert!(option_is_extended(setting, 15));
         assert!(!option_is_extended(setting, 7));
     }
+
+    #[test]
+    fn recommended_setting_is_available_for_every_setting() {
+        let cat = Catalog::load().unwrap();
+        for s in &cat.settings {
+            assert!(!recommended_setting(s).is_empty());
+        }
+        let cfg_lock = cat.setting("CpuSetup", 0x43, 1).unwrap();
+        assert!(recommended_setting(cfg_lock).starts_with("Disabled (0)"));
+    }
+
+    #[test]
+    fn key_settings_and_risk_detection() {
+        let cat = Catalog::load().unwrap();
+        let key_count = cat.settings.iter().filter(|s| is_key_setting(s)).count();
+        assert!(key_count >= 15);
+        let dvmt = cat.setting("SaSetup", 0x84, 1).unwrap();
+        assert!(high_risk_reason(dvmt, &[0x10]).is_none());
+        assert!(high_risk_reason(dvmt, &[0x20]).is_some());
+        assert!(high_risk_reason(dvmt, &[0xF7]).is_none());
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -558,7 +682,7 @@ pub fn apply_patch_file(path: &Path) -> Result<()> {
         let Some(meta) = cat.var(&change.var) else {
             bail!("variable no permitida: {}", change.var);
         };
-        if meta.guid.eq_ignore_ascii_case(&change.guid) == false {
+        if !meta.guid.eq_ignore_ascii_case(&change.guid) {
             bail!("GUID no coincide para {}", change.var);
         }
         let Some(setting) = cat.setting(&change.var, change.offset, change.width) else {
@@ -569,7 +693,7 @@ pub fn apply_patch_file(path: &Path) -> Result<()> {
                 change.width
             );
         };
-        if !is_editable(setting) && setting.kind != "String" {
+        if !is_editable(setting) {
             bail!(
                 "ajuste no editable: {} @ 0x{:X}",
                 change.var,

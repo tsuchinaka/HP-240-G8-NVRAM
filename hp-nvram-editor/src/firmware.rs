@@ -157,7 +157,7 @@ pub fn collect(
     let me_state = read_trim("/sys/class/mei/mei0/dev_state");
     let me_present = Path::new("/sys/class/mei/mei0").exists() || me_version.is_some();
 
-    let amt_manageability = me_storage.and_then(|b| b.get(0)).copied();
+    let amt_manageability = me_storage.and_then(|b| b.first()).copied();
     let amt_bios = me_setup.and_then(|b| b.get(0x16)).copied();
 
     let (absolute_present, absolute_version, absolute_signed_by_absolute) =

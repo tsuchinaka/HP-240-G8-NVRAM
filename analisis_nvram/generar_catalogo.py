@@ -66,6 +66,40 @@ def to_int_or_none(text):
         return None
 
 
+def load_ifr_helps(ifr_dir):
+    varstore_re = re.compile(
+        r'VarStore\s+Guid:\s*([0-9A-Fa-f-]+),\s*VarStoreId:\s*(0x[0-9A-Fa-f]+),\s*Size:\s*(0x[0-9A-Fa-f]+),\s*Name:\s*"([^"]+)"'
+    )
+    q_re = re.compile(
+        r'(?:OneOf|CheckBox|Numeric|String|Password)\s+Prompt:\s*"([^"]*)",\s*Help:\s*"([^"]*)",.*?VarStoreId:\s*(0x[0-9A-Fa-f]+),\s*VarOffset:\s*(0x[0-9A-Fa-f]+)'
+    )
+    by_var_off = {}
+    by_prompt = {}
+    if not ifr_dir.is_dir():
+        return by_var_off, by_prompt
+    for p in sorted(ifr_dir.glob('*.txt')):
+        varstores = {}
+        for line in p.read_text(encoding='utf-8', errors='replace').splitlines():
+            vm = varstore_re.search(line)
+            if vm:
+                _, vsid, _, name = vm.groups()
+                varstores[int(vsid, 16)] = name
+                continue
+            qm = q_re.search(line)
+            if qm:
+                prompt, help_txt, vsid_s, voff_s = qm.groups()
+                help_txt = ' '.join(help_txt.split())
+                if not help_txt or help_txt.lower() in ('n/a', 'none'):
+                    continue
+                vsid = int(vsid_s, 16)
+                voff = int(voff_s, 16)
+                if vsid in varstores:
+                    by_var_off.setdefault((varstores[vsid], voff), help_txt)
+                if prompt.strip():
+                    by_prompt.setdefault(prompt.strip(), help_txt)
+    return by_var_off, by_prompt
+
+
 def main():
     csv_path = Path(sys.argv[1]) if len(sys.argv) > 1 else CSV_PATH
     catalog_path = Path(sys.argv[2]) if len(sys.argv) > 2 else CATALOG_PATH
@@ -73,6 +107,7 @@ def main():
 
     template = json.loads(template_path.read_text(encoding='utf-8'))
     rows = list(csv.DictReader(open(csv_path, encoding='utf-8-sig')))
+    help_by_var_off, help_by_prompt = load_ifr_helps(OUT / 'ifr')
 
     groups = defaultdict(list)
     for r in rows:
@@ -110,7 +145,7 @@ def main():
         if kind in ('String', 'Password'):
             max_chars = parse_max_chars(first['opciones'])
 
-        settings.append({
+        item = {
             'var': var,
             'guid': guid,
             'offset': offset,
@@ -125,7 +160,11 @@ def main():
             'max': max_v,
             'step': step_v,
             'max_chars': max_chars,
-        })
+        }
+        help_txt = help_by_var_off.get((var, offset)) or help_by_prompt.get(name, '')
+        if help_txt:
+            item['help'] = help_txt
+        settings.append(item)
 
     settings.sort(key=lambda s: (s['form'], s['offset'], s['var']))
 

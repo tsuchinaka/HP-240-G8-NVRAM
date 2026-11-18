@@ -281,6 +281,10 @@ impl TextInput {
         self.last_bounds = None;
         self.is_selecting = false;
     }
+
+    pub fn focus(&self, window: &mut Window) {
+        window.focus(&self.focus_handle);
+    }
 }
 
 impl EntityInputHandler for TextInput {
@@ -468,8 +472,17 @@ impl Element for TextElement {
         let cursor = input.cursor_offset();
         let style = window.text_style();
 
+        let is_dark = matches!(
+            window.appearance(),
+            gpui::WindowAppearance::Dark | gpui::WindowAppearance::VibrantDark
+        );
         let (display_text, text_color) = if content.is_empty() {
-            (input.placeholder.clone(), hsla(0., 0., 1., 0.35))
+            let placeholder_color = if is_dark {
+                hsla(0., 0., 1., 0.38)
+            } else {
+                hsla(0., 0., 0., 0.42)
+            };
+            (input.placeholder.clone(), placeholder_color)
         } else {
             (content, style.color)
         };
@@ -588,10 +601,21 @@ impl Element for TextElement {
 }
 
 impl Render for TextInput {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let is_dark = matches!(
+            window.appearance(),
+            gpui::WindowAppearance::Dark | gpui::WindowAppearance::VibrantDark
+        );
+        let (bg, border, text) = if is_dark {
+            (rgb(0x111317), rgb(0x2A2F38), rgb(0xECEFF4))
+        } else {
+            (rgb(0xF7F8FA), rgb(0xDCE1E8), rgb(0x1A1F26))
+        };
         div()
             .flex()
             .w_full()
+            .min_w(px(0.))
+            .overflow_hidden()
             .key_context("TextInput")
             .track_focus(&self.focus_handle(cx))
             .cursor(CursorStyle::IBeam)
@@ -612,16 +636,21 @@ impl Render for TextInput {
             .on_mouse_up(MouseButton::Left, cx.listener(Self::on_mouse_up))
             .on_mouse_up_out(MouseButton::Left, cx.listener(Self::on_mouse_up))
             .on_mouse_move(cx.listener(Self::on_mouse_move))
-            .bg(rgb(0x0D1117))
-            .line_height(px(24.))
-            .text_size(px(16.))
-            .text_color(rgb(0xE6EDF3))
+            .bg(bg)
+            .border_1()
+            .border_color(border)
+            .rounded_md()
+            .line_height(px(20.))
+            .text_size(px(13.))
+            .text_color(text)
             .child(
                 div()
-                    .h(px(24. + 4. * 2.))
+                    .h(px(20. + 6. * 2.))
                     .w_full()
-                    .p(px(4.))
-                    .bg(rgb(0x0D1117))
+                    .min_w(px(0.))
+                    .overflow_hidden()
+                    .px(px(10.))
+                    .py(px(6.))
                     .child(TextElement { input: cx.entity() }),
             )
     }

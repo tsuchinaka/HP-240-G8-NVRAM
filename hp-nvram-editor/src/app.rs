@@ -1,15 +1,105 @@
 use crate::firmware::FirmwareInfo;
 use crate::image::BiosImage;
 use crate::model::{
-    Catalog, Change, Machine, Setting, decode_utf16, decode_value, encode_utf16, gms_prealloc_mib,
-    guid_to_efi_bytes, is_aperture_size, is_dvmt_prealloc, is_editable, option_is_extended,
-    read_live_var, read_unsigned, write_unsigned,
+    Catalog, Change, Machine, Patch, Setting, decode_utf16, decode_value, encode_utf16,
+    gms_prealloc_mib, guid_to_efi_bytes, high_risk_reason, is_aperture_size, is_dvmt_prealloc,
+    is_editable, is_key_setting, option_is_extended, read_live_var, read_unsigned,
+    recommended_setting, var_description, write_unsigned,
 };
 use crate::text_input::TextInput;
 use gpui::{
-    AnyElement, ClickEvent, Context, Entity, FontWeight, IntoElement, Render, SharedString, Window,
-    div, prelude::*, px, rgb, rgba,
+    AnyElement, ClickEvent, Context, Entity, FocusHandle, FontWeight, IntoElement,
+    PathPromptOptions, Point, Render, Rgba, ScrollHandle, SharedString, Window, WindowAppearance,
+    actions, div, prelude::*, px, relative, rgb, rgba, svg,
 };
+
+actions!(editor, [CloseModal, ConfirmModal, FocusSearch]);
+
+#[derive(Clone, Copy)]
+struct Theme {
+    bg: Rgba,
+    surface: Rgba,
+    surface_alt: Rgba,
+    surface_hover: Rgba,
+    border: Rgba,
+    border_subtle: Rgba,
+    text: Rgba,
+    text_muted: Rgba,
+    text_faint: Rgba,
+    accent: Rgba,
+    accent_hover: Rgba,
+    accent_soft: Rgba,
+    accent_text: Rgba,
+    on_accent: Rgba,
+    success: Rgba,
+    success_bg: Rgba,
+    success_hover: Rgba,
+    warning: Rgba,
+    warning_bg: Rgba,
+    warning_border: Rgba,
+    danger: Rgba,
+    scrim: Rgba,
+}
+
+impl Theme {
+    fn from_appearance(appearance: WindowAppearance) -> Self {
+        let is_dark = matches!(
+            appearance,
+            WindowAppearance::Dark | WindowAppearance::VibrantDark
+        );
+        if is_dark {
+            Self {
+                bg: rgb(0x111317),
+                surface: rgb(0x181B20),
+                surface_alt: rgb(0x20242B),
+                surface_hover: rgb(0x282D36),
+                border: rgb(0x2A2F38),
+                border_subtle: rgb(0x20242B),
+                text: rgb(0xECEFF4),
+                text_muted: rgb(0x9AA4B2),
+                text_faint: rgb(0x6E7785),
+                accent: rgb(0x2F81F7),
+                accent_hover: rgb(0x4690FA),
+                accent_soft: rgb(0x17263D),
+                accent_text: rgb(0x58A6FF),
+                on_accent: rgb(0xFFFFFF),
+                success: rgb(0x3FB950),
+                success_bg: rgb(0x1E6F3A),
+                success_hover: rgb(0x268547),
+                warning: rgb(0xD29922),
+                warning_bg: rgb(0x2B210B),
+                warning_border: rgb(0x7A5912),
+                danger: rgb(0xF85149),
+                scrim: rgba(0x00000088),
+            }
+        } else {
+            Self {
+                bg: rgb(0xF7F8FA),
+                surface: rgb(0xFFFFFF),
+                surface_alt: rgb(0xEFF2F6),
+                surface_hover: rgb(0xE3E8EF),
+                border: rgb(0xDCE1E8),
+                border_subtle: rgb(0xEBEEF2),
+                text: rgb(0x1A1F26),
+                text_muted: rgb(0x596370),
+                text_faint: rgb(0x818B98),
+                accent: rgb(0x0969DA),
+                accent_hover: rgb(0x0550AE),
+                accent_soft: rgb(0xEBF3FE),
+                accent_text: rgb(0x0969DA),
+                on_accent: rgb(0xFFFFFF),
+                success: rgb(0x1A7F37),
+                success_bg: rgb(0x1F883D),
+                success_hover: rgb(0x1A7F37),
+                warning: rgb(0x9A6700),
+                warning_bg: rgb(0xFFF8E6),
+                warning_border: rgb(0xD4A72C),
+                danger: rgb(0xCF222E),
+                scrim: rgba(0x0F172A44),
+            }
+        }
+    }
+}
 macro_rules! eid {
     ($($arg:tt)*) => { SharedString::from(format!($($arg)*)) };
 }
@@ -235,14 +325,23 @@ struct VarState {
     current: Vec<u8>,
 }
 
+#[derive(Clone, Copy)]
+enum ApplyTarget {
+    Uefi,
+    Image,
+}
+
 enum Modal {
     Options { setting: Rc<Setting> },
     Numeric { setting: Rc<Setting> },
     Text { setting: Rc<Setting> },
     Info { title: SharedString, message: SharedString },
+    Log { content: SharedString },
+    ConfirmRisk { target: ApplyTarget, warnings: Vec<String> },
 }
 
 pub struct EditorApp {
+    focus_handle: FocusHandle,
     catalog: Rc<Catalog>,
     machine: Machine,
     vars: HashMap<String, VarState>,
@@ -259,6 +358,13 @@ pub struct EditorApp {
     image: Option<BiosImage>,
     image_error: Option<SharedString>,
     firmware: FirmwareInfo,
+    pending_bootnext: bool,
+    busy: bool,
+    forms_scroll: ScrollHandle,
+    settings_scroll: ScrollHandle,
+    options_scroll: ScrollHandle,
+    firmware_scroll: ScrollHandle,
+    log_scroll: ScrollHandle,
 }
 
 impl EditorApp {
@@ -284,19 +390,21 @@ impl EditorApp {
             .or_else(|| forms.first().map(|(f, _)| f.clone()))
             .unwrap_or_else(|| "CPU Configuration".to_string());
 
-        let search_input = cx.new(|cx| TextInput::new(cx, "Buscar nombre, variable u offset..."));
+        let search_input = cx.new(|cx| TextInput::new(cx, "Buscar ajuste o ayuda... (Ctrl+F)"));
         let edit_input = cx.new(|cx| TextInput::new(cx, "Valor"));
 
         let image_path = std::env::var("HP_NVRAM_IMAGE")
             .ok()
             .map(PathBuf::from)
             .or_else(|| {
-                let p = PathBuf::from("/home/tsu/Documents/HP/08819.bin");
-                if p.exists() { Some(p) } else { None }
-            })
-            .or_else(|| {
-                let p = PathBuf::from("08819.bin");
-                if p.exists() { Some(p) } else { None }
+                [
+                    "/home/tsu/Documents/HP/08819.bin",
+                    "/home/tsu/Documents/hp bios/08819.bin",
+                    "08819.bin",
+                ]
+                .into_iter()
+                .map(PathBuf::from)
+                .find(|p| p.exists())
             })
             .unwrap_or_else(|| PathBuf::from("/home/tsu/Documents/HP/08819.bin"));
         let (image, image_error) = match BiosImage::open(&image_path, &catalog.variables) {
@@ -305,6 +413,7 @@ impl EditorApp {
         };
 
         let mut app = Self {
+            focus_handle: cx.focus_handle(),
             catalog,
             machine,
             vars: HashMap::new(),
@@ -325,6 +434,13 @@ impl EditorApp {
             image,
             image_error,
             firmware: FirmwareInfo::default(),
+            pending_bootnext: false,
+            busy: false,
+            forms_scroll: ScrollHandle::new(),
+            settings_scroll: ScrollHandle::new(),
+            options_scroll: ScrollHandle::new(),
+            firmware_scroll: ScrollHandle::new(),
+            log_scroll: ScrollHandle::new(),
         };
         app.reload();
         cx.observe(&search_input, |this, _, cx| {
@@ -382,6 +498,7 @@ impl EditorApp {
             .into();
         }
         self.refresh_firmware();
+        self.pending_bootnext = crate::uefi_install::has_pending_bootnext();
     }
 
     fn refresh_firmware(&mut self) {
@@ -489,34 +606,73 @@ impl EditorApp {
 
     fn open_options(&mut self, s: Rc<Setting>, cx: &mut Context<Self>) {
         self.option_filter = OptionFilter::All;
+        self.options_scroll.set_offset(Point::default());
         self.modal = Some(Modal::Options { setting: s });
         cx.notify();
     }
 
-    fn open_numeric(&mut self, s: Rc<Setting>, cx: &mut Context<Self>) {
-        if let Some(state) = self.var_state(&s.var) {
-            if let Some(v) = read_unsigned(&state.current, s.offset, s.width) {
-                self.edit_input
-                    .update(cx, |input, cx| input.set_content(v.to_string(), cx));
-            }
+    fn open_numeric(&mut self, s: Rc<Setting>, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(state) = self.var_state(&s.var)
+            && let Some(v) = read_unsigned(&state.current, s.offset, s.width)
+        {
+            self.edit_input
+                .update(cx, |input, cx| input.set_content(v.to_string(), cx));
         }
         self.modal = Some(Modal::Numeric { setting: s });
+        self.edit_input.read(cx).focus(window);
         cx.notify();
     }
 
-    fn open_text(&mut self, s: Rc<Setting>, cx: &mut Context<Self>) {
+    fn open_text(&mut self, s: Rc<Setting>, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(raw) = self.current_slice(&s) {
             let text = decode_utf16(raw);
             self.edit_input
                 .update(cx, |input, cx| input.set_content(text, cx));
         }
         self.modal = Some(Modal::Text { setting: s });
+        self.edit_input.read(cx).focus(window);
         cx.notify();
     }
 
     fn close_modal(&mut self, cx: &mut Context<Self>) {
         self.modal = None;
         cx.notify();
+    }
+
+    fn on_close_modal(&mut self, _: &CloseModal, window: &mut Window, cx: &mut Context<Self>) {
+        if self.modal.is_some() {
+            self.close_modal(cx);
+            window.focus(&self.focus_handle);
+        }
+    }
+
+    fn on_confirm_modal(&mut self, _: &ConfirmModal, window: &mut Window, cx: &mut Context<Self>) {
+        match self.modal.take() {
+            Some(Modal::Numeric { setting }) => {
+                self.modal = Some(Modal::Numeric {
+                    setting: setting.clone(),
+                });
+                self.apply_numeric_input(setting, cx);
+                window.focus(&self.focus_handle);
+            }
+            Some(Modal::Text { setting }) => {
+                self.modal = Some(Modal::Text {
+                    setting: setting.clone(),
+                });
+                self.apply_text_input(setting, cx);
+                window.focus(&self.focus_handle);
+            }
+            Some(Modal::Info { .. } | Modal::Log { .. }) => {
+                cx.notify();
+            }
+            other => {
+                self.modal = other;
+            }
+        }
+    }
+
+    fn on_focus_search(&mut self, _: &FocusSearch, window: &mut Window, cx: &mut Context<Self>) {
+        self.search_input.read(cx).focus(window);
     }
 
     fn apply_numeric_input(&mut self, s: Rc<Setting>, cx: &mut Context<Self>) {
@@ -583,6 +739,170 @@ impl EditorApp {
         changes
     }
 
+    fn collect_risk_warnings(&self) -> Vec<String> {
+        let mut warnings = Vec::new();
+        for s in &self.catalog.settings {
+            if !self.is_changed(s) {
+                continue;
+            }
+            let Some(current) = self.current_slice(s) else {
+                continue;
+            };
+            if let Some(reason) = high_risk_reason(s, current) {
+                warnings.push(format!("{}: {}", s.name, reason));
+            }
+        }
+        warnings
+    }
+
+    fn save_auto_backup(&self) -> Result<PathBuf, String> {
+        let base = std::env::var("XDG_DATA_HOME")
+            .map(PathBuf::from)
+            .or_else(|_| std::env::var("HOME").map(|h| PathBuf::from(h).join(".local/share")))
+            .unwrap_or_else(|_| std::env::temp_dir());
+        let dir = base.join("hp-nvram-editor/backups");
+        fs::create_dir_all(&dir).map_err(|e| format!("mkdir backup: {e}"))?;
+        let secs = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let path = dir.join(format!("nvram-backup-{secs}.json"));
+        let mut vars_map = serde_json::Map::new();
+        for meta in &self.catalog.variables {
+            if let Some(state) = self.vars.get(&meta.name) {
+                vars_map.insert(
+                    meta.name.clone(),
+                    serde_json::json!({
+                        "guid": meta.guid,
+                        "attrs": state.attrs,
+                        "hex": hex::encode(&state.original),
+                    }),
+                );
+            }
+        }
+        let doc = serde_json::json!({
+            "model": self.catalog.model,
+            "board": self.catalog.board,
+            "bios": self.catalog.bios,
+            "timestamp": secs,
+            "variables": vars_map,
+        });
+        let text = serde_json::to_string_pretty(&doc).map_err(|e| e.to_string())?;
+        fs::write(&path, text).map_err(|e| format!("write backup: {e}"))?;
+        Ok(path)
+    }
+
+    fn export_profile(&mut self, cx: &mut Context<Self>) {
+        let changes = self.collect_changes();
+        if changes.is_empty() {
+            self.status = "No hay cambios pendientes para exportar.".into();
+            cx.notify();
+            return;
+        }
+        let patch = Patch {
+            model: self.catalog.model.clone(),
+            board: self.catalog.board.clone(),
+            bios: self.catalog.bios.clone(),
+            changes,
+        };
+        let Ok(json) = serde_json::to_string_pretty(&patch) else {
+            return;
+        };
+        let dir = std::env::var("HOME")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| PathBuf::from("."));
+        let rx = cx.prompt_for_new_path(&dir, Some("hp-nvram-perfil.json"));
+        cx.spawn(async move |this, cx| {
+            if let Ok(Ok(Some(path))) = rx.await {
+                let res = fs::write(&path, json);
+                let _ = this.update(cx, |this, cx| {
+                    match res {
+                        Ok(()) => {
+                            this.status =
+                                format!("Perfil exportado en {}.", path.display()).into();
+                        }
+                        Err(e) => {
+                            this.status = format!("No se pudo exportar: {e}").into();
+                        }
+                    }
+                    cx.notify();
+                });
+            }
+        })
+        .detach();
+    }
+
+    fn import_profile(&mut self, cx: &mut Context<Self>) {
+        let rx = cx.prompt_for_paths(PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: false,
+            prompt: Some("Selecciona un perfil JSON de hp-nvram-editor".into()),
+        });
+        cx.spawn(async move |this, cx| {
+            if let Ok(Ok(Some(paths))) = rx.await
+                && let Some(path) = paths.into_iter().next()
+            {
+                let content = fs::read_to_string(&path);
+                let _ = this.update(cx, |this, cx| {
+                    match content {
+                        Ok(text) => this.apply_imported_json(&text, cx),
+                        Err(e) => {
+                            this.status = format!("No se pudo leer {}: {e}", path.display()).into();
+                            cx.notify();
+                        }
+                    }
+                });
+            }
+        })
+        .detach();
+    }
+
+    fn apply_imported_json(&mut self, text: &str, cx: &mut Context<Self>) {
+        let patch: Patch = match serde_json::from_str(text) {
+            Ok(p) => p,
+            Err(e) => {
+                self.status = format!("Perfil JSON inválido: {e}").into();
+                cx.notify();
+                return;
+            }
+        };
+        if patch.model != self.catalog.model
+            || patch.board != self.catalog.board
+            || patch.bios != self.catalog.bios
+        {
+            self.status = "El perfil no corresponde a este modelo/placa/BIOS.".into();
+            cx.notify();
+            return;
+        }
+        let mut applied = 0usize;
+        for c in &patch.changes {
+            let Some(setting) = self.catalog.setting(&c.var, c.offset, c.width) else {
+                continue;
+            };
+            if !is_editable(setting) {
+                continue;
+            }
+            let Ok(bytes) = hex::decode(&c.after) else {
+                continue;
+            };
+            if bytes.len() != c.width {
+                continue;
+            }
+            if let Some(state) = self.vars.get_mut(&c.var)
+                && c.offset + c.width <= state.current.len()
+            {
+                state.current[c.offset..c.offset + c.width].copy_from_slice(&bytes);
+                applied += 1;
+            }
+        }
+        self.status = format!("Perfil importado: {} ajuste(s) cargados.", applied).into();
+        if applied > 0 {
+            self.selected_form = "__CHANGES__".into();
+        }
+        cx.notify();
+    }
+
     fn discard_changes(&mut self, cx: &mut Context<Self>) {
         for state in self.vars.values_mut() {
             state.current.clone_from(&state.original);
@@ -617,12 +937,41 @@ impl EditorApp {
     }
 
     fn apply_uefi(&mut self, cx: &mut Context<Self>) {
+        if self.busy {
+            return;
+        }
         let changes = self.collect_changes();
         if changes.is_empty() {
             self.status = "No hay cambios pendientes.".into();
             cx.notify();
             return;
         }
+        let warnings = self.collect_risk_warnings();
+        if !warnings.is_empty() {
+            self.modal = Some(Modal::ConfirmRisk {
+                target: ApplyTarget::Uefi,
+                warnings,
+            });
+            cx.notify();
+            return;
+        }
+        self.execute_uefi_apply(cx);
+    }
+
+    fn execute_uefi_apply(&mut self, cx: &mut Context<Self>) {
+        if self.busy {
+            return;
+        }
+        let changes = self.collect_changes();
+        if changes.is_empty() {
+            self.status = "No hay cambios pendientes.".into();
+            cx.notify();
+            return;
+        }
+        let backup_note = match self.save_auto_backup() {
+            Ok(p) => format!("Respaldo guardado en {}.", p.display()),
+            Err(e) => format!("Sin respaldo ({e})."),
+        };
         let patch = self.build_uefi_patch(&changes);
         let path = std::env::temp_dir().join(format!(
             "hp-nvram-uefi-{}.bin",
@@ -656,54 +1005,70 @@ impl EditorApp {
         } else {
             "pkexec"
         };
-        self.status = "Instalando helper UEFI y programando el reinicio...".into();
+        let mut vars: Vec<&str> = changes.iter().map(|c| c.var.as_str()).collect();
+        vars.sort_unstable();
+        vars.dedup();
+        let nvars = vars.len();
+
+        self.busy = true;
+        self.status = "Esperando autenticación para instalar el helper UEFI...".into();
         cx.notify();
-        let output = Command::new(pkexec)
-            .arg(&exe)
-            .arg("--install-uefi")
-            .arg(&path)
-            .output();
-        let _ = fs::remove_file(&path);
-        match output {
-            Ok(out) if out.status.success() => {
-                let mut vars: Vec<&str> = changes.iter().map(|c| c.var.as_str()).collect();
-                vars.sort_unstable();
-                vars.dedup();
-                let nvars = vars.len();
-                // Los cambios ya están en el parche del ESP: dejamos de
-                // mostrarlos como pendientes en la sesión actual.
-                for state in self.vars.values_mut() {
-                    state.original.clone_from(&state.current);
+
+        let path_for_bg = path.clone();
+        let task = cx.background_executor().spawn(async move {
+            let out = Command::new(pkexec)
+                .arg(&exe)
+                .arg("--install-uefi")
+                .arg(&path_for_bg)
+                .output();
+            let _ = fs::remove_file(&path_for_bg);
+            out
+        });
+        cx.spawn(async move |this, cx| {
+            let output = task.await;
+            let _ = this.update(cx, |this, cx| {
+                this.busy = false;
+                match output {
+                    Ok(out) if out.status.success() => {
+                        for state in this.vars.values_mut() {
+                            state.original.clone_from(&state.current);
+                        }
+                        this.pending_bootnext = true;
+                        let message = format!(
+                            "Se programaron {} variable(s) para el próximo reinicio.\n\n{}\n\nReinicia el equipo para que el helper UEFI las aplique. Se ejecutará una sola vez y después volverá tu arranque normal.\n\nPodrás ver el resultado pulsando «Log UEFI» en la barra superior.",
+                            nvars, backup_note
+                        );
+                        this.status = format!("Cambios programados. {backup_note}").into();
+                        this.modal = Some(Modal::Info {
+                            title: "Cambios programados".into(),
+                            message: message.into(),
+                        });
+                    }
+                    Ok(out) => {
+                        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+                        let stdout = String::from_utf8_lossy(&out.stdout).trim().to_string();
+                        this.status = format!(
+                            "No se pudo programar (código {:?}): {} {}",
+                            out.status.code(),
+                            err,
+                            stdout
+                        )
+                        .into();
+                    }
+                    Err(e) => {
+                        this.status = format!("No se pudo ejecutar pkexec: {}", e).into();
+                    }
                 }
-                let message = format!(
-                    "Se programaron {} variable(s) para el próximo reinicio.\n\nReinicia el equipo para que el helper UEFI las aplique. Se ejecutará una sola vez y después volverá tu arranque normal.\n\nPodrás ver el resultado con el botón «Log UEFI» o en /boot/EFI/hp-nvram/result.txt.",
-                    nvars
-                );
-                self.status = "Cambios programados. Reinicia para aplicarlos.".into();
-                self.modal = Some(Modal::Info {
-                    title: "Cambios programados".into(),
-                    message: message.into(),
-                });
-            }
-            Ok(out) => {
-                let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
-                let stdout = String::from_utf8_lossy(&out.stdout).trim().to_string();
-                self.status = format!(
-                    "No se pudo programar (código {:?}): {} {}",
-                    out.status.code(),
-                    err,
-                    stdout
-                )
-                .into();
-            }
-            Err(e) => {
-                self.status = format!("No se pudo ejecutar pkexec: {}", e).into();
-            }
-        }
-        cx.notify();
+                cx.notify();
+            });
+        })
+        .detach();
     }
 
-    fn show_uefi_log(&mut self, cx: &mut Context<Self>) {
+    fn cancel_uefi(&mut self, cx: &mut Context<Self>) {
+        if self.busy {
+            return;
+        }
         let exe = match std::env::current_exe() {
             Ok(p) => p,
             Err(e) => {
@@ -717,43 +1082,150 @@ impl EditorApp {
         } else {
             "pkexec"
         };
-        match Command::new(pkexec)
-            .arg(&exe)
-            .arg("--uefi-log")
-            .output()
-        {
-            Ok(out) => {
-                let text = if out.status.success() {
-                    String::from_utf8_lossy(&out.stdout).to_string()
-                } else {
-                    format!(
-                        "ERROR: {} {}",
-                        String::from_utf8_lossy(&out.stderr),
-                        String::from_utf8_lossy(&out.stdout)
-                    )
-                };
-                self.status = text.trim().replace('\n', " | ").into();
-            }
-            Err(e) => {
-                self.status = format!("No se pudo ejecutar pkexec: {}", e).into();
+        self.busy = true;
+        self.status = "Cancelando aplicación UEFI pendiente...".into();
+        cx.notify();
+
+        let task = cx.background_executor().spawn(async move {
+            Command::new(pkexec).arg(&exe).arg("--cancel-uefi").output()
+        });
+        cx.spawn(async move |this, cx| {
+            let output = task.await;
+            let _ = this.update(cx, |this, cx| {
+                this.busy = false;
+                match output {
+                    Ok(out) if out.status.success() => {
+                        this.pending_bootnext = false;
+                        this.status = "BootNext y parche UEFI cancelados.".into();
+                    }
+                    Ok(out) => {
+                        this.status = format!(
+                            "No se pudo cancelar: {} {}",
+                            String::from_utf8_lossy(&out.stderr).trim(),
+                            String::from_utf8_lossy(&out.stdout).trim()
+                        )
+                        .into();
+                    }
+                    Err(e) => {
+                        this.status = format!("No se pudo ejecutar pkexec: {}", e).into();
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn show_uefi_log(&mut self, cx: &mut Context<Self>) {
+        if self.busy {
+            return;
+        }
+        if let Ok(dir) = crate::uefi_install::esp_dir() {
+            let log_path = dir.join("result.txt");
+            match fs::read_to_string(&log_path) {
+                Ok(s) => {
+                    self.modal = Some(Modal::Log {
+                        content: s.trim().to_string().into(),
+                    });
+                    cx.notify();
+                    return;
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                    self.modal = Some(Modal::Log {
+                        content: format!(
+                            "Todavía no existe {}.\n\nCuando apliques cambios en NVRAM y reinicies, el resultado aparecerá aquí.",
+                            log_path.display()
+                        )
+                        .into(),
+                    });
+                    cx.notify();
+                    return;
+                }
+                Err(_) => {}
             }
         }
+        let exe = match std::env::current_exe() {
+            Ok(p) => p,
+            Err(e) => {
+                self.status = format!("No se pudo obtener el ejecutable: {}", e).into();
+                cx.notify();
+                return;
+            }
+        };
+        let pkexec = if std::path::Path::new("/usr/bin/pkexec").exists() {
+            "/usr/bin/pkexec"
+        } else {
+            "pkexec"
+        };
+        self.busy = true;
+        self.status = "Leyendo log UEFI...".into();
         cx.notify();
+
+        let task = cx.background_executor().spawn(async move {
+            Command::new(pkexec).arg(&exe).arg("--uefi-log").output()
+        });
+        cx.spawn(async move |this, cx| {
+            let output = task.await;
+            let _ = this.update(cx, |this, cx| {
+                this.busy = false;
+                match output {
+                    Ok(out) => {
+                        let text = if out.status.success() {
+                            String::from_utf8_lossy(&out.stdout).to_string()
+                        } else {
+                            format!(
+                                "ERROR: {} {}",
+                                String::from_utf8_lossy(&out.stderr).trim(),
+                                String::from_utf8_lossy(&out.stdout).trim()
+                            )
+                        };
+                        this.modal = Some(Modal::Log {
+                            content: text.trim().to_string().into(),
+                        });
+                    }
+                    Err(e) => {
+                        this.status = format!("No se pudo ejecutar pkexec: {}", e).into();
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
     }
 
     fn save_image(&mut self, cx: &mut Context<Self>) {
-        let Some(image) = &self.image else {
+        if self.image.is_none() {
             self.status = match &self.image_error {
                 Some(e) => format!("No hay imagen editable: {}", e).into(),
                 None => "No hay imagen editable. Define HP_NVRAM_IMAGE.".into(),
             };
             cx.notify();
             return;
-        };
+        }
         let changes = self.collect_changes();
         if changes.is_empty() {
             self.status = "No hay cambios pendientes.".into();
             cx.notify();
+            return;
+        }
+        let warnings = self.collect_risk_warnings();
+        if !warnings.is_empty() {
+            self.modal = Some(Modal::ConfirmRisk {
+                target: ApplyTarget::Image,
+                warnings,
+            });
+            cx.notify();
+            return;
+        }
+        self.execute_save_image(cx);
+    }
+
+    fn execute_save_image(&mut self, cx: &mut Context<Self>) {
+        let Some(image) = &self.image else {
+            return;
+        };
+        let changes = self.collect_changes();
+        if changes.is_empty() {
             return;
         }
         let output = image.default_output_path();
@@ -788,6 +1260,7 @@ impl EditorApp {
                     s.form == *form
                         && (s.name.to_lowercase().contains(&q)
                             || s.var.to_lowercase().contains(&q)
+                            || s.help.to_lowercase().contains(&q)
                             || format!("0x{:x}", s.offset).contains(&q))
                 })
             })
@@ -803,6 +1276,7 @@ impl EditorApp {
         s.name.to_lowercase().contains(&q)
             || s.var.to_lowercase().contains(&q)
             || s.form.to_lowercase().contains(&q)
+            || s.help.to_lowercase().contains(&q)
             || format!("0x{:x}", s.offset).contains(&q)
             || format!("{}", s.offset).contains(&q)
     }
@@ -816,7 +1290,18 @@ impl EditorApp {
                 .filter(|s| self.is_changed(s) && self.matches_search(s))
                 .cloned()
                 .collect();
-            v.sort_by(|a, b| (a.form.clone(), a.offset).cmp(&(b.form.clone(), b.offset)));
+            v.sort_by_key(|a| (a.form.clone(), a.offset));
+            return (v, false);
+        }
+        if self.selected_form.as_ref() == "__KEY_SETTINGS__" {
+            let mut v: Vec<_> = self
+                .catalog
+                .settings
+                .iter()
+                .filter(|s| is_key_setting(s) && self.matches_search(s))
+                .cloned()
+                .collect();
+            v.sort_by_key(|a| (a.form.clone(), a.offset));
             return (v, false);
         }
         if !self.search.is_empty() {
@@ -827,7 +1312,7 @@ impl EditorApp {
                 .filter(|s| self.matches_search(s))
                 .cloned()
                 .collect();
-            v.sort_by(|a, b| (a.form.clone(), a.offset).cmp(&(b.form.clone(), b.offset)));
+            v.sort_by_key(|a| (a.form.clone(), a.offset));
             let truncated = v.len() > 600;
             v.truncate(600);
             return (v, truncated);
@@ -847,6 +1332,7 @@ impl EditorApp {
         self.selected_form = form.into();
         self.search_input.update(cx, |input, _cx| input.reset());
         self.search.clear();
+        self.settings_scroll.set_offset(Point::default());
         cx.notify();
     }
 
@@ -856,15 +1342,14 @@ impl EditorApp {
         if !forms
             .iter()
             .any(|(f, _)| f.as_str() == self.selected_form.as_ref())
+            && let Some((first, _)) = forms.first()
         {
-            if let Some((first, _)) = forms.first() {
-                self.selected_form = first.clone().into();
-            }
+            self.selected_form = first.clone().into();
         }
         cx.notify();
     }
 
-    fn render_value_control(&self, s: Rc<Setting>, cx: &mut Context<Self>) -> AnyElement {
+    fn render_value_control(&self, s: Rc<Setting>, t: &Theme, cx: &mut Context<Self>) -> AnyElement {
         let unavailable = self.var_state(&s.var).is_none();
         let value = if unavailable {
             "variable no disponible".to_string()
@@ -876,7 +1361,7 @@ impl EditorApp {
         if unavailable {
             return div()
                 .text_xs()
-                .text_color(rgb(0xF85149))
+                .text_color(t.danger)
                 .child(value)
                 .into_any_element();
         }
@@ -886,21 +1371,38 @@ impl EditorApp {
                 .flex()
                 .flex_col()
                 .items_end()
-                .gap_1()
+                .gap_0p5()
                 .child(
                     div()
                         .text_sm()
-                        .text_color(if changed { rgb(0xD29922) } else { rgb(0xE6EDF3) })
+                        .text_color(if changed { t.warning } else { t.text_muted })
                         .child(value),
                 )
-                .child(div().text_xs().text_color(rgb(0x8B949E)).child("solo lectura"))
+                .child(div().text_xs().text_color(t.text_faint).child("Solo lectura"))
                 .into_any_element();
         }
 
+        let undo_btn = |id: SharedString, setting: Rc<Setting>| {
+            div()
+                .id(id)
+                .px_2()
+                .py_1()
+                .rounded_md()
+                .text_xs()
+                .text_color(t.text_muted)
+                .cursor_pointer()
+                .hover(|d| d.bg(t.surface_hover).text_color(t.text))
+                .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                    this.undo_setting(&setting, cx);
+                }))
+                .child("↶")
+        };
+
         match s.kind.as_str() {
             "CheckBox" => {
-                let label = if value.starts_with("Enabled") { "Enabled" } else { "Disabled" };
-                let color = if label == "Enabled" { rgb(0x3FB950) } else { rgb(0x8B949E) };
+                let enabled = value.starts_with("Enabled");
+                let label = if enabled { "Enabled" } else { "Disabled" };
+                let color = if enabled { t.success } else { t.text_muted };
                 let click = s.clone();
                 div()
                     .id(eid!("toggle-{}-{}", s.var, s.offset))
@@ -908,12 +1410,13 @@ impl EditorApp {
                     .py_1()
                     .rounded_md()
                     .border_1()
-                    .border_color(if changed { rgb(0xD29922) } else { rgb(0x30363D) })
-                    .bg(rgb(0x21262D))
+                    .border_color(if changed { t.warning_border } else { t.border })
+                    .bg(if changed { t.warning_bg } else { t.surface_alt })
                     .text_sm()
+                    .font_weight(if enabled { FontWeight::MEDIUM } else { FontWeight::NORMAL })
                     .text_color(color)
                     .cursor_pointer()
-                    .hover(|d| d.bg(rgb(0x30363D)))
+                    .hover(|d| d.bg(t.surface_hover))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.toggle_checkbox(&click, cx);
                     }))
@@ -924,14 +1427,17 @@ impl EditorApp {
                 let click = s.clone();
                 let undo = s.clone();
                 let shown = if is_dvmt_prealloc(&s) {
-                    format!("{value} · {} opciones", s.options.len())
+                    format!("{value} · {} opc. ▾", s.options.len())
                 } else {
-                    value
+                    format!("{value} ▾")
                 };
                 div()
                     .flex()
                     .items_center()
                     .gap_1()
+                    .when(changed, |d| {
+                        d.child(undo_btn(eid!("oneof-undo-{}-{}", s.var, s.offset), undo))
+                    })
                     .child(
                         div()
                             .id(eid!("oneof-{}-{}", s.var, s.offset))
@@ -939,30 +1445,16 @@ impl EditorApp {
                             .py_1()
                             .rounded_md()
                             .border_1()
-                            .border_color(if changed { rgb(0xD29922) } else { rgb(0x30363D) })
-                            .bg(rgb(0x21262D))
+                            .border_color(if changed { t.warning_border } else { t.border })
+                            .bg(if changed { t.warning_bg } else { t.surface_alt })
                             .text_sm()
-                            .text_color(if changed { rgb(0xD29922) } else { rgb(0xE6EDF3) })
+                            .text_color(if changed { t.warning } else { t.text })
                             .cursor_pointer()
-                            .hover(|d| d.bg(rgb(0x30363D)))
+                            .hover(|d| d.bg(t.surface_hover))
                             .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                                 this.open_options(click.clone(), cx);
                             }))
                             .child(shown),
-                    )
-                    .child(
-                        div()
-                            .id(eid!("oneof-undo-{}-{}", s.var, s.offset))
-                            .px_2()
-                            .py_1()
-                            .text_xs()
-                            .text_color(rgb(0x8B949E))
-                            .cursor_pointer()
-                            .hover(|d| d.text_color(rgb(0xE6EDF3)))
-                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                                this.undo_setting(&undo, cx);
-                            }))
-                            .child("↶"),
                     )
                     .into_any_element()
             }
@@ -975,18 +1467,22 @@ impl EditorApp {
                     .flex()
                     .items_center()
                     .gap_1()
+                    .when(changed, |d| {
+                        d.child(undo_btn(eid!("num-undo-{}-{}", s.var, s.offset), undo))
+                    })
                     .child(
                         div()
                             .id(eid!("num-minus-{}-{}", s.var, s.offset))
                             .px_2()
                             .py_1()
                             .rounded_md()
-                            .bg(rgb(0x21262D))
+                            .bg(t.surface_alt)
                             .border_1()
-                            .border_color(rgb(0x30363D))
+                            .border_color(t.border)
                             .text_sm()
+                            .text_color(t.text_muted)
                             .cursor_pointer()
-                            .hover(|d| d.bg(rgb(0x30363D)))
+                            .hover(|d| d.bg(t.surface_hover).text_color(t.text))
                             .on_click(cx.listener(move |this, event: &ClickEvent, _, cx| {
                                 let factor = if event.modifiers().shift { 10 } else { 1 };
                                 this.adjust_numeric(&minus, -1, factor, cx);
@@ -998,17 +1494,17 @@ impl EditorApp {
                             .id(eid!("num-edit-{}-{}", s.var, s.offset))
                             .px_3()
                             .py_1()
-                            .min_w(px(120.))
+                            .min_w(px(110.))
                             .rounded_md()
                             .border_1()
-                            .border_color(if changed { rgb(0xD29922) } else { rgb(0x30363D) })
-                            .bg(rgb(0x21262D))
+                            .border_color(if changed { t.warning_border } else { t.border })
+                            .bg(if changed { t.warning_bg } else { t.surface_alt })
                             .text_sm()
-                            .text_color(if changed { rgb(0xD29922) } else { rgb(0xE6EDF3) })
+                            .text_color(if changed { t.warning } else { t.text })
                             .cursor_pointer()
-                            .hover(|d| d.bg(rgb(0x30363D)))
-                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                                this.open_numeric(edit.clone(), cx);
+                            .hover(|d| d.bg(t.surface_hover))
+                            .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+                                this.open_numeric(edit.clone(), window, cx);
                             }))
                             .child(value),
                     )
@@ -1018,32 +1514,18 @@ impl EditorApp {
                             .px_2()
                             .py_1()
                             .rounded_md()
-                            .bg(rgb(0x21262D))
+                            .bg(t.surface_alt)
                             .border_1()
-                            .border_color(rgb(0x30363D))
+                            .border_color(t.border)
                             .text_sm()
+                            .text_color(t.text_muted)
                             .cursor_pointer()
-                            .hover(|d| d.bg(rgb(0x30363D)))
+                            .hover(|d| d.bg(t.surface_hover).text_color(t.text))
                             .on_click(cx.listener(move |this, event: &ClickEvent, _, cx| {
                                 let factor = if event.modifiers().shift { 10 } else { 1 };
                                 this.adjust_numeric(&plus, 1, factor, cx);
                             }))
                             .child("+"),
-                    )
-                    .child(
-                        div()
-                            .id(eid!("num-undo-{}-{}", s.var, s.offset))
-                            .px_2()
-                            .py_1()
-                            .rounded_md()
-                            .text_xs()
-                            .text_color(rgb(0x8B949E))
-                            .cursor_pointer()
-                            .hover(|d| d.text_color(rgb(0xE6EDF3)))
-                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                                this.undo_setting(&undo, cx);
-                            }))
-                            .child("↶"),
                     )
                     .into_any_element()
             }
@@ -1054,6 +1536,9 @@ impl EditorApp {
                     .flex()
                     .items_center()
                     .gap_1()
+                    .when(changed, |d| {
+                        d.child(undo_btn(eid!("str-undo-{}-{}", s.var, s.offset), undo))
+                    })
                     .child(
                         div()
                             .id(eid!("str-{}-{}", s.var, s.offset))
@@ -1062,42 +1547,28 @@ impl EditorApp {
                             .max_w(px(260.))
                             .rounded_md()
                             .border_1()
-                            .border_color(if changed { rgb(0xD29922) } else { rgb(0x30363D) })
-                            .bg(rgb(0x21262D))
+                            .border_color(if changed { t.warning_border } else { t.border })
+                            .bg(if changed { t.warning_bg } else { t.surface_alt })
                             .text_sm()
-                            .text_color(if changed { rgb(0xD29922) } else { rgb(0xE6EDF3) })
+                            .text_color(if changed { t.warning } else { t.text })
                             .cursor_pointer()
-                            .hover(|d| d.bg(rgb(0x30363D)))
-                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                                this.open_text(click.clone(), cx);
+                            .hover(|d| d.bg(t.surface_hover))
+                            .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+                                this.open_text(click.clone(), window, cx);
                             }))
                             .child(if value.is_empty() { "—".to_string() } else { value }),
-                    )
-                    .child(
-                        div()
-                            .id(eid!("str-undo-{}-{}", s.var, s.offset))
-                            .px_2()
-                            .py_1()
-                            .text_xs()
-                            .text_color(rgb(0x8B949E))
-                            .cursor_pointer()
-                            .hover(|d| d.text_color(rgb(0xE6EDF3)))
-                            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                                this.undo_setting(&undo, cx);
-                            }))
-                            .child("↶"),
                     )
                     .into_any_element()
             }
             _ => div()
                 .text_sm()
-                .text_color(rgb(0x8B949E))
-                .child("solo lectura")
+                .text_color(t.text_faint)
+                .child("Solo lectura")
                 .into_any_element(),
         }
     }
 
-    fn render_options(&self, setting: &Rc<Setting>, cx: &mut Context<Self>) -> AnyElement {
+    fn render_options(&self, setting: &Rc<Setting>, t: &Theme, cx: &mut Context<Self>) -> AnyElement {
         let current = self
             .current_slice(setting)
             .and_then(|b| read_unsigned(b, 0, b.len()));
@@ -1136,31 +1607,50 @@ impl EditorApp {
             format!("{} opciones", setting.options.len())
         };
 
-        let mut body = div().flex().flex_col().gap_2();
+        let mut body = div()
+            .flex()
+            .flex_col()
+            .gap_2()
+            .flex_1()
+            .min_h(px(0.))
+            .overflow_hidden();
         if dvmt {
             body = body.child(
                 div()
+                    .flex_none()
+                    .p_2()
+                    .rounded_md()
+                    .bg(t.warning_bg)
+                    .border_1()
+                    .border_color(t.warning_border)
                     .text_xs()
-                    .text_color(rgb(0xD29922))
-                    .child("HP solo lista hasta 160M y el rango 4–60M. Los valores «extra» no están en ese menú: Tiger Lake los lee del registro GGC como N×32 MiB (0x10 = 512M, 0x20 = 1024M, 0x40 = 2048M). Reservan RAM fija. Por encima de 512M el equipo puede no arrancar; en ese caso vuelve a 128M o 160M."),
+                    .text_color(t.warning)
+                    .child("HP solo lista hasta 160M y el rango 4–60M. Los valores «extra» no están en ese menú: Tiger Lake los lee del registro GGC como N×32 MiB (0x10 = 512M, 0x20 = 1024M, 0x40 = 2048M). Reservan RAM fija; por encima de 512M puede no arrancar."),
             );
         } else if is_aperture_size(setting) {
             body = body.child(
                 div()
+                    .flex_none()
+                    .p_2()
+                    .rounded_md()
+                    .bg(t.warning_bg)
+                    .border_1()
+                    .border_color(t.warning_border)
                     .text_xs()
-                    .text_color(rgb(0xD29922))
+                    .text_color(t.warning)
                     .child("2048MB está en el FSP de Intel (valor 15) y en la ayuda de este ajuste, pero HP no lo lista. Exige CSM desactivado y MMIO por encima de 4 GB."),
             );
         }
         body = body.child(
             div()
+                .flex_none()
                 .text_xs()
-                .text_color(rgb(0x8B949E))
+                .text_color(t.text_muted)
                 .child(summary),
         );
 
         if dvmt {
-            let mut filters = div().flex().flex_wrap().gap_1();
+            let mut filters = div().flex_none().flex().flex_wrap().gap_1();
             for filter in OptionFilter::DVMT {
                 let selected = self.option_filter == filter;
                 filters = filters.child(
@@ -1170,12 +1660,13 @@ impl EditorApp {
                         .py_1()
                         .rounded_md()
                         .text_xs()
-                        .bg(if selected { rgb(0x1F6FEB) } else { rgb(0x21262D) })
-                        .text_color(if selected { rgb(0xFFFFFF) } else { rgb(0xC9D1D9) })
+                        .bg(if selected { t.accent } else { t.surface_alt })
+                        .text_color(if selected { t.on_accent } else { t.text_muted })
                         .cursor_pointer()
-                        .hover(|d| d.bg(rgb(0x30363D)))
+                        .hover(|d| d.bg(if selected { t.accent_hover } else { t.surface_hover }))
                         .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                             this.option_filter = filter;
+                            this.options_scroll.set_offset(Point::default());
                             cx.notify();
                         }))
                         .child(filter.label()),
@@ -1189,32 +1680,25 @@ impl EditorApp {
                     .py_1()
                     .rounded_md()
                     .text_xs()
-                    .bg(rgb(0x21262D))
-                    .text_color(rgb(0xC9D1D9))
+                    .bg(t.surface_alt)
+                    .text_color(t.text_muted)
                     .cursor_pointer()
-                    .hover(|d| d.bg(rgb(0x30363D)))
+                    .hover(|d| d.bg(t.surface_hover).text_color(t.text))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.undo_setting(&undo, cx);
                         this.close_modal(cx);
                     }))
-                    .child("Volver al valor leído"),
+                    .child("Restaurar leído"),
             );
             body = body.child(filters);
         }
 
-        let mut list = div()
-            .id("options-list")
-            .flex()
-            .flex_wrap()
-            .gap_1()
-            .max_h(px(420.))
-            .overflow_y_scroll()
-            .scrollbar_width(px(10.));
+        let mut grid = div().flex().flex_wrap().gap_2().w_full();
         if options.is_empty() {
-            list = list.child(
+            grid = grid.child(
                 div()
                     .text_sm()
-                    .text_color(rgb(0x8B949E))
+                    .text_color(t.text_muted)
                     .child("Ninguna opción con este filtro."),
             );
         }
@@ -1223,9 +1707,9 @@ impl EditorApp {
             let extended = option_is_extended(setting, value);
             let s = setting.clone();
             let label = if extended {
-                format!("{text}  (0x{value:02X})  · extra")
+                format!("{text}  (0x{value:02X}) · extra")
             } else if is_default {
-                format!("{text}  ({value})  · default")
+                format!("{text}  ({value}) · default")
             } else {
                 format!("{text}  ({value})")
             };
@@ -1244,32 +1728,38 @@ impl EditorApp {
             } else {
                 String::new()
             };
-            list = list.child(
+            grid = grid.child(
                 div()
                     .id(eid!("opt-{}-{}-{}", setting.var, setting.offset, value))
-                    .w(px(268.))
+                    .w(px(248.))
                     .px_3()
-                    .py_1()
+                    .py_2()
                     .rounded_md()
-                    .bg(if selected { rgb(0x1F6FEB) } else { rgb(0x0D1117) })
+                    .bg(if selected {
+                        t.accent
+                    } else if extended {
+                        t.warning_bg
+                    } else {
+                        t.surface_alt
+                    })
                     .border_1()
                     .border_color(if selected {
-                        rgb(0x58A6FF)
+                        t.accent
                     } else if extended {
-                        rgb(0x9E6A03)
+                        t.warning_border
                     } else {
-                        rgb(0x30363D)
+                        t.border
                     })
                     .text_sm()
                     .text_color(if selected {
-                        rgb(0xFFFFFF)
+                        t.on_accent
                     } else if extended {
-                        rgb(0xE3B341)
+                        t.warning
                     } else {
-                        rgb(0xE6EDF3)
+                        t.text
                     })
                     .cursor_pointer()
-                    .hover(|d| d.bg(rgb(0x21262D)))
+                    .hover(|d| d.bg(if selected { t.accent_hover } else { t.surface_hover }))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.set_unsigned(&s, value, cx);
                         if !picked.is_empty() {
@@ -1280,10 +1770,19 @@ impl EditorApp {
                     .child(label),
             );
         }
+        let list = div()
+            .id("options-list")
+            .flex_1()
+            .min_h(px(0.))
+            .w_full()
+            .overflow_y_scroll()
+            .track_scroll(&self.options_scroll)
+            .scrollbar_width(px(8.))
+            .child(grid);
         body.child(list).into_any_element()
     }
 
-    fn render_modal(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
+    fn render_modal(&self, t: &Theme, cx: &mut Context<Self>) -> Option<AnyElement> {
         let modal = self.modal.as_ref()?;
         if let Modal::Info { title, message } = modal {
             let close = div()
@@ -1291,32 +1790,39 @@ impl EditorApp {
                 .px_4()
                 .py_2()
                 .rounded_md()
-                .bg(rgb(0x238636))
+                .bg(t.accent)
                 .text_sm()
                 .font_weight(FontWeight::SEMIBOLD)
+                .text_color(t.on_accent)
                 .cursor_pointer()
-                .hover(|d| d.bg(rgb(0x2EA043)))
+                .hover(|d| d.bg(t.accent_hover))
                 .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                     this.close_modal(cx);
                 }))
                 .child("Entendido");
             return Some(
                 div()
+                    .id("modal-info-backdrop")
+                    .occlude()
                     .absolute()
                     .top(px(0.))
                     .left(px(0.))
                     .w_full()
                     .h_full()
-                    .bg(rgba(0x000000AA))
+                    .bg(t.scrim)
                     .flex()
                     .items_center()
                     .justify_center()
+                    .p_4()
                     .child(
                         div()
-                            .w(px(620.))
-                            .bg(rgb(0x161B22))
+                            .w(px(580.))
+                            .max_w_full()
+                            .max_h(relative(0.88))
+                            .overflow_hidden()
+                            .bg(t.surface)
                             .border_1()
-                            .border_color(rgb(0x2F81F7))
+                            .border_color(t.border)
                             .rounded_lg()
                             .p_5()
                             .flex()
@@ -1324,13 +1830,215 @@ impl EditorApp {
                             .gap_3()
                             .child(
                                 div()
-                                    .text_xl()
+                                    .text_lg()
                                     .font_weight(FontWeight::BOLD)
-                                    .text_color(rgb(0x58A6FF))
+                                    .text_color(t.text)
                                     .child(title.clone()),
                             )
-                            .child(div().text_sm().child(message.clone()))
+                            .child(div().text_sm().text_color(t.text_muted).child(message.clone()))
                             .child(div().flex().justify_end().child(close)),
+                    )
+                    .into_any_element(),
+            );
+        }
+        if let Modal::Log { content } = modal {
+            let mut log_lines = div()
+                .id("uefi-log-scroll")
+                .flex()
+                .flex_col()
+                .gap_1()
+                .p_3()
+                .max_h(px(340.))
+                .min_h(px(0.))
+                .overflow_y_scroll()
+                .track_scroll(&self.log_scroll)
+                .rounded_md()
+                .bg(t.bg)
+                .border_1()
+                .border_color(t.border_subtle);
+            for line in content.lines() {
+                let color = if line.starts_with("OK ") {
+                    t.success
+                } else if line.starts_with("ERR") {
+                    t.danger
+                } else {
+                    t.text_muted
+                };
+                log_lines = log_lines.child(
+                    div()
+                        .text_xs()
+                        .text_color(color)
+                        .child(line.to_string()),
+                );
+            }
+            let reload = div()
+                .id("modal-log-reload")
+                .px_3()
+                .py_1p5()
+                .rounded_md()
+                .bg(t.surface_alt)
+                .text_xs()
+                .text_color(t.text)
+                .cursor_pointer()
+                .hover(|d| d.bg(t.surface_hover))
+                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                    this.show_uefi_log(cx);
+                }))
+                .child("Recargar");
+            let close = div()
+                .id("modal-log-close")
+                .px_4()
+                .py_1p5()
+                .rounded_md()
+                .bg(t.accent)
+                .text_xs()
+                .font_weight(FontWeight::SEMIBOLD)
+                .text_color(t.on_accent)
+                .cursor_pointer()
+                .hover(|d| d.bg(t.accent_hover))
+                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                    this.close_modal(cx);
+                }))
+                .child("Cerrar");
+            return Some(
+                div()
+                    .id("modal-log-backdrop")
+                    .occlude()
+                    .absolute()
+                    .top(px(0.))
+                    .left(px(0.))
+                    .w_full()
+                    .h_full()
+                    .bg(t.scrim)
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .p_4()
+                    .child(
+                        div()
+                            .w(px(620.))
+                            .max_w_full()
+                            .max_h(relative(0.88))
+                            .overflow_hidden()
+                            .bg(t.surface)
+                            .border_1()
+                            .border_color(t.border)
+                            .rounded_lg()
+                            .p_5()
+                            .flex()
+                            .flex_col()
+                            .gap_3()
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap_0p5()
+                                    .child(
+                                        div()
+                                            .text_base()
+                                            .font_weight(FontWeight::BOLD)
+                                            .text_color(t.text)
+                                            .child("Log del helper UEFI"),
+                                    )
+                                    .child(
+                                        div()
+                                            .text_xs()
+                                            .text_color(t.text_muted)
+                                            .child("Resultado de la última ejecución al arranque"),
+                                    ),
+                            )
+                            .child(log_lines)
+                            .child(div().flex().justify_end().gap_2().child(reload).child(close)),
+                    )
+                    .into_any_element(),
+            );
+        }
+        if let Modal::ConfirmRisk { target, warnings } = modal {
+            let target = *target;
+            let mut warn_list = div().flex().flex_col().gap_1().p_3().rounded_md().bg(t.warning_bg).border_1().border_color(t.warning_border);
+            for w in warnings {
+                warn_list = warn_list.child(
+                    div()
+                        .text_xs()
+                        .text_color(t.warning)
+                        .child(format!("• {}", w)),
+                );
+            }
+            let cancel = div()
+                .id("modal-risk-cancel")
+                .px_3()
+                .py_1p5()
+                .rounded_md()
+                .bg(t.surface_alt)
+                .text_xs()
+                .text_color(t.text)
+                .cursor_pointer()
+                .hover(|d| d.bg(t.surface_hover))
+                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                    this.close_modal(cx);
+                }))
+                .child("Cancelar");
+            let confirm = div()
+                .id("modal-risk-confirm")
+                .px_4()
+                .py_1p5()
+                .rounded_md()
+                .bg(t.danger)
+                .text_xs()
+                .font_weight(FontWeight::SEMIBOLD)
+                .text_color(t.on_accent)
+                .cursor_pointer()
+                .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                    this.close_modal(cx);
+                    match target {
+                        ApplyTarget::Uefi => this.execute_uefi_apply(cx),
+                        ApplyTarget::Image => this.execute_save_image(cx),
+                    }
+                }))
+                .child("Confirmar y continuar");
+            return Some(
+                div()
+                    .id("modal-risk-backdrop")
+                    .occlude()
+                    .absolute()
+                    .top(px(0.))
+                    .left(px(0.))
+                    .w_full()
+                    .h_full()
+                    .bg(t.scrim)
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .p_4()
+                    .child(
+                        div()
+                            .w(px(580.))
+                            .max_w_full()
+                            .max_h(relative(0.88))
+                            .overflow_hidden()
+                            .bg(t.surface)
+                            .border_1()
+                            .border_color(t.warning_border)
+                            .rounded_lg()
+                            .p_5()
+                            .flex()
+                            .flex_col()
+                            .gap_3()
+                            .child(
+                                div()
+                                    .text_base()
+                                    .font_weight(FontWeight::BOLD)
+                                    .text_color(t.warning)
+                                    .child("Confirmar cambios de alto riesgo"),
+                            )
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .text_color(t.text_muted)
+                                    .child("Los siguientes cambios pueden impedir el arranque o dejar sin pantalla al equipo:"),
+                            )
+                            .child(warn_list)
+                            .child(div().flex().justify_end().gap_2().child(cancel).child(confirm)),
                     )
                     .into_any_element(),
             );
@@ -1339,11 +2047,11 @@ impl EditorApp {
             Modal::Options { setting } => setting.clone(),
             Modal::Numeric { setting } => setting.clone(),
             Modal::Text { setting } => setting.clone(),
-            Modal::Info { .. } => unreachable!(),
+            Modal::Info { .. } | Modal::Log { .. } | Modal::ConfirmRisk { .. } => unreachable!(),
         };
         let title = setting.name.clone();
         let subtitle = format!(
-            "{} @ 0x{:X} · {} · {} bytes",
+            "{} @ 0x{:X} · {} · {} B",
             setting.var, setting.offset, setting.form, setting.width
         );
         let close = {
@@ -1352,10 +2060,11 @@ impl EditorApp {
                 .px_3()
                 .py_1()
                 .rounded_md()
-                .bg(rgb(0x21262D))
+                .bg(t.surface_alt)
                 .text_sm()
+                .text_color(t.text_muted)
                 .cursor_pointer()
-                .hover(|d| d.bg(rgb(0x30363D)))
+                .hover(|d| d.bg(t.surface_hover).text_color(t.text))
                 .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                     this.close_modal(cx);
                 }))
@@ -1363,7 +2072,7 @@ impl EditorApp {
         };
 
         let body: AnyElement = match modal {
-            Modal::Options { setting } => self.render_options(setting, cx),
+            Modal::Options { setting } => self.render_options(setting, t, cx),
             Modal::Numeric { setting } => {
                 let value = self
                     .current_slice(setting)
@@ -1376,14 +2085,15 @@ impl EditorApp {
                         .px_3()
                         .py_1()
                         .rounded_md()
-                        .bg(rgb(0x21262D))
+                        .bg(t.surface_alt)
                         .text_sm()
+                        .text_color(t.text_muted)
                         .cursor_pointer()
-                        .hover(|d| d.bg(rgb(0x30363D)))
+                        .hover(|d| d.bg(t.surface_hover).text_color(t.text))
                         .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                             this.undo_setting(&s, cx);
                         }))
-                        .child("Volver al valor leído")
+                        .child("Restaurar leído")
                 };
                 let apply = {
                     let s = setting.clone();
@@ -1392,22 +2102,24 @@ impl EditorApp {
                         .px_3()
                         .py_1()
                         .rounded_md()
-                        .bg(rgb(0x238636))
+                        .bg(t.accent)
                         .text_sm()
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(t.on_accent)
                         .cursor_pointer()
-                        .hover(|d| d.bg(rgb(0x2EA043)))
+                        .hover(|d| d.bg(t.accent_hover))
                         .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                             this.apply_numeric_input(s.clone(), cx);
                         }))
-                        .child("Aplicar valor")
+                        .child("Aplicar")
                 };
-                let mut body = div().flex().flex_col().gap_2();
+                let mut body = div().flex().flex_col().gap_3();
                 body = body.child(
                     div()
                         .text_xs()
-                        .text_color(rgb(0x8B949E))
+                        .text_color(t.text_muted)
                         .child(format!(
-                            "Actual: {} · Min: {} · Max: {} · Step: {}",
+                            "Actual: {} · Mín: {} · Máx: {} · Paso: {}",
                             value,
                             setting.min.map(|v| v.to_string()).unwrap_or_else(|| "—".to_string()),
                             setting.max.map(|v| v.to_string()).unwrap_or_else(|| "—".to_string()),
@@ -1429,12 +2141,13 @@ impl EditorApp {
                             .px_3()
                             .py_1()
                             .rounded_md()
-                            .bg(rgb(0x21262D))
+                            .bg(t.surface_alt)
                             .border_1()
-                            .border_color(rgb(0x30363D))
+                            .border_color(t.border)
                             .text_sm()
+                            .text_color(t.text)
                             .cursor_pointer()
-                            .hover(|d| d.bg(rgb(0x30363D)))
+                            .hover(|d| d.bg(t.surface_hover))
                             .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                                 this.adjust_numeric(&s, factor.signum(), factor.unsigned_abs(), cx);
                                 if let Some(v) = this
@@ -1450,7 +2163,7 @@ impl EditorApp {
                     );
                 }
                 body = body.child(steps);
-                body = body.child(div().flex().gap_2().child(reset).child(apply));
+                body = body.child(div().flex().justify_end().gap_2().child(reset).child(apply));
                 body.into_any_element()
             }
             Modal::Text { setting } => {
@@ -1460,120 +2173,183 @@ impl EditorApp {
                     .px_3()
                     .py_1()
                     .rounded_md()
-                    .bg(rgb(0x238636))
+                    .bg(t.accent)
                     .text_sm()
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .text_color(t.on_accent)
                     .cursor_pointer()
-                    .hover(|d| d.bg(rgb(0x2EA043)))
+                    .hover(|d| d.bg(t.accent_hover))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.apply_text_input(s.clone(), cx);
                     }))
                     .child("Guardar");
-                let mut body = div().flex().flex_col().gap_2();
+                let mut body = div().flex().flex_col().gap_3();
                 body = body.child(
                     div()
                         .text_xs()
-                        .text_color(rgb(0x8B949E))
+                        .text_color(t.text_muted)
                         .child(format!(
                             "Máximo {} caracteres · UTF-16LE",
                             setting.max_chars.unwrap_or(setting.width / 2)
                         )),
                 );
                 body = body.child(self.edit_input.clone());
-                body = body.child(div().flex().gap_2().child(apply));
+                body = body.child(div().flex().justify_end().gap_2().child(apply));
                 body.into_any_element()
             }
-            Modal::Info { .. } => unreachable!(),
+            Modal::Info { .. } | Modal::Log { .. } | Modal::ConfirmRisk { .. } => unreachable!(),
         };
 
         let wide = matches!(modal, Modal::Options { .. });
+        let mut card = div()
+            .w(px(if wide { 840. } else { 560. }))
+            .max_w_full()
+            .max_h(relative(0.9))
+            .overflow_hidden()
+            .bg(t.surface)
+            .border_1()
+            .border_color(t.border)
+            .rounded_lg()
+            .p_5()
+            .flex()
+            .flex_col()
+            .gap_3();
+        if wide {
+            card = card.h(px(600.));
+        }
         Some(
             div()
+                .id("modal-edit-backdrop")
+                .occlude()
                 .absolute()
                 .top(px(0.))
                 .left(px(0.))
                 .w_full()
                 .h_full()
-                .bg(rgba(0x00000099))
+                .bg(t.scrim)
                 .flex()
                 .items_center()
                 .justify_center()
                 .p_4()
                 .child(
-                    div()
-                        .w(px(if wide { 860. } else { 620. }))
-                        .max_w_full()
-                        .max_h(px(if wide { 640. } else { 620. }))
-                        .bg(rgb(0x161B22))
-                        .border_1()
-                        .border_color(rgb(0x30363D))
-                        .rounded_lg()
-                        .p_4()
-                        .flex()
-                        .flex_col()
-                        .gap_2()
-                        .child(
-                            div()
-                                .flex()
-                                .items_center()
-                                .justify_between()
-                                .child(
+                    card.child(
+                        div()
+                            .flex_none()
+                            .flex()
+                            .items_start()
+                            .justify_between()
+                            .gap_3()
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .gap_1()
+                                    .flex_1()
+                                    .min_w(px(0.))
+                                    .child(
+                                        div()
+                                            .text_base()
+                                            .font_weight(FontWeight::BOLD)
+                                            .text_color(t.text)
+                                            .child(title),
+                                    )
+                                    .child(
+                                        div()
+                                            .text_xs()
+                                            .text_color(t.text_muted)
+                                            .child(subtitle),
+                                    ),
+                            )
+                            .child(close),
+                    )
+                    .child(
+                        div()
+                            .flex_none()
+                            .p_2p5()
+                            .rounded_md()
+                            .bg(t.bg)
+                            .border_1()
+                            .border_color(t.border_subtle)
+                            .flex()
+                            .flex_col()
+                            .gap_1()
+                            .when(!setting.help.is_empty(), |d| {
+                                d.child(
                                     div()
-                                        .flex()
-                                        .flex_col()
-                                        .gap_1()
-                                        .child(
-                                            div()
-                                                .text_lg()
-                                                .font_weight(FontWeight::BOLD)
-                                                .child(title),
-                                        )
-                                        .child(
-                                            div()
-                                                .text_xs()
-                                                .text_color(rgb(0x8B949E))
-                                                .child(subtitle),
-                                        ),
+                                        .text_xs()
+                                        .text_color(t.text)
+                                        .child(setting.help.clone()),
                                 )
-                                .child(close),
-                        )
-                        .child(body),
+                            })
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .text_color(t.accent_text)
+                                    .child(format!(
+                                        "Recommended setting: {}",
+                                        recommended_setting(&setting)
+                                    )),
+                            )
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .text_color(t.text_faint)
+                                    .child(format!(
+                                        "{}: {}",
+                                        setting.var,
+                                        var_description(&setting.var)
+                                    )),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .flex_1()
+                            .min_h(px(0.))
+                            .overflow_hidden()
+                            .child(body),
+                    ),
                 )
                 .into_any_element(),
         )
     }
 
-    fn render_firmware_page(&self, _cx: &mut Context<Self>) -> AnyElement {
+    fn render_firmware_page(&self, t: &Theme, _cx: &mut Context<Self>) -> AnyElement {
         let f = &self.firmware;
-        let row = |label: &str, value: String, color: gpui::Rgba| {
+        let row = |label: &str, value: String, color: Rgba| {
             div()
                 .flex()
                 .justify_between()
                 .gap_4()
-                .py_1()
+                .py_1p5()
                 .border_b_1()
-                .border_color(rgb(0x21262D))
-                .child(div().text_xs().text_color(rgb(0x8B949E)).child(label.to_string()))
+                .border_color(t.border_subtle)
+                .child(div().text_xs().text_color(t.text_muted).child(label.to_string()))
                 .child(div().text_xs().text_color(color).child(value))
         };
 
-        let me_color = if f.me_present { rgb(0x3FB950) } else { rgb(0xF85149) };
-        let amt_color = if f.amt_manageability == Some(0) { rgb(0x8B949E) } else { rgb(0xD29922) };
-        let abs_color = if f.absolute_present { rgb(0xD29922) } else { rgb(0x8B949E) };
+        let me_color = if f.me_present { t.success } else { t.danger };
+        let amt_color = if f.amt_manageability == Some(0) { t.text_muted } else { t.warning };
+        let abs_color = if f.absolute_present { t.warning } else { t.text_muted };
 
         let mut page = div()
             .id("firmware-page")
             .flex()
             .flex_col()
-            .gap_1()
-            .p_3()
+            .gap_2()
+            .p_5()
             .flex_1()
-            .min_h(px(0.));
+            .min_w(px(0.))
+            .min_h(px(0.))
+            .overflow_y_scroll()
+            .track_scroll(&self.firmware_scroll);
 
         page = page.child(
             div()
                 .text_sm()
                 .font_weight(FontWeight::BOLD)
-                .text_color(rgb(0x58A6FF))
+                .text_color(t.accent_text)
                 .child("Intel Management Engine / AMT"),
         );
         page = page.child(row(
@@ -1584,12 +2360,12 @@ impl EditorApp {
         page = page.child(row(
             "Versión de firmware",
             f.me_version.clone().unwrap_or_else(|| "—".to_string()).replace('\n', " / "),
-            rgb(0xE6EDF3),
+            t.text,
         ));
         page = page.child(row(
             "Estado del dispositivo",
             f.me_state.clone().unwrap_or_else(|| "—".to_string()),
-            rgb(0xE6EDF3),
+            t.text,
         ));
         page = page.child(row(
             "Manageability Features State",
@@ -1604,16 +2380,16 @@ impl EditorApp {
         page = page.child(
             div()
                 .text_xs()
-                .text_color(rgb(0x8B949E))
+                .text_color(t.text_faint)
                 .child("AMT/MEBx está deshabilitado en este equipo; el ME sigue siendo parte del chipset y es normal que esté activo."),
         );
 
         page = page.child(
             div()
-                .mt_3()
+                .mt_4()
                 .text_sm()
                 .font_weight(FontWeight::BOLD)
-                .text_color(rgb(0x58A6FF))
+                .text_color(t.accent_text)
                 .child("Absolute / Computrace"),
         );
         page = page.child(row(
@@ -1624,7 +2400,7 @@ impl EditorApp {
         page = page.child(row(
             "Versión detectada",
             f.absolute_version.clone().unwrap_or_else(|| "—".to_string()),
-            rgb(0xE6EDF3),
+            t.text,
         ));
         page = page.child(row(
             "Firmado por",
@@ -1633,37 +2409,38 @@ impl EditorApp {
             } else {
                 "No detectado".to_string()
             },
-            rgb(0xE6EDF3),
+            t.text,
         ));
         page = page.child(row(
             "Estado de activación",
             f.absolute_state_text().to_string(),
-            if f.absolute_attr.is_some() { rgb(0xD29922) } else { rgb(0x8B949E) },
+            if f.absolute_attr.is_some() { t.warning } else { t.text_muted },
         ));
         if let Some(attr) = &f.absolute_attr {
-            page = page.child(row("Atributo HP", format!("{} ({})", attr.display_name, attr.name), rgb(0xE6EDF3)));
-            page = page.child(row("Valor actual", if attr.current.is_empty() { "—".to_string() } else { attr.current.clone() }, rgb(0xE6EDF3)));
-            page = page.child(row("Valores posibles", if attr.possible.is_empty() { "—".to_string() } else { attr.possible.clone() }, rgb(0xE6EDF3)));
+            page = page.child(row("Atributo HP", format!("{} ({})", attr.display_name, attr.name), t.text));
+            page = page.child(row("Valor actual", if attr.current.is_empty() { "—".to_string() } else { attr.current.clone() }, t.text));
+            page = page.child(row("Valores posibles", if attr.possible.is_empty() { "—".to_string() } else { attr.possible.clone() }, t.text));
         }
         page = page.child(
             div()
-                .p_2()
+                .mt_1()
+                .p_3()
                 .rounded_md()
-                .bg(rgb(0x2A1F00))
+                .bg(t.warning_bg)
                 .border_1()
-                .border_color(rgb(0xD29922))
+                .border_color(t.warning_border)
                 .text_xs()
-                .text_color(rgb(0xD29922))
+                .text_color(t.warning)
                 .child("El módulo Absolute/Computrace puede estar presente pero inactivo. Su activación no está en el catálogo NVAR de esta app; compruébala en BIOS Setup → Security → Absolute Persistence Module o con HP BCU en Windows. No se edita desde aquí. Deshabilitarlo permanentemente es irreversible."),
         );
 
         if !f.hp_attributes.is_empty() {
             page = page.child(
                 div()
-                    .mt_3()
-                    .text_lg()
+                    .mt_4()
+                    .text_sm()
                     .font_weight(FontWeight::BOLD)
-                    .text_color(rgb(0x58A6FF))
+                    .text_color(t.accent_text)
                     .child("Atributos HP expuestos por hp-bioscfg"),
             );
             for attr in &f.hp_attributes {
@@ -1675,7 +2452,7 @@ impl EditorApp {
                         if attr.current.is_empty() { "—" } else { &attr.current },
                         if attr.possible.is_empty() { "—" } else { &attr.possible }
                     ),
-                    rgb(0xE6EDF3),
+                    t.text,
                 ));
             }
         }
@@ -1683,86 +2460,155 @@ impl EditorApp {
         page.into_any_element()
     }
 
-    fn render_sidebar(&self, cx: &mut Context<Self>) -> AnyElement {
+    fn render_sidebar(&self, t: &Theme, cx: &mut Context<Self>) -> AnyElement {
         let forms = self.forms_filtered();
         let changed = self.changed_count();
         let mut list = div()
             .id("forms-list")
             .flex()
             .flex_col()
-            .gap_1()
+            .gap_0p5()
+            .min_h(px(0.))
             .overflow_y_scroll()
+            .track_scroll(&self.forms_scroll)
             .flex_1();
-        list = list.child(
-            div()
-                .id("form-firmware")
-                .px_3()
-                .py_2()
-                .rounded_md()
-                .bg(if self.selected_form.as_ref() == "__FIRMWARE__" {
-                    rgb(0x1F6FEB)
-                } else {
-                    rgb(0x161B22)
-                })
-                .border_1()
-                .border_color(rgb(0x30363D))
-                .text_sm()
-                .cursor_pointer()
-                .hover(|d| d.bg(rgb(0x21262D)))
-                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                    this.selected_form = "__FIRMWARE__".into();
-                    this.search_input.update(cx, |input, _cx| input.reset());
-                    this.search.clear();
-                    cx.notify();
-                }))
-                .child("Firmware / Absolute"),
-        );
+
+        let changes_selected = self.selected_form.as_ref() == "__CHANGES__";
         list = list.child(
             div()
                 .id("form-changes")
+                .flex()
+                .items_center()
+                .justify_between()
                 .px_3()
-                .py_2()
+                .py_1p5()
                 .rounded_md()
-                .bg(if self.selected_form.as_ref() == "__CHANGES__" {
-                    rgb(0x1F6FEB)
+                .bg(if changes_selected {
+                    t.accent
                 } else if changed > 0 {
-                    rgb(0x3D2B00)
+                    t.warning_bg
                 } else {
-                    rgb(0x161B22)
+                    t.surface
                 })
                 .border_1()
-                .border_color(if changed > 0 { rgb(0xD29922) } else { rgb(0x30363D) })
+                .border_color(if changes_selected {
+                    t.accent
+                } else if changed > 0 {
+                    t.warning_border
+                } else {
+                    t.surface
+                })
                 .text_sm()
+                .font_weight(if changed > 0 { FontWeight::MEDIUM } else { FontWeight::NORMAL })
+                .text_color(if changes_selected {
+                    t.on_accent
+                } else if changed > 0 {
+                    t.warning
+                } else {
+                    t.text_muted
+                })
                 .cursor_pointer()
-                .hover(|d| d.bg(rgb(0x21262D)))
+                .hover(|d| d.bg(if changes_selected { t.accent_hover } else { t.surface_hover }))
                 .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                     this.selected_form = "__CHANGES__".into();
                     this.search_input.update(cx, |input, _cx| input.reset());
                     this.search.clear();
+                    this.settings_scroll.set_offset(Point::default());
                     cx.notify();
                 }))
-                .child(format!("Cambios pendientes ({})", changed)),
+                .child("Cambios pendientes")
+                .child(div().text_xs().child(format!("{}", changed))),
         );
+
+        let key_selected = self.selected_form.as_ref() == "__KEY_SETTINGS__";
+        let key_count = self.catalog.settings.iter().filter(|s| is_key_setting(s)).count();
+        list = list.child(
+            div()
+                .id("form-key-settings")
+                .flex()
+                .items_center()
+                .justify_between()
+                .px_3()
+                .py_1p5()
+                .rounded_md()
+                .bg(if key_selected { t.accent } else { t.surface })
+                .text_sm()
+                .font_weight(if key_selected { FontWeight::SEMIBOLD } else { FontWeight::NORMAL })
+                .text_color(if key_selected { t.on_accent } else { t.text })
+                .cursor_pointer()
+                .hover(|d| d.bg(if key_selected { t.accent_hover } else { t.surface_hover }))
+                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                    this.selected_form = "__KEY_SETTINGS__".into();
+                    this.search_input.update(cx, |input, _cx| input.reset());
+                    this.search.clear();
+                    this.settings_scroll.set_offset(Point::default());
+                    cx.notify();
+                }))
+                .child("Ajustes clave")
+                .child(
+                    div()
+                        .text_xs()
+                        .text_color(if key_selected { t.on_accent } else { t.text_faint })
+                        .child(format!("{}", key_count)),
+                ),
+        );
+
+        let fw_selected = self.selected_form.as_ref() == "__FIRMWARE__";
+        list = list.child(
+            div()
+                .id("form-firmware")
+                .px_3()
+                .py_1p5()
+                .rounded_md()
+                .bg(if fw_selected { t.accent } else { t.surface })
+                .text_sm()
+                .text_color(if fw_selected { t.on_accent } else { t.text_muted })
+                .cursor_pointer()
+                .hover(|d| d.bg(if fw_selected { t.accent_hover } else { t.surface_hover }))
+                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                    this.selected_form = "__FIRMWARE__".into();
+                    this.search_input.update(cx, |input, _cx| input.reset());
+                    this.search.clear();
+                    this.firmware_scroll.set_offset(Point::default());
+                    cx.notify();
+                }))
+                .child("Info Firmware / ME"),
+        );
+
+        list = list.child(div().my_1p5().h(px(1.)).bg(t.border_subtle));
+
         for (form, count) in forms {
             let selected = self.selected_form.as_ref() == form.as_str();
             let click_form = form.clone();
             list = list.child(
                 div()
                     .id(eid!("form-{}", form))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap_2()
                     .px_3()
-                    .py_2()
+                    .py_1p5()
                     .rounded_md()
-                    .bg(if selected { rgb(0x1F6FEB) } else { rgb(0x0D1117) })
+                    .bg(if selected { t.accent_soft } else { t.surface })
                     .text_sm()
-                    .text_color(if selected { rgb(0xFFFFFF) } else { rgb(0xC9D1D9) })
+                    .font_weight(if selected { FontWeight::SEMIBOLD } else { FontWeight::NORMAL })
+                    .text_color(if selected { t.accent_text } else { t.text })
                     .cursor_pointer()
-                    .hover(|d| d.bg(rgb(0x21262D)))
+                    .hover(|d| d.bg(if selected { t.accent_soft } else { t.surface_hover }))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.select_form(click_form.clone(), cx);
                     }))
-                    .child(format!("{}  ({})", form, count)),
+                    .child(div().flex_1().min_w(px(0.)).overflow_hidden().child(form))
+                    .child(
+                        div()
+                            .text_xs()
+                            .text_color(if selected { t.accent_text } else { t.text_faint })
+                            .child(format!("{}", count)),
+                    ),
             );
         }
+
         let mut categories = div().flex().flex_wrap().gap_1();
         for cat in Category::ALL {
             let selected = self.category == cat;
@@ -1770,13 +2616,13 @@ impl EditorApp {
                 div()
                     .id(eid!("cat-{:?}", cat))
                     .px_2()
-                    .py_1()
+                    .py_0p5()
                     .rounded_md()
                     .text_xs()
-                    .bg(if selected { rgb(0x1F6FEB) } else { rgb(0x21262D) })
-                    .text_color(if selected { rgb(0xFFFFFF) } else { rgb(0xC9D1D9) })
+                    .bg(if selected { t.accent } else { t.surface_alt })
+                    .text_color(if selected { t.on_accent } else { t.text_muted })
                     .cursor_pointer()
-                    .hover(|d| d.bg(rgb(0x30363D)))
+                    .hover(|d| d.bg(if selected { t.accent_hover } else { t.surface_hover }))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.select_category(cat, cx);
                     }))
@@ -1785,45 +2631,97 @@ impl EditorApp {
         }
 
         div()
-            .w(px(320.))
+            .w(px(300.))
+            .flex_none()
             .h_full()
-            .bg(rgb(0x161B22))
+            .overflow_hidden()
+            .bg(t.surface)
             .border_r_1()
-            .border_color(rgb(0x30363D))
+            .border_color(t.border)
             .flex()
             .flex_col()
             .child(
                 div()
+                    .flex_none()
                     .p_3()
                     .border_b_1()
-                    .border_color(rgb(0x30363D))
+                    .border_color(t.border_subtle)
                     .flex()
                     .flex_col()
                     .gap_2()
-                    .child(
-                        div()
-                            .text_xs()
-                            .text_color(rgb(0x8B949E))
-                            .child(format!(
-                                "{} · {} · BIOS {}",
-                                self.machine.product, self.machine.board, self.machine.bios
-                            )),
-                    )
                     .child(self.search_input.clone())
                     .child(categories),
             )
-            .child(div().p_2().flex().flex_col().flex_1().min_h(px(0.)).child(list))
+            .child(
+                div()
+                    .p_2()
+                    .flex()
+                    .flex_col()
+                    .flex_1()
+                    .min_h(px(0.))
+                    .overflow_hidden()
+                    .child(list),
+            )
+            .child(
+                div()
+                    .flex_none()
+                    .p_2()
+                    .border_t_1()
+                    .border_color(t.border_subtle)
+                    .flex()
+                    .gap_2()
+                    .child(
+                        div()
+                            .id("import-profile")
+                            .flex_1()
+                            .min_w(px(0.))
+                            .px_2()
+                            .py_1p5()
+                            .rounded_md()
+                            .bg(t.surface_alt)
+                            .text_xs()
+                            .text_color(t.text)
+                            .text_center()
+                            .cursor_pointer()
+                            .hover(|d| d.bg(t.surface_hover))
+                            .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                                this.import_profile(cx);
+                            }))
+                            .child("Importar"),
+                    )
+                    .child(
+                        div()
+                            .id("export-profile")
+                            .flex_1()
+                            .min_w(px(0.))
+                            .px_2()
+                            .py_1p5()
+                            .rounded_md()
+                            .bg(t.surface_alt)
+                            .text_xs()
+                            .text_color(if changed > 0 { t.text } else { t.text_muted })
+                            .text_center()
+                            .cursor_pointer()
+                            .hover(|d| d.bg(t.surface_hover))
+                            .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                                this.export_profile(cx);
+                            }))
+                            .child("Exportar"),
+                    ),
+            )
             .into_any_element()
     }
 }
 
 impl Render for EditorApp {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let t = Theme::from_appearance(window.appearance());
+
         if let Some(fatal) = &self.fatal {
             return div()
                 .size_full()
-                .bg(rgb(0x0D1117))
-                .text_color(rgb(0xE6EDF3))
+                .bg(t.bg)
+                .text_color(t.text)
                 .flex()
                 .flex_col()
                 .items_center()
@@ -1834,14 +2732,14 @@ impl Render for EditorApp {
                     div()
                         .text_xl()
                         .font_weight(FontWeight::BOLD)
-                        .text_color(rgb(0xF85149))
+                        .text_color(t.danger)
                         .child("Equipo no compatible"),
                 )
                 .child(div().text_sm().max_w(px(700.)).child(fatal.clone()))
                 .child(
                     div()
                         .text_xs()
-                        .text_color(rgb(0x8B949E))
+                        .text_color(t.text_muted)
                         .child(format!(
                             "Detectado: {} · placa {} · BIOS {} · board {} · fecha {}",
                             self.machine.product,
@@ -1854,7 +2752,7 @@ impl Render for EditorApp {
                 .child(
                     div()
                         .text_xs()
-                        .text_color(rgb(0x8B949E))
+                        .text_color(t.text_faint)
                         .child("Este programa está bloqueado a HP 240 G8 / placa 8819 / BIOS F.30."),
                 );
         }
@@ -1863,12 +2761,26 @@ impl Render for EditorApp {
         let image_ready = self.image.is_some();
         let (settings, truncated) = self.visible_settings();
         let selected = self.selected_form.clone();
-        let title = if selected.as_ref() == "__CHANGES__" {
-            format!("Cambios pendientes ({})", changed)
+        let (title, subtitle_hint) = if selected.as_ref() == "__CHANGES__" {
+            (
+                format!("Cambios pendientes ({})", changed),
+                "Revisa Antes → Después antes de aplicar al reiniciar (UEFI) o guardar imagen.",
+            )
+        } else if selected.as_ref() == "__KEY_SETTINGS__" {
+            (
+                format!("Ajustes clave ({})", settings.len()),
+                "Opciones principales para Hackintosh, Linux, virtualización, energía y arranque.",
+            )
         } else if selected.as_ref() == "__FIRMWARE__" {
-            "Firmware / Absolute · Intel ME, AMT y Computrace".to_string()
+            (
+                "Info Firmware · Intel ME, AMT y Absolute".to_string(),
+                "Vista informativa de solo lectura sobre el estado del chipset y módulos.",
+            )
         } else {
-            format!("{}  ·  {} ajustes", selected, settings.len())
+            (
+                format!("{} · {} ajustes", selected, settings.len()),
+                "Haz clic en un valor para editarlo.",
+            )
         };
 
         let mut settings_list = div()
@@ -1876,16 +2788,19 @@ impl Render for EditorApp {
             .flex()
             .flex_col()
             .flex_1()
+            .min_w(px(0.))
+            .min_h(px(0.))
             .overflow_y_scroll()
-            .min_h(px(0.));
+            .track_scroll(&self.settings_scroll);
 
         if truncated {
             settings_list = settings_list.child(
                 div()
-                    .p_2()
+                    .px_5()
+                    .py_2()
                     .text_xs()
-                    .text_color(rgb(0xD29922))
-                    .child("Mostrando los primeros 600 resultados. Afina la búsqueda."),
+                    .text_color(t.warning)
+                    .child("Mostrando los primeros 600 resultados. Usa el buscador para filtrar."),
             );
         }
 
@@ -1894,84 +2809,136 @@ impl Render for EditorApp {
             let changed_row = self.is_changed(&s);
             let var_state = self.var_state(&s.var);
             let available = var_state.is_some();
-            let value_control = self.render_value_control(s.clone(), cx);
-            let detail = format!(
-                "{} @ 0x{:X} · {} bytes{}",
-                s.var,
-                s.offset,
-                s.width,
-                if s.forms.contains(" | ") {
-                    format!(" · {}", s.forms)
+            let value_control = self.render_value_control(s.clone(), &t, cx);
+            let diff_label = if changed_row {
+                if let (Some(orig), Some(curr)) = (var_state.map(|v| &v.original), var_state.map(|v| &v.current)) {
+                    Some(format!(
+                        "Antes: {} → Nuevo: {}",
+                        decode_value(&s, orig),
+                        decode_value(&s, curr)
+                    ))
                 } else {
-                    String::new()
+                    None
                 }
-            );
-            let default = s.default.clone();
+            } else {
+                None
+            };
+            let rec = recommended_setting(&s);
+            let mut detail = format!("{} @ 0x{:X} · {}B", s.var, s.offset, s.width);
+            if !s.default.is_empty() {
+                detail.push_str(&format!(" · default: {}", s.default));
+            }
+            if s.forms.contains(" | ") {
+                detail.push_str(&format!(" · {}", s.forms));
+            }
+            let display_name = if s.name == "(sin nombre)" {
+                "(campo interno sin nombre)".to_string()
+            } else {
+                s.name.clone()
+            };
             settings_list = settings_list.child(
                 div()
                     .id(eid!("setting-{}-{}", s.var, s.offset))
                     .flex()
-                    .flex_col()
-                    .gap_1()
-                    .p_3()
+                    .items_center()
+                    .justify_between()
+                    .gap_4()
+                    .px_5()
+                    .py_3()
                     .border_b_1()
-                    .border_color(rgb(0x21262D))
-                    .bg(if changed_row { rgb(0x2A1F00) } else { rgb(0x0D1117) })
+                    .border_color(t.border_subtle)
+                    .bg(if changed_row { t.warning_bg } else { t.bg })
                     .opacity(if available { 1.0 } else { 0.55 })
+                    .hover(|d| d.bg(if changed_row { t.warning_bg } else { t.surface }))
                     .child(
                         div()
                             .flex()
-                            .items_start()
-                            .justify_between()
-                            .gap_4()
+                            .flex_col()
+                            .gap_0p5()
+                            .flex_1()
+                            .min_w(px(0.))
+                            .overflow_hidden()
                             .child(
                                 div()
                                     .flex()
-                                    .flex_col()
-                                    .gap_1()
-                                    .flex_1()
-                                    .min_w(px(0.))
+                                    .items_center()
+                                    .gap_2()
                                     .child(
                                         div()
                                             .text_sm()
-                                            .font_weight(FontWeight::SEMIBOLD)
-                                            .child(s.name.clone()),
+                                            .font_weight(FontWeight::MEDIUM)
+                                            .text_color(if s.name == "(sin nombre)" {
+                                                t.text_muted
+                                            } else {
+                                                t.text
+                                            })
+                                            .child(display_name),
                                     )
-                                    .child(
-                                        div()
-                                            .text_xs()
-                                            .text_color(rgb(0x8B949E))
-                                            .child(detail),
-                                    )
-                                    .when(!default.is_empty(), |d| {
+                                    .when(changed_row, |d| {
                                         d.child(
                                             div()
+                                                .px_1p5()
+                                                .py_0p5()
+                                                .rounded_sm()
+                                                .bg(t.warning_border)
                                                 .text_xs()
-                                                .text_color(rgb(0x6E7681))
-                                                .child(format!("default formulario: {}", default)),
+                                                .text_color(t.on_accent)
+                                                .child("Modificado"),
                                         )
                                     }),
                             )
-                            .child(div().flex_none().child(value_control)),
-                    ),
+                            .when_some(diff_label, |d, diff| {
+                                d.child(
+                                    div()
+                                        .text_xs()
+                                        .font_weight(FontWeight::MEDIUM)
+                                        .text_color(t.warning)
+                                        .child(diff),
+                                )
+                            })
+                            .when(!s.help.is_empty(), |d| {
+                                d.child(
+                                    div()
+                                        .text_xs()
+                                        .text_color(t.text_muted)
+                                        .child(s.help.clone()),
+                                )
+                            })
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .text_color(t.accent_text)
+                                    .child(format!("Recommended setting: {}", rec)),
+                            )
+                            .child(div().text_xs().text_color(t.text_faint).child(detail)),
+                    )
+                    .child(div().flex_none().child(value_control)),
             );
         }
 
         if empty {
             settings_list = settings_list.child(
                 div()
-                    .p_6()
+                    .p_8()
                     .text_sm()
-                    .text_color(rgb(0x8B949E))
-                    .child("No hay ajustes para este filtro."),
+                    .text_color(t.text_muted)
+                    .child(if selected.as_ref() == "__CHANGES__" {
+                        "No tienes cambios pendientes todavía."
+                    } else {
+                        "No hay ajustes que coincidan con este filtro."
+                    }),
             );
         }
 
         let mut root = div()
             .relative()
             .size_full()
-            .bg(rgb(0x0D1117))
-            .text_color(rgb(0xE6EDF3))
+            .track_focus(&self.focus_handle)
+            .on_action(cx.listener(Self::on_close_modal))
+            .on_action(cx.listener(Self::on_confirm_modal))
+            .on_action(cx.listener(Self::on_focus_search))
+            .bg(t.bg)
+            .text_color(t.text)
             .flex()
             .flex_col()
             .child(
@@ -1981,36 +2948,88 @@ impl Render for EditorApp {
                     .justify_between()
                     .gap_4()
                     .px_4()
-                    .py_3()
-                    .bg(rgb(0x161B22))
+                    .py_2p5()
+                    .bg(t.surface)
                     .border_b_1()
-                    .border_color(rgb(0x30363D))
+                    .border_color(t.border)
                     .child(
                         div()
                             .flex()
-                            .flex_col()
-                            .gap_1()
+                            .items_center()
+                            .gap_3()
+                            .child(
+                                svg()
+                                    .path("hp-logo.svg")
+                                    .size(px(26.))
+                                    .text_color(t.accent),
+                            )
                             .child(
                                 div()
-                                    .text_lg()
+                                    .text_base()
                                     .font_weight(FontWeight::BOLD)
-                                    .child("HP 240 G8 · NVRAM Editor"),
+                                    .text_color(t.text)
+                                    .child("HP 240 G8 · NVRAM"),
                             )
                             .child(
                                 div()
-                                    .text_xs()
-                                    .text_color(rgb(0x8B949E))
-                                    .child(format!(
-                                        "{} · {} · BIOS {} · {} cambios",
-                                        self.machine.product, self.machine.board, self.machine.bios, changed
-                                    )),
+                                    .flex()
+                                    .items_center()
+                                    .gap_1p5()
+                                    .px_2()
+                                    .py_0p5()
+                                    .rounded_md()
+                                    .bg(t.surface_alt)
+                                    .child(
+                                        svg()
+                                            .path("ami-logo.svg")
+                                            .w(px(36.))
+                                            .h(px(15.))
+                                            .text_color(t.danger),
+                                    )
+                                    .child(
+                                        div()
+                                            .text_xs()
+                                            .text_color(t.text_muted)
+                                            .child(format!(
+                                                "{} · {}",
+                                                self.machine.board, self.machine.bios
+                                            )),
+                                    ),
                             )
-                            .child(
-                                div()
-                                    .text_xs()
-                                    .text_color(rgb(0xD29922))
-                                    .child("HP bloquea la escritura en runtime; Aplicar en NVRAM instala un helper UEFI y reinicia una vez."),
-                            ),
+                            .when(self.pending_bootnext, |d| {
+                                d.child(
+                                    div()
+                                        .id("cancel-bootnext")
+                                        .px_2()
+                                        .py_0p5()
+                                        .rounded_md()
+                                        .bg(t.warning_bg)
+                                        .border_1()
+                                        .border_color(t.warning_border)
+                                        .text_xs()
+                                        .text_color(t.warning)
+                                        .cursor_pointer()
+                                        .hover(|d| d.bg(t.surface_hover))
+                                        .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                                            this.cancel_uefi(cx);
+                                        }))
+                                        .child("BootNext activo · Cancelar"),
+                                )
+                            })
+                            .when(changed > 0, |d| {
+                                d.child(
+                                    div()
+                                        .px_2()
+                                        .py_0p5()
+                                        .rounded_md()
+                                        .bg(t.warning_bg)
+                                        .border_1()
+                                        .border_color(t.warning_border)
+                                        .text_xs()
+                                        .text_color(t.warning)
+                                        .child(format!("{} pendiente(s)", changed)),
+                                )
+                            }),
                     )
                     .child(
                         div()
@@ -2021,12 +3040,13 @@ impl Render for EditorApp {
                                 div()
                                     .id("refresh")
                                     .px_3()
-                                    .py_2()
+                                    .py_1p5()
                                     .rounded_md()
-                                    .bg(rgb(0x21262D))
-                                    .text_sm()
+                                    .bg(t.surface_alt)
+                                    .text_xs()
+                                    .text_color(t.text)
                                     .cursor_pointer()
-                                    .hover(|d| d.bg(rgb(0x30363D)))
+                                    .hover(|d| d.bg(t.surface_hover))
                                     .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                                         this.reload();
                                         cx.notify();
@@ -2037,12 +3057,13 @@ impl Render for EditorApp {
                                 div()
                                     .id("uefi-log")
                                     .px_3()
-                                    .py_2()
+                                    .py_1p5()
                                     .rounded_md()
-                                    .bg(rgb(0x21262D))
-                                    .text_sm()
+                                    .bg(t.surface_alt)
+                                    .text_xs()
+                                    .text_color(t.text)
                                     .cursor_pointer()
-                                    .hover(|d| d.bg(rgb(0x30363D)))
+                                    .hover(|d| d.bg(t.surface_hover))
                                     .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                                         this.show_uefi_log(cx);
                                     }))
@@ -2053,13 +3074,13 @@ impl Render for EditorApp {
                                     div()
                                         .id("discard")
                                         .px_3()
-                                        .py_2()
+                                        .py_1p5()
                                         .rounded_md()
-                                        .bg(rgb(0x21262D))
-                                        .text_sm()
-                                        .text_color(rgb(0xD29922))
+                                        .bg(t.surface_alt)
+                                        .text_xs()
+                                        .text_color(t.warning)
                                         .cursor_pointer()
-                                        .hover(|d| d.bg(rgb(0x30363D)))
+                                        .hover(|d| d.bg(t.surface_hover))
                                         .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                                             this.discard_changes(cx);
                                         }))
@@ -2068,37 +3089,65 @@ impl Render for EditorApp {
                             })
                             .child(
                                 div()
-                                    .id("apply-uefi")
-                                    .px_4()
-                                    .py_2()
-                                    .rounded_md()
-                                    .bg(if changed > 0 { rgb(0x1F6FEB) } else { rgb(0x21262D) })
-                                    .text_sm()
-                                    .font_weight(FontWeight::SEMIBOLD)
-                                    .text_color(if changed > 0 { rgb(0xFFFFFF) } else { rgb(0x8B949E) })
-                                    .cursor_pointer()
-                                    .hover(|d| d.bg(if changed > 0 { rgb(0x388BFD) } else { rgb(0x30363D) }))
-                                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                                        this.apply_uefi(cx);
-                                    }))
-                                    .child(format!("Aplicar en NVRAM ({})", changed)),
-                            )
-                            .child(
-                                div()
                                     .id("save-image")
-                                    .px_4()
-                                    .py_2()
+                                    .px_3()
+                                    .py_1p5()
                                     .rounded_md()
-                                    .bg(if changed > 0 && image_ready { rgb(0x238636) } else { rgb(0x21262D) })
-                                    .text_sm()
-                                    .font_weight(FontWeight::SEMIBOLD)
-                                    .text_color(if changed > 0 && image_ready { rgb(0xFFFFFF) } else { rgb(0x8B949E) })
+                                    .bg(if changed > 0 && image_ready {
+                                        t.success_bg
+                                    } else {
+                                        t.surface_alt
+                                    })
+                                    .text_xs()
+                                    .font_weight(if changed > 0 && image_ready {
+                                        FontWeight::SEMIBOLD
+                                    } else {
+                                        FontWeight::NORMAL
+                                    })
+                                    .text_color(if changed > 0 && image_ready {
+                                        t.on_accent
+                                    } else {
+                                        t.text_muted
+                                    })
                                     .cursor_pointer()
-                                    .hover(|d| d.bg(if changed > 0 && image_ready { rgb(0x2EA043) } else { rgb(0x30363D) }))
+                                    .hover(|d| {
+                                        d.bg(if changed > 0 && image_ready {
+                                            t.success_hover
+                                        } else {
+                                            t.surface_hover
+                                        })
+                                    })
                                     .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                                         this.save_image(cx);
                                     }))
                                     .child(format!("Guardar imagen ({})", changed)),
+                            )
+                            .child(
+                                div()
+                                    .id("apply-uefi")
+                                    .px_3()
+                                    .py_1p5()
+                                    .rounded_md()
+                                    .bg(if changed > 0 { t.accent } else { t.surface_alt })
+                                    .text_xs()
+                                    .font_weight(if changed > 0 {
+                                        FontWeight::SEMIBOLD
+                                    } else {
+                                        FontWeight::NORMAL
+                                    })
+                                    .text_color(if changed > 0 { t.on_accent } else { t.text_muted })
+                                    .cursor_pointer()
+                                    .hover(|d| {
+                                        d.bg(if changed > 0 {
+                                            t.accent_hover
+                                        } else {
+                                            t.surface_hover
+                                        })
+                                    })
+                                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                                        this.apply_uefi(cx);
+                                    }))
+                                    .child(format!("Aplicar en NVRAM ({})", changed)),
                             ),
                     ),
             )
@@ -2107,37 +3156,48 @@ impl Render for EditorApp {
                     .flex()
                     .flex_1()
                     .min_h(px(0.))
-                    .child(self.render_sidebar(cx))
+                    .overflow_hidden()
+                    .child(self.render_sidebar(&t, cx))
                     .child(
                         div()
                             .flex()
                             .flex_col()
                             .flex_1()
                             .min_w(px(0.))
+                            .min_h(px(0.))
+                            .overflow_hidden()
                             .child(
                                 div()
-                                    .px_4()
-                                    .py_3()
+                                    .flex_none()
+                                    .px_5()
+                                    .py_2p5()
                                     .border_b_1()
-                                    .border_color(rgb(0x30363D))
+                                    .border_color(t.border_subtle)
                                     .flex()
                                     .items_center()
                                     .justify_between()
+                                    .gap_4()
+                                    .overflow_hidden()
                                     .child(
                                         div()
+                                            .flex_1()
+                                            .min_w(px(0.))
+                                            .overflow_hidden()
                                             .text_sm()
                                             .font_weight(FontWeight::SEMIBOLD)
+                                            .text_color(t.text)
                                             .child(title),
                                     )
                                     .child(
                                         div()
+                                            .flex_none()
                                             .text_xs()
-                                            .text_color(rgb(0x8B949E))
-                                            .child("Haz clic en el valor para editarlo"),
+                                            .text_color(t.text_faint)
+                                            .child(subtitle_hint),
                                     ),
                             )
                             .child(if selected.as_ref() == "__FIRMWARE__" {
-                                self.render_firmware_page(cx)
+                                self.render_firmware_page(&t, cx)
                             } else {
                                 settings_list.into_any_element()
                             }),
@@ -2145,17 +3205,19 @@ impl Render for EditorApp {
             )
             .child(
                 div()
+                    .flex_none()
                     .px_4()
-                    .py_2()
-                    .bg(rgb(0x161B22))
+                    .py_1p5()
+                    .overflow_hidden()
+                    .bg(t.surface)
                     .border_t_1()
-                    .border_color(rgb(0x30363D))
+                    .border_color(t.border)
                     .text_xs()
-                    .text_color(rgb(0x8B949E))
+                    .text_color(t.text_muted)
                     .child(self.status.clone()),
             );
 
-        if let Some(modal) = self.render_modal(cx) {
+        if let Some(modal) = self.render_modal(&t, cx) {
             root = root.child(modal);
         }
         root
