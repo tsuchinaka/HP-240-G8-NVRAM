@@ -47,6 +47,26 @@ fn name_of(data: &[u8], start: usize, end: usize) -> Option<String> {
     }
 }
 
+/// Ruta de la imagen original: `HP_NVRAM_IMAGE` o la primera ubicación conocida.
+pub fn default_image_path() -> PathBuf {
+    if let Some(path) = std::env::var_os("HP_NVRAM_IMAGE") {
+        return PathBuf::from(path);
+    }
+    let documents = std::env::var_os("HOME")
+        .map(|h| PathBuf::from(h).join("Documents"))
+        .unwrap_or_else(|| PathBuf::from("/home/tsu/Documents"));
+    let candidates = [
+        documents.join("HP/08819.bin"),
+        documents.join("hp bios/08819.bin"),
+        PathBuf::from("08819.bin"),
+    ];
+    candidates
+        .iter()
+        .find(|p| p.exists())
+        .unwrap_or(&candidates[0])
+        .clone()
+}
+
 impl BiosImage {
     pub fn open(path: impl AsRef<Path>, expected: &[VarMeta]) -> Result<Self> {
         let path = path.as_ref().to_path_buf();
@@ -182,7 +202,7 @@ mod tests {
     #[test]
     fn image_is_parsed_and_patchable() {
         let cat = Catalog::load().unwrap();
-        let path = Path::new("/home/tsu/Documents/HP/08819.bin");
+        let path = &default_image_path();
         if !path.exists() {
             return;
         }

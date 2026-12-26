@@ -4,7 +4,7 @@ Análisis del BIOS **AMI F.30** (BID `08819`) del **HP 240 G8** / 246 G8 (placa 
 
 ## Contenido
 
-- [`hp-nvram-editor/`](hp-nvram-editor/) — editor en Rust + GPUI. Lee las variables vivas por efivarfs y puede aplicar cambios con un helper UEFI o guardarlos en una imagen modificada. Ver su [README](hp-nvram-editor/README.md).
+- [`hp-nvram-editor/`](hp-nvram-editor/) — editor en Rust + GPUI. Funciona en Linux y en macOS (hackintosh con OpenCore). Lee las variables vivas y puede aplicar cambios con un helper UEFI o guardarlos en una imagen modificada. Ver su [README](hp-nvram-editor/README.md).
 - [`analisis_nvram/`](analisis_nvram/) — scripts y catálogo IFR: variables, offsets, formularios y comparación con la NVRAM viva.
 
 ## Qué no está en el repositorio

@@ -155,6 +155,9 @@ pub fn collect(
 ) -> FirmwareInfo {
     let me_version = read_trim("/sys/class/mei/mei0/fw_ver");
     let me_state = read_trim("/sys/class/mei/mei0/dev_state");
+    #[cfg(target_os = "macos")]
+    let me_present = crate::macos::heci_present();
+    #[cfg(not(target_os = "macos"))]
     let me_present = Path::new("/sys/class/mei/mei0").exists() || me_version.is_some();
 
     let amt_manageability = me_storage.and_then(|b| b.first()).copied();
@@ -211,6 +214,8 @@ impl FirmwareInfo {
             } else {
                 "Expuesto por hp-bioscfg (ver atributo)"
             }
+        } else if cfg!(target_os = "macos") {
+            "No disponible en macOS; compruébalo en BIOS Setup"
         } else {
             "No expuesto por la interfaz Linux de este modelo"
         }
@@ -226,11 +231,11 @@ mod tests {
     #[test]
     fn detects_me_amt_and_absolute() {
         let cat = Catalog::load().unwrap();
-        let image_path = std::path::Path::new("/home/tsu/Documents/HP/08819.bin");
+        let image_path = crate::image::default_image_path();
         if !image_path.exists() {
             return;
         }
-        let image = BiosImage::open(image_path, &cat.variables).unwrap();
+        let image = BiosImage::open(&image_path, &cat.variables).unwrap();
         let me = cat.var("MeSetup").unwrap();
         let me_setup = read_live_var(me).ok();
         let ms = cat.var("MeSetupStorage").unwrap();
