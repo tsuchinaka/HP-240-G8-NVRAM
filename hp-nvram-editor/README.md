@@ -76,7 +76,13 @@ OpenCore falsea el SMBIOS, por lo que macOS no puede leer la versión del BIOS. 
 
 ### Configurar OpenCore (una sola vez)
 
-La app no modifica `config.plist`. Haz una copia y añade esta entrada en `Misc > Tools`:
+Después de `install.sh`, ejecuta:
+
+```bash
+sudo ./setup-opencore.sh
+```
+
+Añade la entrada a `Misc > Tools`, copia el helper y guarda una copia de `config.plist` en `EFI/OC`. Si fuera a cambiar algo más, se detiene. La app nunca modifica `config.plist`. Para hacerlo a mano, añade:
 
 ```xml
 <dict>
@@ -101,7 +107,7 @@ La app no modifica `config.plist`. Haz una copia y añade esta entrada en `Misc 
 2. Reinicia y elige **HP NVRAM Apply** en el selector (pulsa Espacio si no aparece).
 3. El helper aplica el parche, lo borra y reinicia. Consulta el resultado con **Log UEFI**.
 
-Mientras no lo elijas, el parche sigue pendiente; puedes cancelarlo desde la app. No hagas otros cambios de BIOS mientras tanto: el parche escribe las variables completas.
+Al volver a macOS, la app compara la NVRAM con lo programado y quita el aviso si los cambios se aplicaron. Mientras no elijas la herramienta, el parche sigue pendiente; puedes cancelarlo desde la app. No hagas otros cambios de BIOS mientras tanto: el parche escribe las variables completas.
 
 ### Compilar
 

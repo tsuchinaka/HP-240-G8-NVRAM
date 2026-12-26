@@ -6,7 +6,7 @@ use crate::firmware::FirmwareInfo;
 use crate::image::{BiosImage, default_image_path};
 use crate::index::Index;
 use crate::model::{
-    Catalog, Change, Machine, Patch, Setting, decode_utf16, encode_utf16, factory_value,
+    Catalog, Change, Machine, Patch, Pending, Setting, decode_utf16, encode_utf16, factory_value,
     guid_to_efi_bytes, high_risk_reason, is_editable, is_milliwatts, read_live_var, read_unsigned,
     switch_values, write_unsigned,
 };
@@ -16,11 +16,12 @@ use gpui::{
     Context, Entity, FocusHandle, Focusable, PathPromptOptions, ScrollHandle, ScrollStrategy,
     SharedString, UniformListScrollHandle, Window, actions, prelude::*,
 };
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs;
 use std::io::Write;
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::PathBuf;
+use std::process::Output;
 use std::rc::Rc;
 
 actions!(
@@ -80,7 +81,7 @@ pub struct EditorApp {
     image: Option<BiosImage>,
     image_error: Option<SharedString>,
     firmware: FirmwareInfo,
-    pending_bootnext: bool,
+    pending: Pending,
     busy: bool,
     list_scroll: UniformListScrollHandle,
     side_scroll: UniformListScrollHandle,
@@ -131,7 +132,7 @@ impl EditorApp {
             image,
             image_error,
             firmware: FirmwareInfo::default(),
-            pending_bootnext: false,
+            pending: Pending::None,
             busy: false,
             list_scroll: UniformListScrollHandle::new(),
             side_scroll: UniformListScrollHandle::new(),
@@ -183,7 +184,13 @@ impl EditorApp {
                 .into()
         };
         self.refresh_firmware();
-        self.pending_bootnext = uefi_install::has_pending_bootnext();
+        self.pending = uefi_install::check_pending(|name| {
+            self.vars.get(name).map(|state| hex::encode(&state.original))
+        });
+        if self.pending == Pending::Applied {
+            self.pending = Pending::None;
+            self.status = "Los cambios programados se aplicaron correctamente al arrancar.".into();
+        }
         self.refresh_changed();
         self.rebuild_visible();
         self.sync_edit_input(cx);
@@ -710,6 +717,52 @@ impl EditorApp {
         cx.notify();
     }
 
+    /// Recupera como ediciones los cambios que estaban programados.
+    fn restore_scheduled(&mut self, scheduled: &BTreeMap<String, String>) {
+        for (name, data) in scheduled {
+            if let (Some(state), Ok(data)) = (self.vars.get_mut(name), hex::decode(data)) {
+                merge_unedited(&mut state.current, &state.original, &data);
+            }
+        }
+    }
+
+    /// Vuelve a leer los valores guardados sin perder las ediciones. Tras
+    /// cancelar, lo que estaba programado reaparece como cambio pendiente.
+    fn reread_originals(&mut self, cx: &mut Context<Self>) {
+        for meta in &self.catalog.variables {
+            if let (Ok(live), Some(state)) = (read_live_var(meta), self.vars.get_mut(&meta.name)) {
+                state.original = live.data;
+            }
+        }
+        self.refresh_changed();
+        cx.notify();
+    }
+
+    fn show_error(&mut self, title: &'static str, message: String, cx: &mut Context<Self>) {
+        self.status = title.into();
+        self.modal = Some(Modal::Info {
+            title: title.into(),
+            message: message.into(),
+        });
+        cx.notify();
+    }
+
+    /// Muestra el error de un comando con privilegios.
+    fn show_failure(&mut self, title: &'static str, out: &Output, cx: &mut Context<Self>) {
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        if out.status.code() == Some(126) || stderr.contains("(-128)") {
+            self.status = "Autenticación cancelada; no se ha cambiado nada.".into();
+            cx.notify();
+            return;
+        }
+        let text = if stderr.trim().is_empty() {
+            String::from_utf8_lossy(&out.stdout).to_string()
+        } else {
+            stderr.to_string()
+        };
+        self.show_error(title, clean_error(&text), cx);
+    }
+
     fn build_uefi_patch(&self, changes: &[Change]) -> Vec<u8> {
         let mut names: Vec<&str> = changes.iter().map(|c| c.var.as_str()).collect();
         names.sort_unstable();
@@ -743,6 +796,14 @@ impl EditorApp {
         if changes.is_empty() {
             self.status = "No hay cambios pendientes.".into();
             cx.notify();
+            return;
+        }
+        if self.pending == Pending::Scheduled {
+            self.show_error(
+                "Ya hay cambios programados",
+                "Un segundo parche sustituiría al primero. Reinicia para aplicar los cambios programados, o cancélalos para aplicarlos todos juntos.".into(),
+                cx,
+            );
             return;
         }
         let backup_note = match self.save_auto_backup() {
@@ -781,6 +842,12 @@ impl EditorApp {
         vars.sort_unstable();
         vars.dedup();
         let nvars = vars.len();
+        let scheduled: BTreeMap<String, String> = vars
+            .iter()
+            .filter_map(|name| {
+                Some((name.to_string(), hex::encode(&self.vars.get(*name)?.current)))
+            })
+            .collect();
 
         self.busy = true;
         self.status = "Esperando autenticación para instalar el helper UEFI...".into();
@@ -806,8 +873,8 @@ impl EditorApp {
                             state.original.clone_from(&state.current);
                         }
                         this.refresh_changed();
-                        this.pending_bootnext = true;
-                        uefi_install::set_pending(true);
+                        this.pending = Pending::Scheduled;
+                        uefi_install::mark_scheduled(scheduled);
                         let message = format!(
                             "Se programaron {} variable(s) para el próximo reinicio.\n\n{}\n\n{}\n\nPodrás ver el resultado pulsando «Log UEFI» en la barra superior.",
                             nvars, backup_note, uefi_install::REBOOT_HELP
@@ -818,19 +885,13 @@ impl EditorApp {
                             message: message.into(),
                         });
                     }
-                    Ok(out) => {
-                        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
-                        let stdout = String::from_utf8_lossy(&out.stdout).trim().to_string();
-                        this.status = format!(
-                            "No se pudo programar (código {:?}): {} {}",
-                            out.status.code(),
-                            err,
-                            stdout
-                        )
-                        .into();
-                    }
+                    Ok(out) => this.show_failure("No se pudieron programar los cambios", &out, cx),
                     Err(e) => {
-                        this.status = format!("No se pudo ejecutar {}: {}", uefi_install::ELEVATION_TOOL, e).into();
+                        this.show_error(
+                            "No se pudo pedir la contraseña",
+                            format!("{}: {e}", uefi_install::ELEVATION_TOOL),
+                            cx,
+                        );
                     }
                 }
                 cx.notify();
@@ -864,20 +925,19 @@ impl EditorApp {
                 this.busy = false;
                 match output {
                     Ok(out) if out.status.success() => {
-                        this.pending_bootnext = false;
-                        uefi_install::set_pending(false);
+                        this.pending = Pending::None;
+                        this.restore_scheduled(&uefi_install::scheduled_vars());
+                        uefi_install::clear_scheduled();
+                        this.reread_originals(cx);
                         this.status = uefi_install::CANCELLED_MESSAGE.into();
                     }
-                    Ok(out) => {
-                        this.status = format!(
-                            "No se pudo cancelar: {} {}",
-                            String::from_utf8_lossy(&out.stderr).trim(),
-                            String::from_utf8_lossy(&out.stdout).trim()
-                        )
-                        .into();
-                    }
+                    Ok(out) => this.show_failure("No se pudo cancelar", &out, cx),
                     Err(e) => {
-                        this.status = format!("No se pudo ejecutar {}: {}", uefi_install::ELEVATION_TOOL, e).into();
+                        this.show_error(
+                            "No se pudo pedir la contraseña",
+                            format!("{}: {e}", uefi_install::ELEVATION_TOOL),
+                            cx,
+                        );
                     }
                 }
                 cx.notify();
@@ -934,25 +994,24 @@ impl EditorApp {
             let _ = this.update(cx, |this, cx| {
                 this.busy = false;
                 match output {
-                    Ok(out) => {
-                        let text = if out.status.success() {
-                            let log = String::from_utf8_lossy(&out.stdout).to_string();
-                            this.pending_bootnext = uefi_install::log_is_pending(&log);
-                            uefi_install::set_pending(this.pending_bootnext);
-                            log
-                        } else {
-                            format!(
-                                "ERROR: {} {}",
-                                String::from_utf8_lossy(&out.stderr).trim(),
-                                String::from_utf8_lossy(&out.stdout).trim()
-                            )
-                        };
+                    Ok(out) if out.status.success() => {
+                        let log = String::from_utf8_lossy(&out.stdout).to_string();
+                        if !uefi_install::log_is_pending(&log) {
+                            this.pending = Pending::None;
+                            uefi_install::clear_scheduled();
+                        }
+                        this.status = "Log UEFI leído.".into();
                         this.modal = Some(Modal::Log {
-                            content: text.trim().to_string().into(),
+                            content: log.trim().to_string().into(),
                         });
                     }
+                    Ok(out) => this.show_failure("No se pudo leer el log UEFI", &out, cx),
                     Err(e) => {
-                        this.status = format!("No se pudo ejecutar {}: {}", uefi_install::ELEVATION_TOOL, e).into();
+                        this.show_error(
+                            "No se pudo pedir la contraseña",
+                            format!("{}: {e}", uefi_install::ELEVATION_TOOL),
+                            cx,
+                        );
                     }
                 }
                 cx.notify();
@@ -986,6 +1045,38 @@ impl EditorApp {
         }
         cx.notify();
     }
+}
+
+/// Copia en `current` los bytes programados, salvo donde ya hay una edición.
+fn merge_unedited(current: &mut [u8], original: &[u8], scheduled: &[u8]) {
+    if current.len() != scheduled.len() || current.len() != original.len() {
+        return;
+    }
+    for ((byte, original), scheduled) in current.iter_mut().zip(original).zip(scheduled) {
+        if byte == original {
+            *byte = *scheduled;
+        }
+    }
+}
+
+/// Quita lo que añade AppleScript: `103:180: execution error: … (1)`.
+fn clean_error(text: &str) -> String {
+    let text = text.trim();
+    let text = text.split_once("execution error: ").map_or(text, |(_, t)| t);
+    let text = text.strip_prefix("ERROR: ").unwrap_or(text);
+    let text = match text.rsplit_once(" (") {
+        Some((message, code))
+            if code.strip_suffix(')').is_some_and(|c| c.parse::<i32>().is_ok()) =>
+        {
+            message
+        }
+        _ => text,
+    };
+    let mut chars = text.chars();
+    chars
+        .next()
+        .map(|c| c.to_uppercase().chain(chars).collect())
+        .unwrap_or_else(|| "Error desconocido.".into())
 }
 
 /// Incremento que HP define para un ajuste numérico.
@@ -1027,6 +1118,26 @@ fn button_steps(s: &Setting) -> (i64, i64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cancelled_changes_return_without_losing_new_edits() {
+        let mut current = [1, 9, 3];
+        merge_unedited(&mut current, &[1, 2, 3], &[1, 5, 7]);
+        assert_eq!(current, [1, 9, 7]);
+        let mut short = [1, 2];
+        merge_unedited(&mut short, &[1, 2], &[5]);
+        assert_eq!(short, [1, 2]);
+    }
+
+    #[test]
+    fn errors_are_shown_without_applescript_noise() {
+        assert_eq!(
+            clean_error("103:180: execution error: ERROR: falta X (ver README) (1)\n"),
+            "Falta X (ver README)"
+        );
+        assert_eq!(clean_error("ERROR: falta X (ver README)"), "Falta X (ver README)");
+        assert_eq!(clean_error(""), "Error desconocido.");
+    }
 
     #[test]
     fn numbers_are_parsed_and_clamped() {

@@ -490,6 +490,20 @@ pub fn factory_value(s: &Setting) -> Option<u64> {
     number.parse().ok()
 }
 
+/// Situación de los cambios programados para el arranque.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Pending {
+    None,
+    /// Se aplicarán en el próximo arranque.
+    Scheduled,
+    /// Ya se reinició, pero la NVRAM no tiene los valores programados.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    Unconfirmed,
+    /// La NVRAM ya contiene los valores programados.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    Applied,
+}
+
 /// Indica si el firmware guarda este número en milivatios.
 pub fn is_milliwatts(s: &Setting) -> bool {
     s.kind == "Numeric" && s.width >= 4 && s.help.contains("Milli Watts")
