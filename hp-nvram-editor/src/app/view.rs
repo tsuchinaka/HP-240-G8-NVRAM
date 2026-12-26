@@ -3,7 +3,7 @@ use super::theme::Theme;
 use super::{EditorApp, Modal, SideRow, View, button_steps};
 use crate::index::GROUPS;
 use crate::model::{
-    Setting, factory_value, gms_prealloc_mib, high_risk_reason, is_aperture_size,
+    Pending, Setting, factory_value, gms_prealloc_mib, high_risk_reason, is_aperture_size,
     is_dvmt_prealloc, is_editable, is_milliwatts, option_is_extended, recommended_setting, short_value,
     switch_values, value_label, var_description,
 };
@@ -1503,27 +1503,35 @@ impl Render for EditorApp {
             .text_size(px(13.))
             .line_height(relative(1.4))
             .child(self.render_header(layout, window, &t, cx))
-            .when(self.pending_bootnext, |d| {
+            .when(self.pending != Pending::None, |d| {
+                let unconfirmed = self.pending == Pending::Unconfirmed;
+                let button = |id: &'static str, label: &'static str| {
+                    quiet_button(id, label, &t).text_color(t.warning)
+                };
                 d.child(
                     div()
                         .flex_none()
                         .flex()
                         .items_center()
-                        .justify_between()
-                        .gap(px(12.))
+                        .gap(px(4.))
                         .pl(px(16.))
                         .pr(px(12.))
                         .py(px(4.))
                         .bg(t.warning_bg)
                         .text_color(t.warning)
-                        .child("Hay cambios programados para el próximo arranque.")
-                        .child(
-                            quiet_button("cancel-pending", uefi_install::PENDING_LABEL, &t)
-                                .text_color(t.warning)
-                                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                                    this.cancel_uefi(cx)
-                                })),
-                        ),
+                        .child(div().flex_1().min_w(px(0.)).child(if unconfirmed {
+                            "No consta que los cambios programados se hayan aplicado. Consulta el log."
+                        } else {
+                            "Hay cambios programados para el próximo arranque."
+                        }))
+                        .when(unconfirmed, |d| {
+                            d.child(button("pending-log", "Ver log").on_click(
+                                cx.listener(|this, _: &ClickEvent, _, cx| this.show_uefi_log(cx)),
+                            ))
+                        })
+                        .child(button("cancel-pending", "Cancelar cambios").on_click(
+                            cx.listener(|this, _: &ClickEvent, _, cx| this.cancel_uefi(cx)),
+                        )),
                 )
             })
             .child(

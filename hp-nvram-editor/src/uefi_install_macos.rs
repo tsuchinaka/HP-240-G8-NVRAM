@@ -3,6 +3,8 @@
 //! No se usa `BootNext`: OpenCore redirige las variables `Boot*` a su propio
 //! espacio (`RequestBootVarRouting`), así que el firmware no llegaría a verlo.
 use anyhow::{Context, Result, bail};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::ffi::OsStr;
 use std::fs;
 use std::io::ErrorKind;
@@ -10,11 +12,10 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use crate::macos::{self, OpenCoreEsp};
-use crate::model::{Catalog, Machine, read_live_var};
+use crate::model::{Catalog, Machine, Pending, read_live_var};
 
 pub const HELPER_PATH: &str = "/usr/local/lib/hp-nvram-editor/hp-nvram-uefi.efi";
 pub const ELEVATION_TOOL: &str = "osascript";
-pub const PENDING_LABEL: &str = "Parche pendiente · Cancelar";
 pub const CANCELLED_MESSAGE: &str = "Parche UEFI pendiente cancelado.";
 pub const REBOOT_HELP: &str = "Reinicia y elige «HP NVRAM Apply» en el selector de OpenCore (si no aparece, pulsa Espacio). El helper aplica las variables una sola vez y reinicia.";
 /// Aviso obligatorio antes de programar una escritura.
@@ -39,20 +40,79 @@ fn marker_path() -> Option<PathBuf> {
     Some(macos::data_dir()?.join("pending"))
 }
 
-/// El ESP no se puede consultar sin root, así que se recuerda el último estado.
-pub fn has_pending_bootnext() -> bool {
-    marker_path().is_some_and(|p| p.exists())
+/// Lo que se programó y en qué arranque. El ESP no se puede consultar sin root,
+/// pero la NVRAM sí: comparándola se sabe si el helper llegó a escribir.
+#[derive(Serialize, Deserialize)]
+struct Scheduled {
+    boot: String,
+    /// Contenido completo de cada variable, en hexadecimal.
+    vars: BTreeMap<String, String>,
 }
 
-pub fn set_pending(pending: bool) {
-    let Some(path) = marker_path() else { return };
-    if pending {
-        if let Some(dir) = path.parent() {
-            let _ = fs::create_dir_all(dir);
-        }
-        let _ = fs::write(&path, b"");
+fn boot_session() -> String {
+    Command::new("/usr/sbin/sysctl")
+        .args(["-n", "kern.bootsessionuuid"])
+        .output()
+        .map(|out| String::from_utf8_lossy(&out.stdout).trim().to_string())
+        .unwrap_or_default()
+}
+
+fn evaluate(record: &str, boot: &str, live: impl Fn(&str) -> Option<String>) -> Pending {
+    // Las primeras versiones guardaban un archivo vacío.
+    let Ok(scheduled) = serde_json::from_str::<Scheduled>(record) else {
+        return Pending::Unconfirmed;
+    };
+    if scheduled.boot == boot {
+        Pending::Scheduled
+    } else if scheduled
+        .vars
+        .iter()
+        .all(|(name, data)| live(name).as_ref() == Some(data))
+    {
+        Pending::Applied
     } else {
-        let _ = fs::remove_file(&path);
+        Pending::Unconfirmed
+    }
+}
+
+/// `live` devuelve el contenido actual de una variable, en hexadecimal.
+pub fn check_pending(live: impl Fn(&str) -> Option<String>) -> Pending {
+    let Some(record) = marker_path().and_then(|p| fs::read_to_string(p).ok()) else {
+        return Pending::None;
+    };
+    let state = evaluate(&record, &boot_session(), live);
+    if state == Pending::Applied {
+        clear_scheduled();
+    }
+    state
+}
+
+pub fn mark_scheduled(vars: BTreeMap<String, String>) {
+    let Some(path) = marker_path() else { return };
+    let record = Scheduled {
+        boot: boot_session(),
+        vars,
+    };
+    if let Some(dir) = path.parent() {
+        let _ = fs::create_dir_all(dir);
+    }
+    if let Ok(json) = serde_json::to_string(&record) {
+        let _ = fs::write(&path, json);
+    }
+}
+
+/// Contenido programado de cada variable, en hexadecimal.
+pub fn scheduled_vars() -> BTreeMap<String, String> {
+    marker_path()
+        .and_then(|p| fs::read_to_string(p).ok())
+        .and_then(|record| serde_json::from_str::<Scheduled>(&record).ok())
+        .map(|scheduled| scheduled.vars)
+        .unwrap_or_default()
+}
+
+pub fn clear_scheduled() {
+    if let Some(path) = marker_path() {
+        let _ = fs::remove_file(path);
     }
 }
 
@@ -203,6 +263,23 @@ mod tests {
         out.extend((data.len() as u32).to_le_bytes());
         out.extend(data);
         out
+    }
+
+    #[test]
+    fn scheduled_changes_are_checked_against_the_nvram() {
+        let record = r#"{"boot":"A","vars":{"CpuSetup":"0102","Timeout":"0500"}}"#;
+        let live = |cpu: &'static str| {
+            move |name: &str| match name {
+                "CpuSetup" => Some(cpu.to_string()),
+                "Timeout" => Some("0500".to_string()),
+                _ => None,
+            }
+        };
+        assert_eq!(evaluate(record, "A", live("0102")), Pending::Scheduled);
+        assert_eq!(evaluate(record, "B", live("0102")), Pending::Applied);
+        assert_eq!(evaluate(record, "B", live("0103")), Pending::Unconfirmed);
+        assert_eq!(evaluate(record, "B", |_| None), Pending::Unconfirmed);
+        assert_eq!(evaluate("", "B", live("0102")), Pending::Unconfirmed);
     }
 
     #[test]

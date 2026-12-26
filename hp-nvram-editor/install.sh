@@ -35,6 +35,9 @@ install_file() {
 
 install_file target/release/hp-nvram-editor /usr/local/bin/hp-nvram-editor 755
 install_file "$HELPER" /usr/local/lib/hp-nvram-editor/hp-nvram-uefi.efi 644
+if [[ $(uname) == Darwin ]]; then
+    install_file setup-opencore.sh /usr/local/lib/hp-nvram-editor/setup-opencore.sh 755
+fi
 
 echo
 echo "Instalado:"

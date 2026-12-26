@@ -1,14 +1,16 @@
 //! Instalación del helper UEFI y creación de la entrada de arranque temporal.
 use anyhow::{Context, Result, bail};
+use std::collections::BTreeMap;
 use std::ffi::OsStr;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use crate::model::Pending;
+
 pub const HELPER_PATH: &str = "/usr/local/lib/hp-nvram-editor/hp-nvram-uefi.efi";
 pub const BOOT_LABEL: &str = "HP NVRAM Apply";
 pub const ELEVATION_TOOL: &str = "pkexec";
-pub const PENDING_LABEL: &str = "BootNext activo · Cancelar";
 pub const CANCELLED_MESSAGE: &str = "BootNext y parche UEFI cancelados.";
 pub const REBOOT_HELP: &str = "Reinicia el equipo para que el helper UEFI las aplique. Se ejecutará una sola vez y después volverá tu arranque normal.";
 /// Aviso obligatorio antes de programar una escritura.
@@ -28,7 +30,22 @@ pub fn elevated(exe: &Path, args: &[&OsStr]) -> Command {
 }
 
 /// `BootNext` ya guarda este estado en el firmware.
-pub fn set_pending(_pending: bool) {}
+pub fn check_pending(_live: impl Fn(&str) -> Option<String>) -> Pending {
+    if has_pending_bootnext() {
+        Pending::Scheduled
+    } else {
+        Pending::None
+    }
+}
+
+pub fn mark_scheduled(_vars: BTreeMap<String, String>) {}
+
+/// En Linux solo se recuerdan mientras la app sigue abierta.
+pub fn scheduled_vars() -> BTreeMap<String, String> {
+    BTreeMap::new()
+}
+
+pub fn clear_scheduled() {}
 
 /// En Linux el estado se consulta con `has_pending_bootnext`.
 pub fn log_is_pending(_log: &str) -> bool {
@@ -137,7 +154,7 @@ fn delete_old_entries(efibootmgr: &str) -> Result<()> {
 }
 
 /// Indica si existe una entrada `HP NVRAM Apply` programada en `BootNext`.
-pub fn has_pending_bootnext() -> bool {
+fn has_pending_bootnext() -> bool {
     let Ok(efibootmgr) = find_efibootmgr() else {
         return false;
     };

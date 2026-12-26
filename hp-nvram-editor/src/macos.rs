@@ -19,6 +19,8 @@ const OPENCORE_GUID: &str = "4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102";
 /// Nombre del helper dentro de `EFI/OC/Tools`.
 pub const TOOL_FILE: &str = "HpNvramApply.efi";
 
+const SETUP_SCRIPT: &str = "/usr/local/lib/hp-nvram-editor/setup-opencore.sh";
+
 /// BIOS a la que corresponden las huellas de `FINGERPRINT`.
 pub const FINGERPRINT_BIOS: &str = "F.30";
 
@@ -271,8 +273,7 @@ fn check_config_value(config: &Value) -> Result<()> {
     };
     if entry.is_none() {
         bail!(
-            "falta {TOOL_FILE} en Misc > Tools de config.plist. Añade una entrada con \
-             Path={TOOL_FILE}, Enabled=true y RealPath=true (ver README) y vuelve a aplicar"
+            "falta la entrada {TOOL_FILE} en el config.plist de OpenCore. Añádela una sola vez con este comando y vuelve a aplicar:\n\nsudo {SETUP_SCRIPT}"
         );
     }
     if !flag("Enabled") || !flag("RealPath") {
