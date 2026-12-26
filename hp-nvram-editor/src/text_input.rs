@@ -478,9 +478,9 @@ impl Element for TextElement {
         );
         let (display_text, text_color) = if content.is_empty() {
             let placeholder_color = if is_dark {
-                hsla(0., 0., 1., 0.38)
+                hsla(0., 0., 1., 0.52)
             } else {
-                hsla(0., 0., 0., 0.42)
+                hsla(0., 0., 0., 0.58)
             };
             (input.placeholder.clone(), placeholder_color)
         } else {
@@ -606,10 +606,11 @@ impl Render for TextInput {
             window.appearance(),
             gpui::WindowAppearance::Dark | gpui::WindowAppearance::VibrantDark
         );
-        let (bg, border, text) = if is_dark {
-            (rgb(0x111317), rgb(0x2A2F38), rgb(0xECEFF4))
+        // El fondo y el borde los pone quien usa el campo.
+        let text = if is_dark {
+            rgb(0xE9ECEE)
         } else {
-            (rgb(0xF7F8FA), rgb(0xDCE1E8), rgb(0x1A1F26))
+            rgb(0x14191D)
         };
         div()
             .flex()
@@ -636,21 +637,15 @@ impl Render for TextInput {
             .on_mouse_up(MouseButton::Left, cx.listener(Self::on_mouse_up))
             .on_mouse_up_out(MouseButton::Left, cx.listener(Self::on_mouse_up))
             .on_mouse_move(cx.listener(Self::on_mouse_move))
-            .bg(bg)
-            .border_1()
-            .border_color(border)
-            .rounded_md()
             .line_height(px(20.))
             .text_size(px(13.))
             .text_color(text)
             .child(
                 div()
-                    .h(px(20. + 6. * 2.))
+                    .h(px(20.))
                     .w_full()
                     .min_w(px(0.))
                     .overflow_hidden()
-                    .px(px(10.))
-                    .py(px(6.))
                     .child(TextElement { input: cx.entity() }),
             )
     }

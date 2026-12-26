@@ -1,11 +1,14 @@
-//! Modelo de datos y acceso a efivarfs para el HP 240 G8 / BIOS F.30.
+//! Modelo de datos y acceso a la NVRAM (efivarfs o macOS) para el HP 240 G8 / BIOS F.30.
 use anyhow::{Context, Result, bail};
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
+#[cfg(not(target_os = "macos"))]
+use std::path::PathBuf;
 use std::rc::Rc;
 
 pub const CATALOG_JSON: &str = include_str!("../assets/catalog.json");
+#[cfg(not(target_os = "macos"))]
 pub const EFIVARS: &str = "/sys/firmware/efi/efivars";
 
 #[derive(Debug, Clone, Deserialize)]
@@ -13,7 +16,8 @@ pub struct VarMeta {
     pub name: String,
     pub guid: String,
     pub size: usize,
-    #[allow(dead_code)]
+    /// En macOS sustituye a los atributos vivos, que el sistema no expone.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     pub attrs: u32,
 }
 
@@ -66,6 +70,23 @@ pub struct Machine {
 }
 
 impl Machine {
+    #[cfg(target_os = "macos")]
+    pub fn read() -> Self {
+        use crate::macos;
+        Self {
+            product: macos::oem_product().unwrap_or_default(),
+            board: macos::board().unwrap_or_default(),
+            bios: if macos::matches_bios_fingerprint() {
+                macos::FINGERPRINT_BIOS.to_string()
+            } else {
+                "desconocida".to_string()
+            },
+            board_version: "—".to_string(),
+            bios_date: "por huella".to_string(),
+        }
+    }
+
+    #[cfg(not(target_os = "macos"))]
     pub fn read() -> Self {
         fn s(p: &str) -> String {
             fs::read_to_string(p).unwrap_or_default().trim().to_string()
@@ -80,7 +101,10 @@ impl Machine {
     }
 
     pub fn validate(&self, cat: &Catalog) -> Result<(), String> {
-        if self.product != cat.model {
+        // En macOS el modelo solo se conoce si OpenCore lo expone; la placa y la
+        // huella del firmware se exigen siempre.
+        let product_hidden = cfg!(target_os = "macos") && self.product.is_empty();
+        if !product_hidden && self.product != cat.model {
             return Err(format!(
                 "Modelo no compatible: se esperaba '{}' y se encontró '{}'.",
                 cat.model, self.product
@@ -251,10 +275,34 @@ pub fn guid_to_efi_bytes(guid: &str) -> Result<[u8; 16]> {
     Ok(out)
 }
 
+#[cfg(not(target_os = "macos"))]
 pub fn efivar_path(name: &str, guid: &str) -> PathBuf {
     Path::new(EFIVARS).join(format!("{}-{}", name, guid.to_ascii_lowercase()))
 }
 
+fn check_size(meta: &VarMeta, data: &[u8]) -> Result<()> {
+    if data.len() != meta.size {
+        bail!(
+            "{}: tamaño inesperado: {} bytes, se esperaban {}",
+            meta.name,
+            data.len(),
+            meta.size
+        );
+    }
+    Ok(())
+}
+
+#[cfg(target_os = "macos")]
+pub fn read_live_var(meta: &VarMeta) -> Result<LiveVar> {
+    let data = crate::macos::read_nvram(&meta.name, &meta.guid)?;
+    check_size(meta, &data)?;
+    Ok(LiveVar {
+        attrs: meta.attrs,
+        data,
+    })
+}
+
+#[cfg(not(target_os = "macos"))]
 pub fn read_live_var(meta: &VarMeta) -> Result<LiveVar> {
     let path = efivar_path(&meta.name, &meta.guid);
     let raw = fs::read(&path).with_context(|| {
@@ -268,17 +316,19 @@ pub fn read_live_var(meta: &VarMeta) -> Result<LiveVar> {
     }
     let attrs = u32::from_le_bytes(raw[0..4].try_into().unwrap());
     let data = raw[4..].to_vec();
-    if data.len() != meta.size {
-        bail!(
-            "{}: tamaño inesperado: {} bytes, se esperaban {}",
-            meta.name,
-            data.len(),
-            meta.size
-        );
-    }
+    check_size(meta, &data)?;
     Ok(LiveVar { attrs, data })
 }
 
+#[cfg(target_os = "macos")]
+pub fn write_live_var(meta: &VarMeta, _attrs: u32, _data: &[u8]) -> Result<()> {
+    bail!(
+        "{}: la escritura directa no está disponible en macOS; usa el helper UEFI",
+        meta.name
+    )
+}
+
+#[cfg(not(target_os = "macos"))]
 pub fn write_live_var(meta: &VarMeta, attrs: u32, data: &[u8]) -> Result<()> {
     if data.len() != meta.size {
         bail!(
@@ -415,6 +465,64 @@ pub fn var_description(var: &str) -> &'static str {
     }
 }
 
+/// Valores (apagado, encendido) si el ajuste solo admite Disabled/Enabled.
+pub fn switch_values(s: &Setting) -> Option<(u64, u64)> {
+    if s.kind == "CheckBox" {
+        return Some((0, 1));
+    }
+    if s.kind != "OneOf" || s.options.len() != 2 {
+        return None;
+    }
+    let find = |label: &str| s.options.iter().find(|o| o.0 == label).map(|o| o.1);
+    Some((find("Disabled")?, find("Enabled")?))
+}
+
+/// Valor de fábrica del formulario HP, si el catálogo lo conoce.
+pub fn factory_value(s: &Setting) -> Option<u64> {
+    if let Some((_, value, _)) = s.options.iter().find(|(_, _, default)| *default) {
+        return Some(*value);
+    }
+    let text = s.default.trim();
+    let number = text
+        .strip_suffix(')')
+        .and_then(|t| t.rsplit_once('('))
+        .map_or(text, |(_, n)| n);
+    number.parse().ok()
+}
+
+/// Indica si el firmware guarda este número en milivatios.
+pub fn is_milliwatts(s: &Setting) -> bool {
+    s.kind == "Numeric" && s.width >= 4 && s.help.contains("Milli Watts")
+}
+
+/// Texto corto de un valor numérico, sin el número interno del firmware.
+pub fn value_label(s: &Setting, value: u64) -> String {
+    if let Some((text, _, _)) = s.options.iter().find(|(_, v, _)| *v == value) {
+        return text.clone();
+    }
+    match s.kind.as_str() {
+        "CheckBox" if value == 0 => "Disabled".into(),
+        "CheckBox" if value == 1 => "Enabled".into(),
+        "Numeric" if is_milliwatts(s) => {
+            format!("{} W", value as f64 / 1000.0)
+        }
+        "Numeric" => value.to_string(),
+        _ => format!("0x{value:X}"),
+    }
+}
+
+/// Texto corto del valor actual.
+pub fn short_value(s: &Setting, data: &[u8]) -> String {
+    match s.kind.as_str() {
+        "OneOf" | "CheckBox" | "Numeric" => read_unsigned(data, s.offset, s.width)
+            .map_or_else(|| "—".into(), |v| value_label(s, v)),
+        _ => {
+            let text = decode_value(s, data);
+            if text.is_empty() { "—".into() } else { text }
+        }
+    }
+}
+
 pub fn recommended_setting(s: &Setting) -> String {
     match (s.var.as_str(), s.offset) {
         ("CpuSetup", 0x43) => "Disabled (0) — desbloquea MSR 0xE2 para energía nativa".to_string(),
@@ -522,6 +630,28 @@ mod tests {
     }
 
     #[test]
+    fn machine_validation_rejects_other_hardware() {
+        let cat = Catalog::load().unwrap();
+        let good = Machine {
+            product: cat.model.clone(),
+            board: cat.board.clone(),
+            bios: cat.bios.clone(),
+            ..Default::default()
+        };
+        assert!(good.validate(&cat).is_ok());
+        let hidden = Machine { product: String::new(), ..good.clone() };
+        assert_eq!(hidden.validate(&cat).is_ok(), cfg!(target_os = "macos"));
+        for bad in [
+            Machine { product: "Otro".into(), ..good.clone() },
+            Machine { board: "85F7".into(), ..good.clone() },
+            Machine { board: String::new(), ..good.clone() },
+            Machine { bios: "desconocida".into(), ..good.clone() },
+        ] {
+            assert!(bad.validate(&cat).is_err());
+        }
+    }
+
+    #[test]
     fn utf16_roundtrip() {
         let text = "A12N08B";
         let raw = encode_utf16(text, 30);
@@ -613,6 +743,28 @@ mod tests {
         }));
         assert!(option_is_extended(setting, 15));
         assert!(!option_is_extended(setting, 7));
+    }
+
+    #[test]
+    fn switches_use_the_firmware_values() {
+        let cat = Catalog::load().unwrap();
+        // ALS Support guarda «Enabled» como 2, no como 1.
+        let als = cat.setting("SaSetup", 0x38, 1).unwrap();
+        assert_eq!(switch_values(als), Some((0, 2)));
+        assert_eq!(switch_values(cat.setting("SaSetup", 0x84, 1).unwrap()), None);
+    }
+
+    #[test]
+    fn factory_values_match_the_catalog_text() {
+        let cat = Catalog::load().unwrap();
+        for s in cat.settings.iter().filter(|s| s.default.ends_with(')')) {
+            let v = factory_value(s).unwrap_or_else(|| panic!("{}: {}", s.name, s.default));
+            assert!(s.default.ends_with(&format!("({v})")), "{}: {}", s.name, s.default);
+        }
+        let pl4 = cat.setting("CpuSetup", 0x2B, 4).unwrap();
+        assert_eq!(factory_value(pl4), Some(75000));
+        assert_eq!(value_label(pl4, 48000), "48 W");
+        assert_eq!(factory_value(cat.setting("SaSetup", 0x84, 1).unwrap()), None);
     }
 
     #[test]

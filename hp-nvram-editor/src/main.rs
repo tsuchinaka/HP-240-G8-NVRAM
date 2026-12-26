@@ -1,8 +1,12 @@
 mod app;
 mod firmware;
 mod image;
+mod index;
+#[cfg(target_os = "macos")]
+mod macos;
 mod model;
 mod text_input;
+#[cfg_attr(target_os = "macos", path = "uefi_install_macos.rs")]
 mod uefi_install;
 
 use gpui::{
@@ -19,24 +23,59 @@ impl AssetSource for EmbeddedAssets {
         match path {
             "hp-logo.svg" => Ok(Some(Cow::Borrowed(include_bytes!("../assets/hp-logo.svg")))),
             "ami-logo.svg" => Ok(Some(Cow::Borrowed(include_bytes!("../assets/ami-logo.svg")))),
+            "search.svg" => Ok(Some(Cow::Borrowed(include_bytes!("../assets/search.svg")))),
+            "chevron-right.svg" => {
+                Ok(Some(Cow::Borrowed(include_bytes!("../assets/chevron-right.svg"))))
+            }
+            "chevron-down.svg" => {
+                Ok(Some(Cow::Borrowed(include_bytes!("../assets/chevron-down.svg"))))
+            }
             _ => Ok(None),
         }
     }
 
     fn list(&self, _path: &str) -> gpui::Result<Vec<SharedString>> {
-        Ok(vec!["hp-logo.svg".into(), "ami-logo.svg".into()])
+        Ok([
+            "hp-logo.svg",
+            "ami-logo.svg",
+            "search.svg",
+            "chevron-right.svg",
+            "chevron-down.svg",
+        ]
+        .map(SharedString::from)
+        .to_vec())
     }
 }
 use text_input::{
     Backspace, Copy, Cut, Delete, End, Home, Left, Paste, Right, SelectAll, SelectLeft,
     SelectRight, ShowCharacterPalette,
 };
-use app::{CloseModal, ConfirmModal, FocusSearch};
+use app::{CloseModal, ConfirmModal, FocusSearch, SelectNext, SelectPrevious};
+
+#[cfg(target_os = "macos")]
+gpui::actions!(hp_nvram_editor, [Quit]);
+
+/// gpui 0.2.2 supone una pantalla 2x mientras la ventana aún no tiene pantalla.
+/// En una 1x el contenido puede quedar a la mitad de tamaño hasta que la ventana
+/// cambia de medidas, así que se cambia en un píxel nada más abrirla.
+#[cfg(target_os = "macos")]
+fn fix_initial_scale(window: gpui::AnyWindowHandle, cx: &mut App) {
+    cx.spawn(async move |cx| {
+        cx.background_executor()
+            .timer(std::time::Duration::from_millis(100))
+            .await;
+        let _ = cx.update_window(window, |_, window, _| {
+            let current = window.viewport_size();
+            window.resize(size(current.width, current.height - px(1.0)));
+        });
+    })
+    .detach();
+}
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
 
-    // Modo helper: se ejecuta como root vía pkexec.
+    // Modo helper: se ejecuta como root vía pkexec u osascript.
     if args.get(1).map(|s| s.as_str()) == Some("--firmware") {
         let cat = match model::Catalog::load() {
             Ok(c) => c,
@@ -45,8 +84,7 @@ fn main() {
                 std::process::exit(2);
             }
         };
-        let image_path = std::env::var("HP_NVRAM_IMAGE")
-            .unwrap_or_else(|_| "/home/tsu/Documents/HP/08819.bin".to_string());
+        let image_path = image::default_image_path();
         let image = image::BiosImage::open(&image_path, &cat.variables).ok();
         let me_setup = cat
             .var("MeSetup")
@@ -138,7 +176,14 @@ fn main() {
         match model::Catalog::load() {
             Ok(cat) => {
                 let machine = model::Machine::read();
-                println!("Modelo detectado: {}", machine.product);
+                println!(
+                    "Modelo detectado: {}",
+                    if machine.product.is_empty() {
+                        "no disponible"
+                    } else {
+                        &machine.product
+                    }
+                );
                 println!("Placa: {} (rev {})", machine.board, machine.board_version);
                 println!("BIOS: {} ({})", machine.bios, machine.bios_date);
                 match machine.validate(&cat) {
@@ -175,20 +220,47 @@ fn main() {
             KeyBinding::new("right", Right, None),
             KeyBinding::new("shift-left", SelectLeft, None),
             KeyBinding::new("shift-right", SelectRight, None),
-            KeyBinding::new("ctrl-a", SelectAll, None),
-            KeyBinding::new("ctrl-v", Paste, None),
-            KeyBinding::new("ctrl-c", Copy, None),
-            KeyBinding::new("ctrl-x", Cut, None),
+            KeyBinding::new("secondary-a", SelectAll, None),
+            KeyBinding::new("secondary-v", Paste, None),
+            KeyBinding::new("secondary-c", Copy, None),
+            KeyBinding::new("secondary-x", Cut, None),
             KeyBinding::new("home", Home, None),
             KeyBinding::new("end", End, None),
             KeyBinding::new("ctrl-cmd-space", ShowCharacterPalette, None),
+            #[cfg(target_os = "macos")]
+            KeyBinding::new("cmd-q", Quit, None),
             KeyBinding::new("escape", CloseModal, None),
             KeyBinding::new("enter", ConfirmModal, None),
-            KeyBinding::new("ctrl-f", FocusSearch, None),
+            KeyBinding::new("secondary-f", FocusSearch, None),
+            KeyBinding::new("up", SelectPrevious, None),
+            KeyBinding::new("down", SelectNext, None),
         ]);
 
-        let bounds = Bounds::centered(None, size(px(1200.0), px(700.0)), cx);
-        cx.open_window(
+        // macOS mantiene viva la app al cerrar la ventana y necesita un menú.
+        #[cfg(target_os = "macos")]
+        {
+            cx.on_action(|_: &Quit, cx| cx.quit());
+            cx.set_menus(vec![gpui::Menu {
+                name: "HP NVRAM Editor".into(),
+                items: vec![gpui::MenuItem::action("Salir", Quit)],
+            }]);
+            cx.on_window_closed(|cx| {
+                if cx.windows().is_empty() {
+                    cx.quit();
+                }
+            })
+            .detach();
+        }
+
+        // Deja sitio para la barra de menús, el título y el Dock.
+        let mut window_size = size(px(1280.0), px(800.0));
+        if let Some(display) = cx.primary_display() {
+            let screen = display.bounds().size;
+            window_size.width = window_size.width.min(screen.width - px(40.0)).max(px(900.0));
+            window_size.height = window_size.height.min(screen.height - px(130.0)).max(px(560.0));
+        }
+        let bounds = Bounds::centered(None, window_size, cx);
+        let _window = cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 titlebar: Some(TitlebarOptions {
@@ -199,9 +271,15 @@ fn main() {
                 app_id: Some("hp-nvram-editor".into()),
                 ..Default::default()
             },
-            |_, cx| cx.new(app::EditorApp::new),
+            |window, cx| {
+                let editor = cx.new(app::EditorApp::new);
+                editor.read(cx).focus(window);
+                editor
+            },
         )
         .unwrap();
+        #[cfg(target_os = "macos")]
+        fix_initial_scale(_window.into(), cx);
         cx.activate(true);
     });
 }

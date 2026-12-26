@@ -1,12 +1,39 @@
 //! Instalación del helper UEFI y creación de la entrada de arranque temporal.
 use anyhow::{Context, Result, bail};
+use std::ffi::OsStr;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
 pub const HELPER_PATH: &str = "/usr/local/lib/hp-nvram-editor/hp-nvram-uefi.efi";
 pub const BOOT_LABEL: &str = "HP NVRAM Apply";
+pub const ELEVATION_TOOL: &str = "pkexec";
+pub const PENDING_LABEL: &str = "BootNext activo · Cancelar";
+pub const CANCELLED_MESSAGE: &str = "BootNext y parche UEFI cancelados.";
+pub const REBOOT_HELP: &str = "Reinicia el equipo para que el helper UEFI las aplique. Se ejecutará una sola vez y después volverá tu arranque normal.";
+/// Aviso obligatorio antes de programar una escritura.
+pub const EXTRA_WARNING: Option<&str> = None;
 const ESP_CANDIDATE_MOUNTS: &[&str] = &["/boot/efi", "/efi", "/boot"];
+
+/// Prepara la ejecución de la propia app como root.
+pub fn elevated(exe: &Path, args: &[&OsStr]) -> Command {
+    let pkexec = if Path::new("/usr/bin/pkexec").exists() {
+        "/usr/bin/pkexec"
+    } else {
+        "pkexec"
+    };
+    let mut command = Command::new(pkexec);
+    command.arg(exe).args(args);
+    command
+}
+
+/// `BootNext` ya guarda este estado en el firmware.
+pub fn set_pending(_pending: bool) {}
+
+/// En Linux el estado se consulta con `has_pending_bootnext`.
+pub fn log_is_pending(_log: &str) -> bool {
+    has_pending_bootnext()
+}
 
 fn split_partition_dev(dev: &str) -> Result<(String, String)> {
     // /dev/nvme0n1p1 o /dev/mmcblk0p1 -> (/dev/nvme0n1, 1)
